@@ -1,0 +1,2138 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25T10:10:40+07:00",
+ "sources": [
+  {
+   "name": "Báo Chính phủ",
+   "topic": "Chỉ đạo điều hành",
+   "ok": true
+  },
+  {
+   "name": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "ok": true
+  },
+  {
+   "name": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "ok": true
+  },
+  {
+   "name": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "ok": true
+  },
+  {
+   "name": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "ok": true
+  },
+  {
+   "name": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "ok": true
+  },
+  {
+   "name": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "ok": true
+  },
+  {
+   "name": "Cục Thống kê",
+   "topic": "Thống kê",
+   "ok": true
+  },
+  {
+   "name": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "ok": true
+  },
+  {
+   "name": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "ok": true
+  }
+ ],
+ "items": [
+  {
+   "title": "Quy định mới về cấp SỔ ĐỎ",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-119261222120117007.htm",
+   "summary": "Quy định mới về cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất (cấp sổ đỏ) đối với hộ gia đình, cá nhân, cộng đồng dân cư, người gốc Việt Nam định cư ở nước ngoài, tổ chức... tại Luật Đất…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/22/so-do-17979210256031036259782-0-63-420-735-crop-17979210690401568327422.jpg",
+   "published": "2026-12-25T10:06:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Tây Ninh nâng cao hiệu quả sử dụng số liệu thống kê phục vụ công tác điều hành",
+   "url": "https://www.nso.gov.vn/tin-tuc-khac/2026/12/tay-ninh-nang-cao-hieu-qua-su-dung-so-lieu-thong-ke-phuc-vu-cong-tac-dieu-hanh/",
+   "summary": "Sáng ngày 15/12, Đoàn kiểm tra do đồng chí Nguyễn Thanh Dương, Phó Cục trưởng Cục Thống kê, Bộ Tài chính làm Trưởng đoàn có buổi làm việc với UBND tỉnh Tây Ninh về tình hình sử dụng số liệu, thông tin thống kê nhà nước…",
+   "image": null,
+   "published": "2026-12-25T09:54:11+07:00",
+   "source": "Cục Thống kê",
+   "topic": "Thống kê",
+   "type": "rss"
+  },
+  {
+   "title": "Từ đêm 25/12, Bắc Bộ và Bắc Trung Bộ rét đậm, vùng núi rét hại",
+   "url": "https://baochinhphu.vn/tu-dem-25-12-bac-bo-va-bac-trung-bo-ret-dam-vung-nui-ret-hai-102261224200120208.htm",
+   "summary": "Một đợt không khí lạnh mạnh đang di chuyển xuống phía nam, dự báo từ đêm 24/12 sẽ ảnh hưởng đến khu vực Đông Bắc Bộ, sau đó mở rộng ra Tây Bắc Bộ, Bắc Trung Bộ, Trung Trung Bộ và một số nơi ở Nam Trung Bộ. Đợt không khí…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/ret-179811719920843772204-16-0-840-1319-crop-1798117202906871460833.jpg",
+   "published": "2026-12-25T09:50:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Ung thư da hắc tố từ những nốt đen tưởng chừng vô hại ở bàn chân",
+   "url": "https://suckhoedoisong.vn/ung-thu-da-hac-to-tu-nhung-not-den-tuong-chung-vo-hai-o-ban-chan-169261224101542914.htm",
+   "summary": "Bệnh viện Da liễu Trung ương liên tục tiếp nhận bệnh nhân ung thư tế bào hắc tố do chủ quan với các nốt đen ở bàn chân, khiến nhiều trường hợp phát hiện muộn.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/u-hac-to-den-1798081558579577737265-0-21-278-466-crop-17980816276291720966367.jpg",
+   "published": "2026-12-25T09:49:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ Y tế đình chỉ lưu hành thu hồi toàn quốc 2 sản phẩm mặt nạ tóc EVERYGREEN",
+   "url": "https://suckhoedoisong.vn/bo-y-te-dinh-chi-luu-hanh-thu-hoi-toan-quoc-2-san-pham-mat-na-toc-everygreen-169261225094154291.htm",
+   "summary": "Cục Quản lý Dược - Bộ Y tế yêu cầu đình chỉ lưu hành, thu hồi trên toàn quốc 2 sản phẩm mặt nạ tóc nhãn hiệu EVERYGREEN.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/25/toc-kho-xo-1796386940365992489240-19-0-979-1536-crop-17981665048881763968420.png",
+   "published": "2026-12-25T09:48:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Thủ tướng dự Hội nghị tổng kết năm 2026, triển khai nhiệm vụ năm 2027 ngành ngân hàng",
+   "url": "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-tong-ket-nam-2026-trien-khai-nhiem-vu-nam-2027-nganh-ngan-hang-102261225092217539.htm",
+   "summary": "Chiều 24/12, tại Hà Nội, Thủ tướng Chính phủ Lê Minh Hưng dự và phát biểu tại Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 ngành ngân hàng.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/25/base64-17981147111341417508484-17981651179361552611936-84-0-1334-2000-crop-17981651353211642006079.png",
+   "published": "2026-12-25T09:42:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Cục Thống kê làm việc với UBND tỉnh Tây Ninh về sử dụng số liệu, thông tin thống kê nhà nước",
+   "url": "https://www.nso.gov.vn/tin-tuc-khac/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/",
+   "summary": "Ngày 16/12, Ủy viên Ban Thường vụ Tỉnh ủy, Phó Chủ tịch UBND tỉnh Nguyễn Minh Lâm dự cuộc làm việc với Đoàn công tác của Cục Thống kê, Bộ Tài chính về kiểm tra việc sử dụng số liệu, thông tin thống kê nhà nước tại UBND…",
+   "image": null,
+   "published": "2026-12-25T09:41:12+07:00",
+   "source": "Cục Thống kê",
+   "topic": "Thống kê",
+   "type": "rss"
+  },
+  {
+   "title": "Cục Thống kê làm việc với UBND tỉnh Tây Ninh về việc sử dụng số liệu, thông tin thống kê Nhà nước",
+   "url": "https://www.nso.gov.vn/su-kien/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-viec-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/",
+   "summary": "",
+   "image": null,
+   "published": "2026-12-25T09:40:30+07:00",
+   "source": "Cục Thống kê",
+   "topic": "Thống kê",
+   "type": "rss"
+  },
+  {
+   "title": "Khám sức khỏe trước khi kết hôn: Giải pháp ngăn ngừa nỗi đau do Thalassemia",
+   "url": "https://suckhoedoisong.vn/kham-suc-khoe-truoc-khi-ket-hon-giai-phap-ngan-ngua-noi-dau-do-thalassemia-169261224163946173.htm",
+   "summary": "Khám sức khỏe trước hôn nhân giúp phát hiện gen bệnh, tư vấn di truyền, giảm nguy cơ sinh ra những đứa con mắc bệnh.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/thalassemia-17981045447361609541020-0-0-424-678-crop-17981050756491311991922.jpg",
+   "published": "2026-12-25T09:36:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Nâng cao chất lượng dân số: Đầu tư từ trước hôn nhân đến khi trẻ chào đời",
+   "url": "https://suckhoedoisong.vn/nang-cao-chat-luong-dan-so-dau-tu-tu-truoc-hon-nhan-den-khi-tre-chao-doi-169261223135800321.htm",
+   "summary": "Từ khám sức khỏe trước kết hôn đến sàng lọc trước sinh, sơ sinh, chính sách dân số hướng tới nâng cao chất lượng giống nòi từ sớm.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/kham-suc-khoe-tien-hon-nhan-16375592927701929311099-1-1798008171740989008819-0-8-400-648-crop-17980088749872129600601.jpeg",
+   "published": "2026-12-25T09:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hướng dẫn mới điều trị sốt xuất huyết Dengue: Nhận diện sớm nguy cơ, chú trọng nhóm bệnh nhân đặc biệt",
+   "url": "https://suckhoedoisong.vn/huong-dan-moi-dieu-tri-sot-xuat-huyet-dengue-nhan-dien-som-nguy-co-chu-trong-nhom-benh-nhan-dac-biet-169261225090528107.htm",
+   "summary": "Sốt xuất huyết Dengue có thể diễn biến nặng ngay cả khi người bệnh bắt đầu giảm sốt. Vì vậy, việc nhận diện đúng giai đoạn nguy hiểm đánh giá sát tình trạng tuần hoàn và theo dõi các dấu hiệu cảnh báo có ý nghĩa quan…",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/25/sot-xuat-huyet-24-17981636254382082010071-0-0-960-1536-crop-1798164291478247799466.png",
+   "published": "2026-12-25T09:21:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Khởi tố Phó Trưởng phòng Kinh tế cùng chuyên viên về tội \"Nhận hối lộ\"",
+   "url": "https://xaydungchinhsach.chinhphu.vn/khoi-to-pho-truong-phong-kinh-te-cung-chuyen-vien-ve-toi-nhan-hoi-lo-119261225091741766.htm",
+   "summary": "Cơ quan Cảnh sát điều tra Công an TP Hồ Chí Minh (Phòng Cảnh sát kinh tế) đã ra Quyết định khởi tố vụ án hình sự “Đưa hối lộ”, “Nhận hối lộ”; khởi tố bị can đối với 4 đối tượng.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/25/condao-1798164868142708502760-0-50-1126-1852-crop-179816499984999852508.jpg",
+   "published": "2026-12-25T09:17:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Hải Phòng ban hành mức chi ngân sách cho hoạt động tiêu chuẩn, quy chuẩn kỹ thuật",
+   "url": "https://mst.gov.vn/hai-phong-ban-hanh-muc-chi-ngan-sach-cho-hoat-dong-tieu-chuan-quy-chuan-ky-thuat-197261223100203504.htm",
+   "summary": "Từ ngày 01/01/2027, Hải Phòng áp dụng mức chi ngân sách nhà nước cho hoạt động tiêu chuẩn, quy chuẩn kỹ thuật, góp phần nâng cao hiệu quả quản lý nhà nước, chất lượng sản phẩm, hàng hóa và năng lực cạnh tranh của doanh…",
+   "image": null,
+   "published": "2026-12-25T09:09:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Huế lấy dữ liệu làm nền tảng phát triển đô thị thông minh",
+   "url": "https://mst.gov.vn/hue-lay-du-lieu-lam-nen-tang-phat-trien-do-thi-thong-minh-197261223143225732.htm",
+   "summary": "Đẩy mạnh ứng dụng công nghệ số, kết nối và khai thác hiệu quả dữ liệu để nâng cao năng lực quản trị đô thị, phục vụ tốt hơn người dân và doanh nghiệp là yêu cầu được Phó Thủ tướng Chính phủ Hồ Quốc Dũng nhấn mạnh tại…",
+   "image": null,
+   "published": "2026-12-25T09:08:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định mới về SỔ ĐỎ, nguyên tắc cấp SỔ ĐỎ (Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất)",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-so-do-nguyen-tac-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-119261222115258761.htm",
+   "summary": "Quy định mới về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất (sổ đỏ); Nguyên tắc cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất tại Luật Đất đai số 47/2026/QH16.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/22/so-do-17979210256031036259782-0-61-420-733-crop-17979210326831858873852.jpg",
+   "published": "2026-12-25T09:00:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "TOÀN VĂN LUẬT ĐẤT ĐAI số 47/2026/QH16",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-dat-dai-so-47-2026-qh16-119261221150316149.htm",
+   "summary": "Toàn văn Luật Đất đai số 47/2026/QH16 được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XVI, Kỳ họp thứ 2 thông qua ngày 21 tháng 11 năm 2026. Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/21/thumb-nhaquochoi-1797839873173244811697-17978398751321877506550.jpg",
+   "published": "2026-12-25T09:00:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "LỊCH NGHỈ TẾT DƯƠNG LỊCH, TẾT NGUYÊN ĐÁN; LỊCH NGHỈ LỄ 2027",
+   "url": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+   "summary": "Chi tiết lịch nghỉ Tết Dương lịch, nghỉ Tết Nguyên đán; nghỉ lễ Giỗ Tổ Hùng Vương; nghỉ lễ 30/4-1/5; nghỉ Lễ Quốc khánh, nghỉ Ngày Văn hóa Việt Nam năm 2027.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/15/nghile-17947242272361210356561-0-0-400-640-crop-17947242321701446481252.jpg",
+   "published": "2026-12-25T09:00:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Tiếp tục tinh gọn tổ chức bộ máy, sắp xếp đơn vị sự nghiệp; xây dựng lộ trình cải cách tiền lương",
+   "url": "https://xaydungchinhsach.chinhphu.vn/tiep-tuc-tinh-gon-to-chuc-bo-may-sap-xep-don-vi-su-nghiep-xay-dung-lo-trinh-cai-cach-tien-luong-119261225085405693.htm",
+   "summary": "Phó Thủ tướng Phạm Thị Thanh Trà yêu cầu tiếp tục rà soát, tinh gọn tổ chức bên trong, sắp xếp đơn vị sự nghiệp công lập phù hợp với đặc thù từng lĩnh vực; đồng thời xây dựng lộ trình cải cách tiền lương hợp lý, chuẩn…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/25/base64-17981084295331452159095-1798163211376-17981632117491710689819-76-0-562-777-crop-17981635105571075716787.png",
+   "published": "2026-12-25T08:56:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Khẩn trương trình phương án biên chế giáo viên; chủ động đề xuất chính sách tiền lương; hoàn thành sắp xếp cơ sở giáo dục đại học trước 1/4/2027",
+   "url": "https://xaydungchinhsach.chinhphu.vn/khan-truong-trinh-phuong-an-bien-che-giao-vien-chu-dong-de-xuat-chinh-sach-tien-luong-hoan-thanh-sap-xep-co-so-giao-duc-dai-hoc-truoc-1-4-2027-119261224135353651.htm",
+   "summary": "Phó Thủ tướng Lê Tiến Châu đề nghị Bộ GDĐT khẩn trương trình phương án biên chế giáo dục giai đoạn 2027-2031; chủ động đề xuất chính sách tiền lương theo Luật Nhà giáo; hoàn thành việc sắp xếp các cơ sở giáo dục đại học…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/base64-1798090494316972889505-1798095198057-17980951981321706078961-75-256-348-694-crop-1798095283689100881209.png",
+   "published": "2026-12-25T08:56:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định thời hiệu truy cứu trách nhiệm hình sự",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-thoi-hieu-truy-cuu-trach-nhiem-hinh-su-119261224174055024.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó Điều 29 quy định thời hiệu truy cứu trách nhiệm hình sự.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17981087563041474855231-0-25-170-297-crop-1798108760670478118811.jpg",
+   "published": "2026-12-25T08:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thông tư số 116/2026/TT-BGDĐT quy định tiêu chuẩn, điều kiện và quy trình bổ nhiệm, miễn nhiệm chức danh Giáo sư, Phó Giáo sư",
+   "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-116-2026-tt-bgddt-quy-dinh-tieu-chuan-dieu-kien-va-quy-trinh-bo-nhiem-mien-nhiem-chuc-danh-giao-su-pho-giao-su-119261224122005332.htm",
+   "summary": "Toàn văn Thông tư số 116/2026/TT-BGDĐT quy định tiêu chuẩn, điều kiện và quy trình bổ nhiệm, miễn nhiệm chức danh Giáo sư, Phó Giáo sư. Thông tư có hiệu lực thi hành từ ngày 01/02/2027.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/bogiaoducvadaotao-1798089445348910691239-19-0-350-530-crop-17980894503601736413147.jpg",
+   "published": "2026-12-25T08:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Huế đẩy mạnh ứng dụng công nghệ số trong phát triển kinh tế tập thể, hợp tác xã",
+   "url": "https://mst.gov.vn/hue-day-manh-ung-dung-cong-nghe-so-trong-phat-trien-kinh-te-tap-the-hop-tac-xa-197261223094315987.htm",
+   "summary": "Thành phố Huế dự kiến bố trí 1,5 tỷ đồng trong giai đoạn 2027 - 2030 để hỗ trợ các hợp tác xã ứng dụng công nghệ thông tin, chuyển đổi số, đổi mới phương thức quản trị, nâng cao năng suất, chất lượng sản phẩm và mở rộng…",
+   "image": null,
+   "published": "2026-12-25T08:53:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Đà Nẵng tăng nguồn lực thúc đẩy chuyển đổi số tại cơ sở",
+   "url": "https://mst.gov.vn/da-nang-tang-nguon-luc-thuc-day-chuyen-doi-so-tai-co-so-197261222161618046.htm",
+   "summary": "Nhằm nâng cao hiệu quả triển khai chuyển đổi số, đưa công nghệ số đến gần hơn với người dân và doanh nghiệp, thành phố Đà Nẵng đã ban hành chính sách hỗ trợ hoạt động của Tổ Công nghệ số cộng đồng và Đề án 06 giai đoạn…",
+   "image": null,
+   "published": "2026-12-25T08:53:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "TOÀN VĂN: Quy định 233-QĐ/TW về chức năng, nhiệm vụ, tổ chức bộ máy cơ quan Uỷ ban MTTQ Việt Nam, các cơ quan của tổ chức chính trị - xã hội cấp tỉnh, cấp xã",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-quy-dinh-233-qd-tw-ve-chuc-nang-nhiem-vu-to-chuc-bo-may-co-quan-uy-ban-mttq-viet-nam-cac-co-quan-cua-to-chuc-chinh-tri-xa-hoi-cap-tinh-cap-xa-119261206064901664.htm",
+   "summary": "Toàn văn Quy định số 233-QĐ/TW ngày 30/11/2026 của Ban Bí thư về chức năng, nhiệm vụ, tổ chức bộ máy cơ quan Uỷ ban Mặt trận Tổ quốc Việt Nam, các cơ quan của tổ chức chính trị - xã hội cấp tỉnh và cơ quan Uỷ ban Mặt…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/6/mt-17965142324111101589548-0-0-338-540-crop-1796514235813397121882.jpg",
+   "published": "2026-12-25T08:46:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Đổi mới phương thức đặt hàng nhiệm vụ khoa học, công nghệ từ nhu cầu thực tiễn",
+   "url": "https://mst.gov.vn/doi-moi-phuong-thuc-dat-hang-nhiem-vu-khoa-hoc-cong-nghe-tu-nhu-cau-thuc-tien-197261224195343328.htm",
+   "summary": "Chủ động xác định bài toán cần giải quyết, chuyển từ quản lý quá trình sang quản lý theo kết quả, nâng cao trách nhiệm của đơn vị tiếp nhận và sử dụng sản phẩm nghiên cứu là những định hướng được Văn phòng Bộ Khoa học…",
+   "image": null,
+   "published": "2026-12-25T08:39:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định về bồi thường, hỗ trợ tái định cư khi nhà nước thu hồi đất",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-ve-boi-thuong-ho-tro-tai-dinh-cu-khi-nha-nuoc-thu-hoi-dat-119261221165559202.htm",
+   "summary": "Quy định về bồi thường, hỗ trợ tái định cư khi nhà nước thu hồi đất vì mục đích quốc phòng, an ninh; phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng tại Luật số 47/2026/QH16 của Quốc hội: Luật Đất đai có hiệu…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/21/thumb-nhaquochoi-17978409779181804971655-17978463284611415793097.jpg",
+   "published": "2026-12-25T08:38:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "LỊCH NGHỈ TẾT NGUYÊN ĐÁN ĐINH MÙI 2027 và các chỉ đạo về công tác tổ chức vui xuân, đón tết",
+   "url": "https://xaydungchinhsach.chinhphu.vn/de-xuat-2-phuong-an-nghi-tet-nguyen-dan-2027-tet-dinh-mui-11926080513033257.htm",
+   "summary": "Lịch nghỉ Tết Dương lịch, Tết Nguyên đán Đinh Mùi 2027; Công điện số 78/CĐ-TTg của Thủ tướng Chính phủ về tăng cường công tác bảo đảm an ninh, trật tự dịp Tết Dương lịch và Tết Nguyên đán Đinh Mùi năm 2027...",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/10/10/tet-17916033227331876916926-0-22-360-598-crop-17916037327731390148139.png",
+   "published": "2026-12-25T08:38:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Khởi nghiệp sáng tạo - Động lực thực hiện hoá tinh thần nghị quyết 57",
+   "url": "https://mst.gov.vn/khoi-nghiep-sang-tao-dong-luc-thuc-hien-hoa-tinh-than-nghi-quyet-57-197261219003326191.htm",
+   "summary": "Trong nền kinh tế đang chuyển dịch mạnh mẽ theo hướng số hóa, khởi nghiệp sáng tạo ngày càng giữ vai trò quan trọng trong việc hình thành mô hình kinh doanh mới, phát triển sản phẩm có giá trị gia tăng và nâng cao năng…",
+   "image": null,
+   "published": "2026-12-25T08:35:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "VNPT là doanh nghiệp đầu tiên tại Việt Nam được cấp phép cung cấp dịch vụ chứng thực thông điệp dữ liệu",
+   "url": "https://mst.gov.vn/vnpt-la-doanh-nghiep-dau-tien-tai-viet-nam-duoc-cap-phep-cung-cap-dich-vu-chung-thuc-thong-diep-du-lieu-197261225013908732.htm",
+   "summary": "Giấy phép kinh doanh dịch vụ tin cậy trong lĩnh vực chứng thực thông điệp dữ liệu mở ra cơ hội để VNPT phát triển các giải pháp phục vụ hợp đồng lao động điện tử, bảo đảm tính toàn vẹn của dữ liệu và nâng cao độ tin cậy…",
+   "image": null,
+   "published": "2026-12-25T08:31:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quyết liệt sắp xếp, tổ chức lại các đơn vị sự nghiệp công lập; tiếp tục sắp xếp, kiện toàn tổ chức bộ máy...",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quyet-liet-sap-xep-to-chuc-lai-cac-don-vi-su-nghiep-cong-lap-tiep-tuc-sap-xep-kien-toan-to-chuc-bo-may-119261221091046828.htm",
+   "summary": "Năm 2027, toàn ngành Nội vụ tiếp tục sắp xếp, kiện toàn tổ chức bộ máy tinh gọn, hiệu năng, hiệu lực, hiệu quả; quyết liệt triển khai sắp xếp, tổ chức lại các đơn vị sự nghiệp công lập và quản lý, sử dụng biên chế...",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/21/bonoivu-1797818327618864969035-0-0-407-651-crop-17978183308291305760827.jpg",
+   "published": "2026-12-25T08:29:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thông tư số 113/2026/TT-BGDĐT ban hành Quy chế tiếp nhận học sinh đầu cấp giáo dục phổ thông",
+   "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-113-2026-tt-bgddt-ban-hanh-quy-che-tiep-nhan-hoc-sinh-dau-cap-giao-duc-pho-thong-11926122314543297.htm",
+   "summary": "Toàn văn Thông tư số 113/2026/TT-BGDĐT ngày 22/12/2026 của Bộ Giáo dục và Đào tạo ban hành Quy chế tiếp nhận học sinh đầu cấp giáo dục phổ thông.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/23/nusinh-17753860691381179463919-17828642126101899961110-1798012225689816341659-0-0-562-899-crop-1798012229191745269810.jpg",
+   "published": "2026-12-25T08:28:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "QUY ĐỊNH MỚI về GIÁ ĐẤT",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-gia-dat-119261222141750818.htm",
+   "summary": "Quy định mới về nguyên tắc, căn cứ định giá đất của Nhà nước tại Luật Đất đai số 47/2026/QH16.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/22/tien-1797923800897755888297-0-0-513-820-crop-1797923804710896534792.jpeg",
+   "published": "2026-12-25T08:19:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "TOÀN VĂN: Thông tư 100/2026/TT-BGDĐT quy định định mức số lượng người làm việc trong cơ sở giáo dục mầm non, phổ thông công lập, dự bị đại học",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-100-2026-tt-bgddt-quy-dinh-dinh-muc-so-luong-nguoi-lam-viec-trong-co-so-giao-duc-mam-non-pho-thong-cong-lap-du-bi-dai-hoc-119261202180044357.htm",
+   "summary": "Toàn văn Thông tư số 100/2026/TT-BGDĐT ngày 30/11/2026 của Bộ Giáo dục và Đào tạo quy định định mức số lượng người làm việc trong cơ sở giáo dục mầm non, phổ thông công lập, dự bị đại học.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/2/gvpt-1796209135556375009496-28-0-1278-2000-crop-1796209141086746118649.jpg",
+   "published": "2026-12-25T08:19:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Điều kiện tách thửa, hợp thửa đất",
+   "url": "https://xaydungchinhsach.chinhphu.vn/dieu-kien-tach-thua-hop-thua-dat-119261222151546216.htm",
+   "summary": "Quy định về quyền và nghĩa vụ của người sử dụng đất khi chuyển mục đích sử dụng đất, công nhận quyền sử dụng đất, nhận chuyển quyền sử dụng đất, tách thửa đất, hợp thửa đất tại Luật Đất đai số 47/2026/QH16.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/22/thumb-nhaquochoi-1797926932454295229159-17979269343761488091597.jpg",
+   "published": "2026-12-25T08:18:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định số 225/QĐ/TW về công tác kiểm tra, giám sát và kỷ luật của Đảng",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-quy-dinh-so-225-qd-tw-ve-cong-tac-kiem-tra-giam-sat-va-ky-luat-cua-dang-119261015230740566.htm",
+   "summary": "Ngày 14/10/2026, thay mặt Ban Chấp hành Trung ương Đảng, Tổng Bí thư, Chủ tịch nước Tô Lâm đã ký ban hành Quy định số 225-QĐ/TW về công tác kiểm tra, giám sát và kỷ luật của Đảng.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/10/16/dang-17920841500982071463128.jpg",
+   "published": "2026-12-25T08:10:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "TOÀN VĂN: Hướng dẫn số 03-HD/TW về công tác kiểm tra, giám sát và kỷ luật của Đảng",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-huong-dan-so-03-hd-tw-ve-cong-tac-kiem-tra-giam-sat-va-ky-luat-cua-dang-119261219104928856.htm",
+   "summary": "Toàn văn Hướng dẫn số 03-HD/TW ngày 10/12/2026 của Ban Bí thư thực hiện một số nội dung Quy định số 225-QĐ/TW, ngày 14/10/2026 của Ban Chấp hành Trung ương Đảng về công tác kiểm tra, giám sát và kỷ luật của Đảng.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/19/dang-1797650789207938206136.jpg",
+   "published": "2026-12-25T08:01:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thông tư 93/2026/TT-BGDĐT sửa đổi quy định chuẩn nghề nghiệp, bổ nhiệm chức danh, xếp lương nhà giáo",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-93-2026-tt-bgddt-sua-quy-dinh-chuan-nghe-nghiep-bo-nhiem-chuc-danh-va-xep-luong-voi-nha-giao-11926110515235074.htm",
+   "summary": "Toàn văn Thông tư 93/2026/TT-BGDĐT sửa đổi, bổ sung một số điều của các Thông tư quy định chuẩn nghề nghiệp, bổ nhiệm chức danh và xếp lương với nhà giáo trong cơ sở giáo dục.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/5/02db1464-a64c-4958-8781-5b5a821c99a5ftsn-1793866419555-1793866420210837714792-11-0-636-1000-crop-17938664511541962097476.png",
+   "published": "2026-12-25T08:00:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Chỉ thị số 07-CT/TW của Bộ Chính trị về \"Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới\"",
+   "url": "https://xaydungchinhsach.chinhphu.vn/chi-thi-so-07-ct-tw-cua-bo-chinh-tri-ve-day-manh-hoc-tap-thuc-hanh-tu-tuong-dao-duc-phuong-phap-phong-cach-ho-chi-minh-trong-giai-doan-phat-trien-moi-119260717152023836.htm",
+   "summary": "Toàn văn Chỉ thị số 07-CT/TW của Bộ Chính trị về \"Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới\".",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/7/17/tbt-to-lam-ok-1784275560109773147898.jpg",
+   "published": "2026-12-25T07:57:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thông tư số 114/2026/TT-BGDĐT sửa đổi, bổ sung quy định về giáo dục phổ thông",
+   "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-114-2026-tt-bgddt-sua-doi-bo-sung-quy-dinh-ve-giao-duc-pho-thong-119261223152047212.htm",
+   "summary": "Toàn văn Thông tư số 114/2026/TT-BGDĐT ngày 22/12/2026 sửa đổi, bổ sung một số điều của các Thông tư về lĩnh vực giáo dục phổ thông. Thông tư này có hiệu lực thi hành kể từ ngày 06 tháng 02 năm 2027.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/23/z668123644085028d1fe7e86225f62c860850eb1050f89-1798012114841-1798012114936179022268-0-0-1000-1600-crop-1798013991109358885528.jpg",
+   "published": "2026-12-25T07:39:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Hướng dẫn số 05-HD/VPTW về thể thức và kỹ thuật trình bày văn bản của Đảng",
+   "url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-so-05-hd-vptw-ve-the-thuc-va-ky-thuat-trinh-bay-van-ban-cua-dang-119260601101535274.htm",
+   "summary": "Toàn văn Hướng dẫn số 05-HD/VPTW ngày 27/5/2026 của Văn phòng Trung ương Đảng về thể thức và kỹ thuật trình bày văn bản của Đảng.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/1/the-thuc-van-ban-1780283581016719275535-0-91-343-640-crop-17802836032751618484736.jpg",
+   "published": "2026-12-25T07:39:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Điều kiện giảm thuế TNDN khi sử dụng lao động dân tộc thiểu số",
+   "url": "https://baochinhphu.vn/dieu-kien-giam-thue-tndn-khi-su-dung-lao-dong-dan-toc-thieu-so-102261222161719163.htm",
+   "summary": "Công ty của bà N.T.H (Bắc Ninh) sản xuất hàng may mặc xuất khẩu, có sử dụng lao động là người dân tộc thiểu số. Toàn bộ lao động này đều ký hợp đồng lao động và tham gia BHXH, BHYT, BHTN bắt buộc.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/22/images-1797930981526965901449-0-23-334-557-crop-17979309880211925238204.jpg",
+   "published": "2026-12-25T07:01:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Tra cứu TUỔI NGHỈ HƯU và THỜI ĐIỂM NGHỈ HƯU",
+   "url": "https://xaydungchinhsach.chinhphu.vn/tra-cuu-tuoi-nghi-huu-thoi-diem-nghi-huu-cua-nguoi-lao-dong-theo-nam-sinh-119241029170451525.htm",
+   "summary": "Năm 2026, độ tuổi nghỉ hưu của người lao động nam là 61 tuổi 6 tháng, lao động nữ là 57 tuổi. Năm 2027, độ tuổi nghỉ hưu của người lao động nam sẽ là 61 tuổi 9 tháng, lao động nữ sẽ là 57 tuổi 4 tháng;...",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2024/10/30/huu-1730262006262356742418-0-0-500-800-crop-1730262008638710542553.jpeg",
+   "published": "2026-12-25T06:03:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Chi tiết 34 ĐƠN VỊ HÀNH CHÍNH CẤP TỈNH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-34-don-vi-hanh-chinh-cap-tinh-tu-12-6-2025-119250612141845533.htm",
+   "summary": "Kể từ ngày 12/6/2025, cả nước có 34 đơn vị hành chính cấp tỉnh, gồm 28 tỉnh và 6 thành phố. Trong đó có 19 tỉnh và 4 thành phố hình thành sau sắp xếp và 11 tỉnh, thành phố không thực hiện sắp xếp.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2025/6/12/cover-2-1749718862944335083148.jpg",
+   "published": "2026-12-25T05:59:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "TOÀN VĂN: Nghị quyết 57-NQ/TW về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-ve-dot-pha-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-quoc-gia-119241224180048642.htm",
+   "summary": "Tổng Bí thư Tô Lâm đã ký ban hành Nghị quyết số 57-NQ/TW ngày 22/12/2024 của Bộ Chính trị về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia. Cổng TTĐT Chính phủ trân trọng giới thiệu…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2024/12/24/khcn-1735037666032281784375-4-0-504-800-crop-1735037676858439032787.jpg",
+   "published": "2026-12-25T05:59:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thái Nguyên số hóa vùng chè từ nhật ký canh tác điện tử",
+   "url": "https://mst.gov.vn/thai-nguyen-so-hoa-vung-che-tu-nhat-ky-canh-tac-dien-tu-197261224142251766.htm",
+   "summary": "Từ những cuốn sổ ghi chép trên nương chè, người dân vùng đồng bào dân tộc thiểu số và miền núi tỉnh Thái Nguyên đang từng bước chuyển sang quản lý sản xuất trên nền tảng số. Sự thay đổi bắt đầu từ những công việc hằng…",
+   "image": null,
+   "published": "2026-12-24T22:54:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Thái Nguyên mở rộng hạ tầng 5G, thu hẹp khoảng cách số",
+   "url": "https://mst.gov.vn/thai-nguyen-mo-rong-ha-tang-5g-thu-hep-khoang-cach-so-197261224142727389.htm",
+   "summary": "Với 716 trạm thu phát sóng di động được phát triển mới trong năm 2026, Thái Nguyên đang từng bước hoàn thiện hạ tầng viễn thông theo hướng hiện đại, đồng bộ. Việc mở rộng vùng phủ sóng, khắc phục các điểm lõm sóng không…",
+   "image": null,
+   "published": "2026-12-24T22:53:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Thái Nguyên đưa khoa học và công nghệ vào thực tiễn sản xuất nông nghiệp",
+   "url": "https://mst.gov.vn/thai-nguyen-dua-khoa-hoc-va-cong-nghe-vao-thuc-tien-san-xuat-nong-nghiep-197261224170011398.htm",
+   "summary": "Thực hiện Nghị quyết số 57-NQ/TW của Bộ Chính trị, Thái Nguyên đang từng bước gắn hoạt động nghiên cứu, chuyển giao công nghệ và đổi mới sáng tạo với nhu cầu thực tiễn của doanh nghiệp, hợp tác xã và người dân. Những mô…",
+   "image": null,
+   "published": "2026-12-24T22:52:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "TECHFEST Hưng Yên 2026: Từ mạch nguồn văn hiến đến sức bật công nghệ",
+   "url": "https://mst.gov.vn/techfest-hung-yen-2026-tu-mach-nguon-van-hien-den-suc-bat-cong-nghe-197261224204743791.htm",
+   "summary": "Kết nối tri thức, công nghệ và thị trường, TECHFEST Hưng Yên 2026 mở ra cơ hội đưa khoa học, công nghệ và đổi mới sáng tạo trở thành động lực tăng trưởng, phát huy những lợi thế của địa phương trong không gian phát…",
+   "image": null,
+   "published": "2026-12-24T22:51:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ Khoa học và Công nghệ chủ động ứng phó với các nguy cơ khủng bố trong tình hình mới",
+   "url": "https://mst.gov.vn/bo-khoa-hoc-va-cong-nghe-chu-dong-ung-pho-voi-cac-nguy-co-khung-bo-trong-tinh-hinh-moi-197261224160023875.htm",
+   "summary": "Ngày 24/12/2026, Ban Chỉ đạo phòng, chống khủng bố (PCKB) của Bộ Khoa học và Công nghệ (KH&CN) đã tổ chức Hội nghị tổng kết công tác năm 2026 và triển khai nhiệm vụ năm 2027; Thứ trưởng Lê Xuân Định, Trưởng Ban Chỉ đạo…",
+   "image": null,
+   "published": "2026-12-24T22:49:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "VNNIC và NIXI tăng cường hợp tác trong lĩnh vực tài nguyên, hạ tầng Internet",
+   "url": "https://mst.gov.vn/vnnic-va-nixi-tang-cuong-hop-tac-trong-linh-vuc-tai-nguyen-ha-tang-internet-197261224101135674.htm",
+   "summary": "Ngày 21/12/2026, Trung tâm Internet Việt Nam (VNNIC) đã tổ chức buổi làm việc song phương với Cơ quan quản lý tài nguyên Internet và trạm trung chuyển Internet quốc gia Ấn Độ (NIXI). Buổi làm việc do ông Nguyễn Trường…",
+   "image": null,
+   "published": "2026-12-24T22:45:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định về cải tạo không giam giữ",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-ve-cai-tao-khong-giam-giu-119261224175108511.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó Điều 39 quy định cải tạo không giam giữ.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17981087563041474855231-0-25-170-297-crop-1798109355580294080556.jpg",
+   "published": "2026-12-24T22:24:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Trường hợp nào người phạm tội được miễn trách nhiệm hình sự trong quá trình khởi tố, điều tra, truy tố hoặc xét xử?",
+   "url": "https://xaydungchinhsach.chinhphu.vn/truong-hop-nao-nguoi-pham-toi-duoc-mien-trach-nhiem-hinh-su-trong-qua-trinh-khoi-to-dieu-tra-truy-to-hoac-xet-xu-11926122417460226.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó Điều 32 quy định trường hợp người phạm tội được miễn trách nhiệm hình sự trong quá trình khởi tố, điều tra, truy tố hoặc xét xử.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17981087563041474855231-0-25-170-297-crop-1798109051396353102915.jpg",
+   "published": "2026-12-24T22:24:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "TPHCM: Trạm y tế xã đảo Thạnh An có phòng mổ cấp cứu",
+   "url": "https://suckhoedoisong.vn/tphcm-tram-y-te-xa-dao-thanh-an-co-phong-mo-cap-cuu-169261224195003881.htm",
+   "summary": "Người dân xã đảo Thạnh An (TPHCM) kỳ vọng sớm được phẫu thuật, điều trị ngay trên quê hương, giảm nhọc nhằn vượt biển vào đất liền.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/img8462-17981160857831902891231-0-0-1000-1600-crop-17981164848061417742781.jpg",
+   "published": "2026-12-24T22:02:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Phó Thủ tướng Hồ Quốc Dũng dự lễ khai mạc Festival Hoa và Sinh vật cảnh Hưng Yên lần thứ I",
+   "url": "https://baochinhphu.vn/pho-thu-tuong-ho-quoc-dung-du-le-khai-mac-festival-hoa-va-sinh-vat-canh-hung-yen-lan-thu-i-102261224215534512.htm",
+   "summary": "Tối 24/12, tại xã Phụng Công, tỉnh Hưng Yên, Phó Thủ tướng Hồ Quốc Dũng dự lễ khai mạc Festival Hoa và Sinh vật cảnh Hưng Yên lần thứ I - năm 2026 với chủ đề \"Hương sắc miền di sản\".",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-1798123986308679087500.png",
+   "published": "2026-12-24T21:59:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Thí điểm cơ chế mới, mở đường cho công nghệ và mô hình kinh doanh đột phá",
+   "url": "https://mst.gov.vn/thi-diem-co-che-moi-mo-duong-cho-cong-nghe-va-mo-hinh-kinh-doanh-dot-pha-197261218095005077.htm",
+   "summary": "Sự phát triển nhanh chóng của công nghệ mới đòi hỏi cơ chế quản lý linh hoạt, phù hợp với thực tiễn. Thực hiện Nghị quyết số 57-NQ/TW, cơ chế thử nghiệm có kiểm soát (sandbox) đang mở ra không gian để doanh nghiệp thử…",
+   "image": null,
+   "published": "2026-12-24T21:37:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Mở rộng mạng lưới cấp cứu ngoại viện, rút ngắn thời gian tiếp cận người bệnh",
+   "url": "https://suckhoedoisong.vn/mo-rong-mang-luoi-cap-cuu-ngoai-vien-rut-ngan-thoi-gian-tiep-can-nguoi-benh-169261224190728603.htm",
+   "summary": "Sau một tháng triển khai thí điểm ứng dụng công nghệ thông tin trong cấp cứu ngoại viện, Hải Phòng đã đạt một số kết quả bước đầu tích cực trong kết nối cơ sở y tế, định vị phương tiện và điều phối cấp cứu.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/cap-cu-ngoai-vien-24112-1798112861783880886423-0-170-1440-2474-crop-1798114032576603655379.jpg",
+   "published": "2026-12-24T21:37:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Thương mại hóa kết quả nghiên cứu: Khơi thông nguồn lực đổi mới sáng tạo",
+   "url": "https://mst.gov.vn/thuong-mai-hoa-ket-qua-nghien-cuu-khoi-thong-nguon-luc-doi-moi-sang-tao-197261218093723192.htm",
+   "summary": "Nhiều kết quả nghiên cứu khoa học có giá trị nhưng chưa được ứng dụng rộng rãi do vướng mắc về cơ chế giao quyền, định giá, chuyển giao và khai thác tài sản trí tuệ. Thực hiện Nghị quyết số 57-NQ/TW, những cơ chế mới về…",
+   "image": null,
+   "published": "2026-12-24T21:35:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Nghị quyết 57-NQ/TW mở đường cho những đột phá từ cơ sở",
+   "url": "https://mst.gov.vn/nghi-quyet-57-nq-tw-mo-duong-cho-nhung-dot-pha-tu-co-so-197261222155540185.htm",
+   "summary": "Triển khai Nghị quyết số 57-NQ/TW của Bộ Chính trị về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia, năm 2026, các địa phương đã có nhiều chuyển biến tích cực trong hoàn thiện thể…",
+   "image": null,
+   "published": "2026-12-24T21:34:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Hội đồng cấp Nhà nước họp thẩm định xét tặng danh hiệu 'Thầy thuốc Nhân dân', 'Thầy thuốc Ưu tú' lần thứ 15",
+   "url": "https://suckhoedoisong.vn/hoi-dong-cap-nha-nuoc-hop-tham-dinh-xet-tang-danh-hieu-thay-thuoc-nhan-dan-thay-thuoc-uu-tu-lan-thu-15-169261224201926446.htm",
+   "summary": "Chiều 24/12, tại trụ sở Bộ Y tế, Hội đồng cấp Nhà nước xét tặng danh hiệu \"Thầy thuốc Nhân dân\", \"Thầy thuốc Ưu tú\" lần thứ 15 tổ chức cuộc họp thẩm định, xét tặng hai danh hiệu cao quý này.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/edit-btr-hoi-dong-thay-thuoc-nhan-dan-17981217022321197950898-0-0-899-1438-crop-1798122268154744499571.jpeg",
+   "published": "2026-12-24T21:30:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Phó Thủ tướng Thường trực Phạm Gia Túc: Đầu tư đồng bộ nguồn điện và lưới điện, không để thiếu điện",
+   "url": "https://baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-dau-tu-dong-bo-nguon-dien-va-luoi-dien-khong-de-thieu-dien-102261224210004387.htm",
+   "summary": "Ủy viên Bộ Chính trị, Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc yêu cầu kiểm soát chặt chẽ tiến độ từ khâu chuẩn bị đầu tư đến khi các công trình điện đi vào vận hành; đồng thời nhấn mạnh trách nhiệm của Chủ tịch…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-1798120646725201106688.png",
+   "published": "2026-12-24T21:04:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tăng cường dự phòng, phát hiện sớm ung thư phổi tại Việt Nam: Từ bằng chứng khoa học đến định hướng chính sách",
+   "url": "https://suckhoedoisong.vn/tang-cuong-du-phong-phat-hien-som-ung-thu-phoi-tai-viet-nam-tu-bang-chung-khoa-hoc-den-dinh-huong-chinh-sach-169261224195836447.htm",
+   "summary": "Ung thư phổi là nguyên nhân gây tử vong hàng đầu trong các bệnh ung thư tại Việt Nam, với ước tính hơn 21.000 ca tử vong trong năm 2014.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/edit-suc-khoe-phoi-245-1798116558990929282123-77-0-1677-2560-crop-1798117098236192678968.jpeg",
+   "published": "2026-12-24T21:00:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Thách thức của ngành ngân hàng cần vượt qua để thực hiện mục tiêu kép",
+   "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+   "summary": "Mục tiêu tăng trưởng GDP từ 10% trở lên trong năm 2027 đặt ra yêu cầu lớn đối với ngành ngân hàng: vừa đáp ứng nhu cầu vốn, vừa kiểm soát lạm phát, bảo đảm an toàn hệ thống và nâng cao chất lượng tín dụng.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/img0743-1798123743095150229136-0-0-1250-2000-crop-17981237780511198454127.jpg",
+   "published": "2026-12-24T20:49:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Chùm ảnh: Không khí rộn ràng và sắc màu lung linh đón Giáng sinh 2026",
+   "url": "https://baochinhphu.vn/chum-anh-khong-khi-ron-rang-va-sac-mau-lung-linh-don-giang-sinh-2026-102261224194907729.htm",
+   "summary": "Tại nhiều địa phương nơi có đồng bào Công giáo sinh sống, không khí rất nhộn nhịp để chào đón mùa Giáng sinh an lành, ấm áp, nhiều niềm vui và hạnh phúc.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-17981192165132130224934.png",
+   "published": "2026-12-24T20:44:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ Xây dựng: Không để hành khách chậm về quê đón Tết do không có phương tiện vận chuyển",
+   "url": "https://baochinhphu.vn/bo-xay-dung-khong-de-hanh-khach-cham-ve-que-don-tet-do-khong-co-phuong-tien-van-chuyen-102261224182219438.htm",
+   "summary": "Chủ động tăng cường phương tiện, kiểm soát giá vé, hạn chế ùn tắc và xử lý kịp thời các tình huống phát sinh là những yêu cầu trọng tâm của Bộ Xây dựng nhằm bảo đảm người dân đi lại thuận lợi, an toàn trong dịp Tết…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/1798111142302150201758425076536387375056333155339940626592368700ca412136a73c1c53f2a-1798111159600881371715-0-0-731-1170-crop-1798111290658699308521.jpg",
+   "published": "2026-12-24T20:26:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Kiến nghị không cắt giảm biên chế giáo viên tại những địa phương còn thiếu",
+   "url": "https://baochinhphu.vn/kien-nghi-khong-cat-giam-bien-che-giao-vien-tai-nhung-dia-phuong-con-thieu-102261224192120067.htm",
+   "summary": "Thanh Hóa và Đắk Lắk vẫn thiếu hàng nghìn giáo viên so với định mức. Từ thực tiễn bố trí, sử dụng đội ngũ, hai địa phương kiến nghị giao biên chế theo vị trí việc làm và xem xét lộ trình tinh giản phù hợp với đặc thù…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/giao-vien-17981146381172030404156-0-159-942-1666-crop-1798114681720677787470.jpg",
+   "published": "2026-12-24T20:25:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Hải Phòng: Liên tiếp ghi nhận chùm ca sốt xuất huyết Dengue trong gia đình, khu dân cư",
+   "url": "https://baochinhphu.vn/hai-phong-lien-tiep-ghi-nhan-chum-ca-sot-xuat-huyet-dengue-trong-gia-dinh-khu-dan-cu-10226122420253455.htm",
+   "summary": "Nhiều gia đình tại Hải Phòng liên tiếp ghi nhận các thành viên cùng mắc sốt xuất huyết Dengue (SXHD), thậm chí nhiều hộ dân liền kề xuất hiện ca bệnh. Không chỉ đe dọa sức khỏe mọi lứa tuổi, dịch bệnh còn kéo theo gánh…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/toa-dam-hp-1798118371792488954223-0-43-773-1280-crop-1798118544745171640851.png",
+   "published": "2026-12-24T20:20:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Cột mốc biên cương - Mái trường liên cấp",
+   "url": "https://baochinhphu.vn/cot-moc-bien-cuong-mai-truong-lien-cap-102261224190700247.htm",
+   "summary": "Bộ đội Biên phòng đề xuất mô hình “Cột mốc biên cương - Mái trường liên cấp”, đưa các tiết học biên cương vào hoạt động ngoại khóa, đồng thời phối hợp với nhà trường trong quản lý, chăm sóc học sinh nội trú tại các xã…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/noi-tru-1798113898968901204918-31-0-1281-2000-crop-17981139075481053613373.jpg",
+   "published": "2026-12-24T19:59:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Lập quy hoạch chi tiết Cảng hàng không quốc tế Cao Bằng",
+   "url": "https://baochinhphu.vn/lap-quy-hoach-chi-tiet-cang-hang-khong-quoc-te-cao-bang-102261224183557351.htm",
+   "summary": "Việc hình thành Cảng hàng không quốc tế Cao Bằng được kỳ vọng góp phần thúc đẩy du lịch trong nước và quốc tế, phát triển logistics phục vụ xuất khẩu, đồng thời tăng cường năng lực ứng phó khẩn nguy tại khu vực biên…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179811193798015020175842507653638737505633315533994118a45852a7299a03b97b75de09f634c-17981119553141856734144-0-104-659-1158-crop-17981120141962075109577.jpg",
+   "published": "2026-12-24T19:43:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Từ khát vọng bầu trời đến kiến tạo giá trị toàn cầu",
+   "url": "https://baochinhphu.vn/tu-khat-vong-bau-troi-den-kien-tao-gia-tri-toan-cau-102261224193708467.htm",
+   "summary": "Có những doanh nhân làm nên tên tuổi của một doanh nghiệp. Có những doanh nhân mở ra không gian phát triển mới cho cả một nền kinh tế. Hành trình của Anh hùng Lao động, Tiến sĩ Nguyễn Thị Phương Thảo mang dấu ấn của một…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/vietjet-thumb-sang-1500x938-17981158228861573108753-0-0-937-1500-crop-17981158394901373624075.jpg",
+   "published": "2026-12-24T19:38:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Thủ tướng: Điều hành chính sách tiền tệ không được đi theo sau thị trường",
+   "url": "https://baochinhphu.vn/thu-tuong-dieu-hanh-chinh-sach-tien-te-khong-duoc-di-theo-sau-thi-truong-10226122419225543.htm",
+   "summary": "Chiều 24/12, tại Hà Nội, Thủ tướng Chính phủ Lê Minh Hưng dự và phát biểu tại Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 ngành ngân hàng.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-17981149355901282425180.png",
+   "published": "2026-12-24T19:26:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Cần Thơ đặt mục tiêu tăng trưởng từ 10,6% trở lên năm 2027",
+   "url": "https://baochinhphu.vn/can-tho-dat-muc-tieu-tang-truong-tu-106-tro-len-nam-2027-1022612241818397.htm",
+   "summary": "Kinh tế Cần Thơ năm 2026 ước tăng trưởng 9,01%, riêng quý IV tăng 11,85%. Để đạt mục tiêu tăng trưởng từ 10,6% trở lên trong năm 2027, thành phố xác định phải tháo gỡ khó khăn cho doanh nghiệp, đẩy nhanh các dự án trọng…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/17981036294345740915219706052142g6869651457070665936f94f20b87abf2d4f9398944214b362be-1798110542889920657396-0-0-1250-2000-crop-17981105573721028629427.jpg",
+   "published": "2026-12-24T19:11:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Cung ứng điện miền Bắc dự báo căng thẳng trong các tháng cao điểm mùa khô",
+   "url": "https://baochinhphu.vn/cung-ung-dien-mien-bac-du-bao-cang-thang-trong-cac-thang-cao-diem-mua-kho-102261224174306463.htm",
+   "summary": "Theo tính toán của Công ty TNHH MTV Vận hành hệ thống điện và thị trường điện quốc gia – NSMO (Bộ Công Thương), cung ứng điện năm 2027 về cơ bản được bảo đảm, song riêng miền Bắc sẽ diễn biến căng thẳng trong các tháng…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179810883683219244372172792362161631559544437920091f20c1bafe3443eb9cb3955e84fabc78-17981089093401658579434-0-0-450-720-crop-17981089881521981126054.jpg",
+   "published": "2026-12-24T19:09:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Kích hoạt báo động khẩn cấp nhất cứu bệnh nhân nguy kịch",
+   "url": "https://suckhoedoisong.vn/kich-hoat-bao-dong-khan-cap-nhat-cuu-benh-nhan-nguy-kich-169261224165130079.htm",
+   "summary": "Phát hiện bệnh nhân nguy kịch, các bác sĩ kích hoạt báo động Code Blue tiến hành cấp cứu, giúp người bệnh qua cơn nguy kịch.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/img5140-17981056020151483513244-3-0-1130-1803-crop-1798105822184918652819.jpeg",
+   "published": "2026-12-24T19:07:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Cần Thơ đón năm mới 2027 với lễ hội sông nước và pháo hoa tầm cao",
+   "url": "https://baochinhphu.vn/can-tho-don-nam-moi-2027-voi-le-hoi-song-nuoc-va-phao-hoa-tam-cao-102261224175359695.htm",
+   "summary": "Sân khấu nghệ thuật trên mặt nước Bến Ninh Kiều; diễu hành áo bà ba với khoảng 1.000 hội viên, phụ nữ; đại nhạc hội ánh sáng và pháo hoa tầm cao là những điểm nhấn của Lễ hội Văn hóa Sông nước Cần Thơ lần thứ II và các…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/17980973881152648180242411716165g8593982860974632646a7fc31156d17e0617d1624c5bdac436c-179810927098647827554-0-0-1250-2000-crop-17981093088551329896979.jpg",
+   "published": "2026-12-24T19:07:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Kết nối tiêu thụ 500 sản phẩm công nghiệp nông thôn dịp cuối năm",
+   "url": "https://baochinhphu.vn/ket-noi-tieu-thu-500-san-pham-cong-nghiep-nong-thon-dip-cuoi-nam-10226122417532199.htm",
+   "summary": "Khoảng 500 sản phẩm, bộ sản phẩm công nghiệp nông thôn tiêu biểu và đặc sản vùng miền của gần 60 cơ sở sản xuất, hợp tác xã, doanh nghiệp trong nước được giới thiệu tại Ninh Bình, góp phần kết nối cung cầu, mở rộng thị…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179810714956286952015246451535986952015246451535917fcd64e902a367d52c0adef9db3b02f-1798109572221877582339-245-0-1495-2000-crop-1798109607608537872647.jpg",
+   "published": "2026-12-24T19:04:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hà Nội yêu cầu Bệnh viện Đa khoa Hà Thành báo cáo ca tử vong sau khi hút mỡ bụng",
+   "url": "https://suckhoedoisong.vn/ha-noi-yeu-cau-benh-vien-da-khoa-ha-thanh-bao-cao-ca-tu-vong-sau-khi-hut-mo-bung-169261125105720153.htm",
+   "summary": "Sở Y tế Hà Nội yêu cầu bệnh viện tạm dừng kỹ thuật này, phối hợp cơ quan chức năng làm rõ vụ việc.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/benh-vien-da-khoa-ha-thanh-17981087305581779217161-0-212-976-1773-crop-17981087613551492871909.jpg",
+   "published": "2026-12-24T19:03:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tổng Bí thư, Chủ tịch nước Tô Lâm: Xây dựng Văn phòng Trung ương Đảng mẫu mực, đáp ứng yêu cầu tham mưu chiến lược",
+   "url": "https://baochinhphu.vn/tong-bi-thu-chu-tich-nuoc-to-lam-xay-dung-van-phong-trung-uong-dang-mau-muc-dap-ung-yeu-cau-tham-muu-chien-luoc-102261224185226905.htm",
+   "summary": "Chiều 24/12, tại Hà Nội, Văn phòng Trung ương Đảng đã tổ chức Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027. Tổng Bí thư, Chủ tịch nước Tô Lâm dự và phát biểu chỉ đạo Hội nghị.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179811232301622207519155175002177735291393725310641n-179811299393252972696-60-15-651-960-crop-17981130141862053043789.jpg",
+   "published": "2026-12-24T19:02:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Nghiên cứu khoa học phải tạo ra sản phẩm ứng dụng hiệu quả",
+   "url": "https://baochinhphu.vn/nghien-cuu-khoa-hoc-phai-tao-ra-san-pham-ung-dung-hieu-qua-102261224171349158.htm",
+   "summary": "Nghiên cứu khoa học nông nghiệp không thể chỉ dừng ở nghiệm thu đề tài mà phải tạo ra sản phẩm cụ thể, ứng dụng được vào sản xuất và có khả năng thương mại hóa. Liên kết giữa cơ quan quản lý, nhà khoa học và doanh…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/17980953417717828904790881849173782890479088184917341991bd17e838700eb8b5331830be66d-17981070253031719877335-0-0-1250-2000-crop-1798107193755854774817.jpg",
+   "published": "2026-12-24T18:58:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Nuốt viên pin nhỏ như chiếc cúc áo, bé 15 tháng tuổi loét thực quản 5cm",
+   "url": "https://suckhoedoisong.vn/nuot-vien-pin-nho-nhu-chiec-cuc-ao-be-15-thang-tuoi-loet-thuc-quan-5cm-169261224183140314.htm",
+   "summary": "Bé 15 tháng tuổi phải nội soi cấp cứu sau khi nuốt pin cúc áo, khiến thực quản bỏng loét trên đoạn dài 5cm.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/179810831985821568595476641986752156859547664198675ad39d1fce8e4d8b79f1e6e6c8b2ac657-1798111551128525326550-65-0-440-600-crop-17981115624761267873761.jpg",
+   "published": "2026-12-24T18:56:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Bệnh viện Hữu nghị Đa khoa Nghệ An gỡ điểm nghẽn, hướng tới hạng đặc biệt",
+   "url": "https://suckhoedoisong.vn/benh-vien-huu-nghi-da-khoa-nghe-an-go-diem-nghen-huong-toi-hang-dac-biet-169261224181753412.htm",
+   "summary": "Bệnh viện đặt mục tiêu giảm quá tải, phát triển kỹ thuật cao, từng bước hướng tới hạng đặc biệt.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/167a6905-1798110938728511157565-17-0-1617-2560-crop-1798110970758459598831.jpg",
+   "published": "2026-12-24T18:53:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Người mắc ung thư tuyến tiền liệt di căn có thể sống lâu hơn nhờ điều trị",
+   "url": "https://suckhoedoisong.vn/nguoi-mac-ung-thu-tuyen-tien-liet-di-can-co-the-song-lau-hon-nho-dieu-tri-169261224183426458.htm",
+   "summary": "Những tiến bộ trong điều trị giúp nhiều bệnh nhân ung thư tuyến tiền liệt di căn kiểm soát bệnh lâu dài, cải thiện chất lượng sống.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/hopeful-prostate-cancer-care-infographic-17981119993611357378049-13-0-973-1536-crop-1798112007309123599201.png",
+   "published": "2026-12-24T18:52:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Các địa phương công bố môn thi thứ ba vào lớp 10",
+   "url": "https://baochinhphu.vn/cac-dia-phuong-cong-bo-mon-thi-thu-ba-vao-lop-10-102261224183227363.htm",
+   "summary": "Ngay sau khi Bộ Giáo dục và Đào tạo (GD&ĐT) ban hành Quy chế tiếp nhận học sinh đầu cấp giáo dục phổ thông, nhiều địa phương đã công bố môn thi thứ ba trong kỳ thi tuyển sinh vào lớp 10 THPT năm học 2027-2028, giúp học…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/thi-10-17981117606521287007094.jpg",
+   "published": "2026-12-24T18:38:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Vietjet Australia sẵn sàng cất cánh cùng Boeing 737-8 tiên tiến hàng đầu thế giới",
+   "url": "https://baochinhphu.vn/vietjet-australia-san-sang-cat-canh-cung-boeing-737-8-tien-tien-hang-dau-the-gioi-102261224181112661.htm",
+   "summary": "Đón tàu bay thế hệ mới đầu tiên đúng dịp Giáng sinh, Vietjet Australia mở ra một chương mới trên bầu trời Australia, mang đến nhiều cơ hội bay cho người dân, viết tiếp hành trình vươn cánh toàn cầu của Vietjet.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/photo-3-1798110519701874548325-0-0-1250-2000-crop-17981106430501691966937.jpg",
+   "published": "2026-12-24T18:06:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Khởi tố nguyên Phó Chủ tịch UBND phường nhận hối lộ hơn 122 tỷ đồng và 500.000 USD",
+   "url": "https://xaydungchinhsach.chinhphu.vn/khoi-to-nguyen-pho-chu-tich-ubnd-phuong-nhan-hoi-lo-hon-122-ty-dong-va-500000-usd-11926122310313904.htm",
+   "summary": "Trong vụ án đưa hối lộ tổng số tiền hơn 122 tỷ đồng và 500.000 USD, Công an TPHCM đã khởi tố, bắt tạm giam bị can Trần Thị Dung về tội “Đưa hối lộ”; Lê Minh Tuấn Anh, nguyên Phó Chủ tịch Ủy ban nhân dân phường Xuân Hòa…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/23/291-17979963664011390503823-57-0-765-1132-crop-1797996645989926413798.jpg",
+   "published": "2026-12-24T17:47:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Phó Thủ tướng Phạm Thị Thanh Trà: Tiếp tục tinh gọn bộ máy, chuẩn hóa vị trí việc làm, tạo cơ sở cải cách tiền lương",
+   "url": "https://baochinhphu.vn/pho-thu-tuong-pham-thi-thanh-tra-tiep-tuc-tinh-gon-bo-may-chuan-hoa-vi-tri-viec-lam-tao-co-so-cai-cach-tien-luong-102261224173322269.htm",
+   "summary": "Phó Thủ tướng Phạm Thị Thanh Trà yêu cầu tiếp tục rà soát, tinh gọn tổ chức bên trong, sắp xếp đơn vị sự nghiệp công lập phù hợp với đặc thù từng lĩnh vực; đồng thời xây dựng lộ trình cải cách tiền lương hợp lý, chuẩn…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/17981062058431715383575478734384675048172188776148826ef4248782e5fb1cfdcc1a7c0a727d6-17981079192481058969242-196-0-1446-2000-crop-17981084206411573411212.jpg",
+   "published": "2026-12-24T17:43:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Sửa đổi, bổ sung quy định về quản lý thiết bị y tế",
+   "url": "https://suckhoedoisong.vn/sua-doi-bo-sung-quy-dinh-ve-quan-ly-thiet-bi-y-te-169261224171118472.htm",
+   "summary": "Thứ trưởng Bộ Y tế Đỗ Xuân Tuyên khẳng định, việc xây dựng và ban hành Nghị định thay thế Nghị định số 98/2021/NĐ-CP về quản lý thiết bị y tế là yêu cầu cần thiết, khách quan và cấp bách.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/edit-thiet-bi-y-te-2413233-1798107050311247336662-12-0-708-1114-crop-1798107057090709520486.jpeg",
+   "published": "2026-12-24T17:28:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tăng năng suất lao động gắn với tăng thu nhập và an toàn lao động",
+   "url": "https://baochinhphu.vn/tang-nang-suat-lao-dong-gan-voi-tang-thu-nhap-va-an-toan-lao-dong-102261224154309806.htm",
+   "summary": "Trong bối cảnh lợi thế nhân công giá rẻ ngày càng thu hẹp, nâng cao năng suất thực chất gắn với cải thiện thu nhập trở thành yêu cầu sống còn. Các chuyên gia và nhà quản lý đã cùng thảo luận các giải pháp đột phá để…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/ld-17981014721881474036216-0-0-459-734-crop-1798101601069708530781.jpg",
+   "published": "2026-12-24T17:23:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Giải ngân vốn đầu tư công đạt 90,5% kế hoạch",
+   "url": "https://baochinhphu.vn/giai-ngan-von-dau-tu-cong-dat-905-ke-hoach-102261224172112608.htm",
+   "summary": "Bộ Tài chính cho biết, số giải ngân vốn đầu tư công từ đầu năm đến hết ngày 17/12/2026 là 872.412,4 tỷ đồng, đạt 90,5% kế hoạch Thủ tướng Chính phủ giao.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/dtc-1798106670288345568929-0-91-630-1099-crop-1798107577996666006965.jpg",
+   "published": "2026-12-24T17:20:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ ngày 24/12/2026",
+   "url": "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-24-12-2026-102261224172730972.htm",
+   "summary": "Văn phòng Chính phủ vừa có Thông cáo báo chí chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ ngày 24/12/2026.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/luoidien-17981078879191282572189-0-0-600-960-crop-17981079838821094095018.jpg",
+   "published": "2026-12-24T17:16:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Chủ tịch Quốc hội Trần Thanh Mẫn gặp mặt các Đại sứ, Trưởng cơ quan đại diện Việt Nam ở nước ngoài",
+   "url": "https://baochinhphu.vn/chu-tich-quoc-hoi-tran-thanh-man-gap-mat-cac-dai-su-truong-co-quan-dai-dien-viet-nam-o-nuoc-ngoai-102261224171431063.htm",
+   "summary": "Chiều 24/12, tại Nhà Quốc hội, Chủ tịch Quốc hội Trần Thanh Mẫn gặp mặt các Đại sứ, Trưởng cơ quan đại diện Việt Nam ở nước ngoài.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179810716171922207519155175002177735291393725310641h-1798107186440793469819-66-0-1050-1575-crop-1798107254856381346592.jpg",
+   "published": "2026-12-24T17:14:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Tập đoàn VNPT phải làm chủ công nghệ lõi, giải quyết những bài toán lớn của đất nước",
+   "url": "https://baochinhphu.vn/tap-doan-vnpt-phai-lam-chu-cong-nghe-loi-giai-quyet-nhung-bai-toan-lon-cua-dat-nuoc-102261224170443258.htm",
+   "summary": "Phó Thủ tướng Hồ Quốc Dũng đề nghị Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT) tập trung phát triển công nghệ chiến lược, làm chủ công nghệ lõi, giải quyết những bài toán lớn của đất nước; không chỉ là doanh nghiệp…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-1798106786393148777639.png",
+   "published": "2026-12-24T17:14:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hà Nội triển khai đồng bộ các giải pháp, giảm thực chất số điểm úng ngập",
+   "url": "https://baochinhphu.vn/ha-noi-trien-khai-dong-bo-cac-giai-phap-giam-thuc-chat-so-diem-ung-ngap-103261224175611448.htm",
+   "summary": "Chủ tịch UBND thành phố Hà Nội Vũ Đại Thắng yêu cầu các sở, ngành, đơn vị tập trung triển khai đồng bộ các giải pháp phòng, chống úng ngập, bảo đảm giảm thực chất số điểm ngập; đẩy nhanh tiến độ các dự án trọng điểm…",
+   "image": "https://tl.cdnchinhphu.vn/344445545208135680/2026/12/24/241-17981095804171962203166-64-0-1024-1536-crop-1798109696108540376554.jpg",
+   "published": "2026-12-24T16:55:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Đề xuất giảm thời gian giải quyết thủ tục hành chính của cơ quan BHXH đối với một số thủ tục",
+   "url": "https://xaydungchinhsach.chinhphu.vn/de-xuat-giam-thoi-gian-giai-quyet-thu-tuc-hanh-chinh-cua-co-quan-bhxh-doi-voi-mot-so-thu-tuc-119261224163713452.htm",
+   "summary": "Tại dự thảo Nghị định quy định chi tiết Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm xã hội, Bộ Nội vụ đề xuất giảm thời gian giải quyết thủ tục hành chính của cơ quan BHXH đối với một số thủ tục hành chính.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/bhvn-17981048432731252392344-36-0-580-870-crop-17981048494572028474918.jpg",
+   "published": "2026-12-24T16:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Đề xuất quy định tổ chức của Ban Thanh tra nhân dân ở đơn vị có tổ chức công đoàn",
+   "url": "https://xaydungchinhsach.chinhphu.vn/de-xuat-quy-dinh-to-chuc-cua-ban-thanh-tra-nhan-dan-o-don-vi-co-to-chuc-cong-doan-119261224161256737.htm",
+   "summary": "Tại dự thảo Nghị định quy định chi tiết và biện pháp thi hành một số điều của Luật Thực hiện dân chủ ở cơ sở, Bộ Nội vụ đề xuất quy định tổ chức của Ban Thanh tra nhân dân ở đơn vị có tổ chức công đoàn.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17980205384841534243421-0-25-170-297-crop-17981034349851078604433.jpg",
+   "published": "2026-12-24T16:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Cả nước dành một phút tưởng niệm vào 20h ngày 27/7 hằng năm",
+   "url": "https://baochinhphu.vn/ca-nuoc-danh-mot-phut-tuong-niem-vao-20h-ngay-27-7-hang-nam-102261224144210321.htm",
+   "summary": "Ban Tuyên giáo Trung ương vừa ban hành hướng dẫn quán triệt, tuyên truyền và triển khai thực hiện Kết luận số 130 của Bộ Chính trị về hình thức kỷ niệm, tri ân các bậc tiền nhân, anh hùng dân tộc, các tầng lớp Nhân dân…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/anh-man-hinh-2026-12-24-luc-14-28-26-1798097985484115703244-115-0-1253-1820-crop-1798098016346950695469.png",
+   "published": "2026-12-24T16:44:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "VietPhoenixAir mở đường bay Hà Nội-Cà Mau, đón thêm Airbus A321",
+   "url": "https://baochinhphu.vn/vietphoenixair-mo-duong-bay-ha-noi-ca-mau-don-them-airbus-a321-10226122416312673.htm",
+   "summary": "VietPhoenixAir chính thức khai trương đường bay thẳng Hà Nội-Cà Mau ngay trong ngày đầu tiên sân bay Cà Mau hoạt động trở lại. Cùng ngày, VietPhoenixAir tiếp nhận thêm tàu bay Airbus A321, tạo nền tảng quan trọng để…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/image001-17981045104911327326739-83-0-1333-2000-crop-17981045167631903187206.png",
+   "published": "2026-12-24T16:35:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tổng Giám đốc MSD Việt Nam: Chúng tôi đồng hành cùng Việt Nam hiện thực hóa các mục tiêu chăm sóc sức khỏe nhân dân",
+   "url": "https://baochinhphu.vn/tong-giam-doc-msd-viet-nam-chung-toi-dong-hanh-cung-viet-nam-hien-thuc-hoa-cac-muc-tieu-cham-soc-suc-khoe-nhan-dan-102261224164242223.htm",
+   "summary": "Theo ông Andreas Riedel, Chủ tịch Hội đồng thành viên kiêm Tổng Giám đốc MSD Việt Nam, Nghị quyết 72 của Bộ Chính trị và Chỉ thị 52 của Ban Bí thư thể hiện tầm nhìn dài hạn và quyết tâm của Việt Nam trong chăm sóc sức…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/photo-1798105239837-17981052403011251345124-28-0-418-624-crop-17981053098992031889937.jpg",
+   "published": "2026-12-24T16:33:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Quản trị ngành Y tế bằng dữ liệu: Từ truy xuất nguồn gốc đến bảo vệ sức khỏe nhân dân",
+   "url": "https://suckhoedoisong.vn/quan-tri-nganh-y-te-bang-du-lieu-tu-truy-xuat-nguon-goc-den-bao-ve-suc-khoe-nhan-dan-169261224160703467.htm",
+   "summary": "Xây dựng hệ thống định danh, xác thực và truy xuất nguồn gốc thực phẩm, dược phẩm, vật tư và thiết bị y tế không đơn thuần là một nhiệm vụ công nghệ.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/edit-tt-co-24-1798103189524291522868-25-0-705-1088-crop-1798103210247972781652.jpeg",
+   "published": "2026-12-24T16:31:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Phê duyệt Danh mục 36 công trình lưới điện cấp bách giai đoạn 2026-2030",
+   "url": "https://baochinhphu.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-102261224160015119.htm",
+   "summary": "Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc vừa ký Quyết định số 2581/QĐ-TTg ngày 24/12/2026 của Thủ tướng Chính phủ phê duyệt Danh mục công trình lưới điện cấp bách giai đoạn 2026-2030.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/thumb-18211104b27-1798102497784342152140-1798102682766892518191.jpg",
+   "published": "2026-12-24T16:28:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chỉ đạo điều hành",
+   "type": "rss"
+  },
+  {
+   "title": "VNPT và KDDI ra mắt thương hiệu di động số Dayup, trao quyền chủ động cho người dùng",
+   "url": "https://baochinhphu.vn/vnpt-va-kddi-ra-mat-thuong-hieu-di-dong-so-dayup-trao-quyen-chu-dong-cho-nguoi-dung-102261224152501053.htm",
+   "summary": "Tập đoàn VNPT và KDDI Corporation vừa công bố Dayup - thương hiệu di động số dành cho thế hệ trẻ. Thương hiệu này hướng tới một trải nghiệm minh bạch và thích ứng theo nhu cầu, người dùng được toàn quyền chủ động lựa…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/dayup-17980995323621954088578-57-0-1070-1620-crop-1798100649457645961800.jpg",
+   "published": "2026-12-24T16:27:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Ngân hàng tăng tốc tín dụng, giữ mặt bằng lãi suất cho vay hợp lý",
+   "url": "https://baochinhphu.vn/ngan-hang-tang-toc-tin-dung-giu-mat-bang-lai-suat-cho-vay-hop-ly-102261224154947323.htm",
+   "summary": "Nhu cầu vốn của nền kinh tế tiếp tục tăng cao, trong khi huy động vốn năm 2027 được dự báo đối mặt nhiều sức ép. Bài toán đặt ra với các ngân hàng không chỉ là đẩy mạnh tín dụng, mà còn phải cân đối nguồn vốn, kiểm soát…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/20260919183128-14images-1798103012150845365293-40-0-451-658-crop-17981030194121458023227.jpg",
+   "published": "2026-12-24T15:55:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Luật Bảo hiểm y tế - Văn bản hợp nhất số 212/2026/VBHN-LQ-VPQH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/luat-bao-hiem-y-te-van-ban-hop-nhat-so-212-2026-vbhn-lq-vpqh-119261224154750581.htm",
+   "summary": "Toàn văn Văn bản hợp nhất số 212/2026/VBHN-LQ-VPQH của Văn phòng Quốc hội: Luật Bảo hiểm y tế.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/thumb-nhaquochoi-17981016495371227010950-1798101651244497228458.jpg",
+   "published": "2026-12-24T15:47:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Đến 2030, hình thành và phát triển chuỗi dịch vụ du lịch y tế chất lượng cao",
+   "url": "https://baochinhphu.vn/den-2030-hinh-thanh-va-phat-trien-chuoi-dich-vu-du-lich-y-te-chat-luong-cao-102261224145717068.htm",
+   "summary": "Phó Thủ tướng Phạm Thị Thanh Trà ký Quyết định số 2526/QĐ-TTg phê duyệt Đề án “Phát triển du lịch y tế giai đoạn 2026 - 2030” (Đề án).",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/du-lich-chua-lanh-top-10-diem-healing-mien-trung-tay-nguyen-nam-2025-1-1117-1798101041511139696878-0-0-750-1200-crop-1798101137057937267632.jpg",
+   "published": "2026-12-24T15:41:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chỉ đạo điều hành",
+   "type": "rss"
+  },
+  {
+   "title": "Bé trai 39 tháng tuổi chỉ nặng 10 kg mắc lao toàn thể, cảnh báo bệnh dễ bị bỏ sót",
+   "url": "https://suckhoedoisong.vn/be-trai-39-thang-tuoi-chi-nang-10-kg-mac-lao-toan-the-canh-bao-benh-de-bi-bo-sot-169261224142538865.htm",
+   "summary": "Nhập viện trong tình trạng suy dinh dưỡng nặng, thiếu máu, sốt kéo dài và nổi hạch nhiều nơi, bé trai 39 tháng tuổi ở Tuyên Quang được các bác sĩ chẩn đoán mắc lao toàn thể.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/lao-toan-the-1798096993951476576818-48-0-703-1048-crop-17980971012971336786383.jpg",
+   "published": "2026-12-24T15:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Cảnh giác lừa đảo trực tuyến khi mua vé xe khách dịp Tết Nguyên đán",
+   "url": "https://baochinhphu.vn/canh-giac-lua-dao-truc-tuyen-khi-mua-ve-xe-khach-dip-tet-nguyen-dan-102261224145251795.htm",
+   "summary": "Theo các doanh nghiệp vận tải, trước những thủ đoạn ngày càng tinh vi, hành khách cần nâng cao cảnh giác khi tìm kiếm và mua vé xe trực tuyến. Việc kiểm tra kỹ thông tin nhà xe, kênh bán vé và tài khoản nhận tiền trước…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/17980985898151502017584250765363873750563331553399443f38de706afb1d599055f3cd86a928f-17980986246972120150993-115-0-1365-2000-crop-17980987142431011215338.jpg",
+   "published": "2026-12-24T15:33:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Luật Khám bệnh, Chữa bệnh - Văn bản hợp nhất số 214/2026/VBHN-LQ-VPQH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/luat-kham-benh-chua-benh-van-ban-hop-nhat-so-214-2026-vbhn-lq-vpqh-119261224153227832.htm",
+   "summary": "Toàn văn Văn bản hợp nhất số 214/2026/VBHN-LQ-VPQH của Văn phòng Quốc hội: Luật Khám bệnh, chữa bệnh.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/thumb-nhaquochoi-17980993771801372617274-17981009747461458479193.jpg",
+   "published": "2026-12-24T15:32:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Tổng Bí thư, Chủ tịch nước Tô Lâm: Giải quyết dứt điểm những tồn đọng kéo dài, chủ động ngăn ngừa lãng phí mới",
+   "url": "https://baochinhphu.vn/tong-bi-thu-chu-tich-nuoc-to-lam-giai-quyet-dut-diem-nhung-ton-dong-keo-dai-chu-dong-ngan-ngua-lang-phi-moi-10226122415190427.htm",
+   "summary": "Sáng 24/12, tại Hà Nội, Ban Chỉ đạo Trung ương về phòng, chống tham nhũng, lãng phí, tiêu cực (Ban Chỉ đạo Trung ương) đã tổ chức Hội nghị toàn quốc tổng kết công tác phòng, chống tham nhũng, lãng phí, tiêu cực năm…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/2a05089037c5b49bedd4-1798099624134170406593-86-0-599-820-crop-1798099678542703987709.jpg",
+   "published": "2026-12-24T15:21:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Điều chỉnh giá xăng dầu từ 15h ngày 24/12",
+   "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+   "summary": "Chiều 24/12, liên Bộ Công Thương-Tài chính thông báo về việc điều chỉnh giá bán lẻ các mặt hàng xăng dầu, áp dụng từ 14h cùng ngày.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/gia-xang-dau-dong-loat-giam-manh-copy-1-17974931960462011903645-17980984983441215304685-0-36-600-996-crop-17980985443771706134813.jpg",
+   "published": "2026-12-24T15:18:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Đại tướng Phan Văn Giang dự Hội nghị tổng kết năm 2026 của Quân khu 9",
+   "url": "https://baochinhphu.vn/dai-tuong-phan-van-giang-du-hoi-nghi-tong-ket-nam-2026-cua-quan-khu-9-102261224145057269.htm",
+   "summary": "Bộ Tư lệnh Quân khu 9 tổ chức Hội nghị tổng kết công tác quân sự, quốc phòng năm 2026 vào sáng nay (24/12). Đại tướng Phan Văn Giang, Ủy viên Bộ Chính trị, Phó Thủ tướng Chính phủ, Bộ trưởng Bộ Quốc phòng dự, phát biểu…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/aaa-17980984578361803370297-45-0-418-597-crop-17980984664751566836557.jpg",
+   "published": "2026-12-24T15:17:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Luật Căn cước - Văn bản hợp nhất số 189/2026/VBHN-LQ-VPQH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-so-189-2026-vbhn-lq-vpqh-luat-can-cuoc-11926122415040666.htm",
+   "summary": "Toàn văn Văn bản hợp nhất số 189/2026/VBHN-LQ-VPQH của Văn phòng Quốc hội: Luật Căn cước.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/thumb-nhaquochoi-17980993771801372617274-17980993790161653031794.jpg",
+   "published": "2026-12-24T15:03:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thêm 5.115 căn hộ nhà ở xã hội được xây dựng tại Quảng Ninh",
+   "url": "https://baochinhphu.vn/them-5115-can-ho-nha-o-xa-hoi-duoc-xay-dung-tai-quang-ninh-102261224150643307.htm",
+   "summary": "Với tổng vốn đầu tư hơn 4.800 tỷ đồng, quy mô gần 30 ha, dự án nhà ở xã hội và cho thuê CASA LIEN HOA dự kiến cung cấp 5.115 căn hộ, mở rộng cơ hội an cư cho người lao động, đồng thời góp phần hình thành không gian đô…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/b31e8aba-b5e1-46c9-88fe-afafd666c519-17980992851141245983163-0-0-674-1078-crop-1798099530173158354891.jpeg",
+   "published": "2026-12-24T14:55:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "LUẬT THUẾ THU NHẬP DOANH NGHIỆP - Văn bản hợp nhất số 191/2026/VBHN-LQ-VPQH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/luat-thue-thu-nhap-doanh-nghiep-11926122414504936.htm",
+   "summary": "Toàn văn Văn bản hợp nhất số 191/2026/VBHN-LQ-VPQH của Văn phòng Quốc hội: Luật Thuế thu nhập doanh nghiệp.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/thumb-nhaquochoi-1798098341965774782657-17980983435421581586387.jpg",
+   "published": "2026-12-24T14:50:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Diễn tập ứng phó sự cố bức xạ hạt nhân tại Bệnh viện K",
+   "url": "https://suckhoedoisong.vn/dien-tap-ung-pho-su-co-buc-xa-hat-nhan-tai-benh-vien-k-169261224140921554.htm",
+   "summary": "An toàn bức xạ là yêu cầu xuyên suốt trong hoạt động chuyên môn của Bệnh viện K, đặc biệt tại các lĩnh vực Y học hạt nhân và xạ trị.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/dien-tap-an-toan-bu-xa-hat-nhan-3-17980956216091776047314-189-0-1552-2181-crop-17980961536701353129158.jpg",
+   "published": "2026-12-24T14:50:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hải Phòng: Rét đậm kéo dài, số ca nhập viện tăng",
+   "url": "https://suckhoedoisong.vn/hai-phong-ret-dam-keo-dai-so-ca-nhap-vien-tang-169261223171419681.htm",
+   "summary": "Khoảng tuần nay, thời tiết rét đậm kéo dài khiến tỉ lệ số ca nhập viện tại một số bệnh viện ở Hải Phòng tăng.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/khu-vuc-dang-ky-kham-bvdkhd-17980876703491332506966-107-0-1707-2560-crop-1798090738510726217552.jpg",
+   "published": "2026-12-24T14:47:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hơn 10 lít dịch nâu đen được hút từ bụng người phụ nữ 62 tuổi",
+   "url": "https://suckhoedoisong.vn/hon-10-lit-dich-nau-den-duoc-hut-tu-bung-nguoi-phu-nu-62-tuoi-169261224120810166.htm",
+   "summary": "Bụng to dần trong hơn một năm nhưng chưa đi khám, người phụ nữ chỉ đến bệnh viện khi xuất hiện đau lưng, tiểu khó.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/10-lit-dich-1798088353952538609632-146-0-1396-2000-crop-1798088360834476403342.jpg",
+   "published": "2026-12-24T14:43:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Luật Thuế thu nhập cá nhân - Văn bản hợp nhất số 192/2026/VBHN-LQ-VPQH",
+   "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-so-192-2026-vbhn-lq-vpqh-luat-thue-thu-nhap-ca-nhan-119261224143324545.htm",
+   "summary": "Toàn văn Văn bản hợp nhất số 192/2026/VBHN-LQ-VPQH của Văn phòng Quốc hội: Luật Thuế thu nhập cá nhân.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/tienluong1-1798097586673608010411.jpeg",
+   "published": "2026-12-24T14:42:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Thông tư số 113/2026/TT-BGDĐT: Quy định mới về TUYỂN SINH VÀO LỚP 10 THPT",
+   "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-113-2026-tt-bgddt-quy-dinh-moi-ve-tuyen-sinh-vao-lop-10-trung-hoc-pho-thong-119261223151245399.htm",
+   "summary": "Quy định mới về tuyển sinh vào lớp 10 trung học phổ thông tại Thông tư số 113/2026/TT-BGDĐT ngày 22/12/2026 ban hành Quy chế tiếp nhận học sinh đầu cấp giáo dục phổ thông.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/23/top-20-truong-co-diem-chuan-thap-nhat-tphcm-nam-2026-1817-1798012113805-1798012113924632164294-17-0-1017-1600-crop-1798013512131395397484.jpg",
+   "published": "2026-12-24T14:20:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Lừa đảo chiếm đoạt tài sản, đưa hối lộ, Shark Thủy bị tuyên án chung thân",
+   "url": "https://baochinhphu.vn/lua-dao-chiem-doat-tai-san-dua-hoi-lo-shark-thuy-bi-tuyen-an-chung-than-102261224135253171.htm",
+   "summary": "Ngày 24/12, Hội đồng xét xử sơ thẩm Tòa án nhân dân (TAND) TP. Hà Nội đã tuyên án bị cáo Nguyễn Ngọc Thủy (Shark Thủy) và 28 đồng phạm trong vụ án lừa đảo chiếm đoạt tài sản, với tổng số tiền bị chiếm đoạt được xác định…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/cac-bi-cao-17980952425111044895592-0-0-1170-1872-crop-17980952486121968602780.jpg",
+   "published": "2026-12-24T14:19:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Chính sách đã mở đường, cần quyết liệt thực thi để khoa học công nghệ đi vào cuộc sống",
+   "url": "https://baochinhphu.vn/chinh-sach-da-mo-duong-can-quyet-liet-thuc-thi-de-khoa-hoc-cong-nghe-di-vao-cuoc-song-102261224135848.htm",
+   "summary": "Các quy định pháp luật đã và đang từng bước tháo gỡ những rào cản lớn đối với hoạt động nghiên cứu khoa học, phát triển công nghệ và thương mại hóa kết quả nghiên cứu. Tuy nhiên, từ chính sách đến thực tiễn vẫn còn…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/khoa-hoc-cong-nghe-1798095470851610995507-29-0-515-777-crop-17980955006501966351305.jpg",
+   "published": "2026-12-24T14:11:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Ngành giáo dục cần đổi mới tư duy, hành động, hướng đến kết quả thực chất",
+   "url": "https://baochinhphu.vn/nganh-giao-duc-can-doi-moi-tu-duy-hanh-dong-huong-den-ket-qua-thuc-chat-102261224123841231.htm",
+   "summary": "Phó Thủ tướng Chính phủ Lê Tiến Châu nhấn mạnh, đối với ngành giáo dục, điều cần đổi mới trong năm 2027 chính là quyết tâm, tư duy và hành động cụ thể để hướng đến kết quả thực chất. Việc gì đã cam kết với các em học…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-1798090598157890487594.png",
+   "published": "2026-12-24T12:46:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "5 chuyển biến trong tư duy của ngành giáo dục",
+   "url": "https://baochinhphu.vn/5-chuyen-bien-trong-tu-duy-cua-nganh-giao-duc-102261224123254979.htm",
+   "summary": "Phát biểu tại hội nghị, Bộ trưởng Bộ GD&ĐT Hoàng Minh Sơn chia sẻ về những chuyển biến trong tư duy và cách làm của ngành giáo dục.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/img-0052-17980903181771909098984-71-0-1145-1718-crop-17980903223501528382677.jpg",
+   "published": "2026-12-24T12:37:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Cứ 100 bé gái chào đời, Đà Nẵng có gần 106 bé trai",
+   "url": "https://suckhoedoisong.vn/cu-100-be-gai-chao-doi-da-nang-co-gan-106-be-trai-169261224114938751.htm",
+   "summary": "Năm 2026, Đà Nẵng duy trì vững chắc mức sinh thay thế, đồng thời giữ tỷ số giới tính khi sinh trong ngưỡng cân bằng tự nhiên.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/dan-so-1798087705789464494592-0-34-803-1319-crop-17980877131881639201111.jpg",
+   "published": "2026-12-24T12:32:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tiếp tục hoàn thiện thể chế, ưu tiên nguồn lực phát triển vùng đồng bào dân tộc thiểu số và miền núi",
+   "url": "https://baochinhphu.vn/tiep-tuc-hoan-thien-the-che-uu-tien-nguon-luc-phat-trien-vung-dong-bao-dan-toc-thieu-so-va-mien-nui-102261224122503136.htm",
+   "summary": "Phó Thủ tướng Hồ Quốc Dũng yêu cầu tiếp tục hoàn thiện thể chế, nâng cao hiệu quả tổ chức thực hiện chính sách dân tộc, tôn giáo; ưu tiên nguồn lực giải quyết những vấn đề thiết yếu của đồng bào dân tộc thiểu số, nâng…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-17980898636861417639381.png",
+   "published": "2026-12-24T12:30:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Trạm y tế sau sắp xếp: Giữ gần dân, không gián đoạn khám, chữa bệnh",
+   "url": "https://suckhoedoisong.vn/tram-y-te-sau-sap-xep-giu-gan-dan-khong-gian-doan-kham-chua-benh-169261224081853713.htm",
+   "summary": "Nghệ An sắp xếp 457 trạm y tế thành 130 trạm, chuyển giao về cấp xã quản lý, bảo đảm khám chữa bệnh liên tục cho người dân.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/sap-xep-tram-y-te-nghe-an3-179807505939587940568-295-0-1895-2560-crop-17980751248812024779212.jpg",
+   "published": "2026-12-24T12:20:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Phát triển văn hóa Việt Nam: Phát huy trí tuệ và trách nhiệm của đội ngũ trí thức",
+   "url": "https://baochinhphu.vn/phat-trien-van-hoa-viet-nam-phat-huy-tri-tue-va-trach-nhiem-cua-doi-ngu-tri-thuc-102261224102334306.htm",
+   "summary": "Trong bối cảnh đất nước bước vào kỷ nguyên phát triển mới, đội ngũ trí thức cần phát huy vai trò tiên phong trong định hướng giá trị, bảo tồn và phát huy di sản, thúc đẩy công nghiệp văn hóa, chuyển đổi số, góp phần xây…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/base64-1798082539535596114279.png",
+   "published": "2026-12-24T11:35:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Đề xuất nhiều quy định mới trong thực hiện dân chủ ở cơ sở",
+   "url": "https://baochinhphu.vn/de-xuat-nhieu-quy-dinh-moi-trong-thuc-hien-dan-chu-o-co-so-102261224111018659.htm",
+   "summary": "Bộ Nội vụ xây dựng dự thảo Nghị định quy định chi tiết và biện pháp thi hành một số điều của Luật Thực hiện dân chủ ở cơ sở (sửa đổi), được Quốc hội thông qua ngày 20/11/2026, có hiệu lực thi hành từ ngày 1/3/2027.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/bo-nvvvvvvvvvvvvvvvvvvvvvvvvvvvv-1798084824250683419121-37-0-568-850-crop-1798084832566355319964.jpg",
+   "published": "2026-12-24T11:31:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Thái Nguyên phát triển hạ tầng số, nâng cao hiệu quả ứng dụng khoa học và công nghệ",
+   "url": "https://mst.gov.vn/thai-nguyen-phat-trien-ha-tang-so-nang-cao-hieu-qua-ung-dung-khoa-hoc-va-cong-nghe-197261223141541085.htm",
+   "summary": "Năm 2026, Thái Nguyên ghi nhận nhiều chuyển biến trong phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số, với chỉ số đổi mới sáng tạo cấp địa phương (PII) tăng 5 bậc, xếp thứ 8/34 tỉnh, thành phố. Tỉnh…",
+   "image": null,
+   "published": "2026-12-24T11:22:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Tuyên Quang tăng cường hỗ trợ cán bộ cấp xã trong chuyển đổi số và xử lý nghiệp vụ",
+   "url": "https://mst.gov.vn/tuyen-quang-tang-cuong-ho-tro-can-bo-cap-xa-trong-chuyen-doi-so-va-xu-ly-nghiep-vu-197261222220925504.htm",
+   "summary": "Sáng 21/12/2026, Ban Thường vụ Tỉnh ủy Tuyên Quang tổ chức Hội nghị triển khai lực lượng hỗ trợ cán bộ cấp xã theo tinh thần chỉ đạo của Ban Tổ chức Trung ương. Trong đó, Sở Khoa học và Công nghệ tỉnh Tuyên Quang được…",
+   "image": null,
+   "published": "2026-12-24T11:21:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Bình Liêu phổ cập kỹ năng số, nâng cao chất lượng phục vụ người dân",
+   "url": "https://mst.gov.vn/binh-lieu-pho-cap-ky-nang-so-nang-cao-chat-luong-phuc-vu-nguoi-dan-197261222145113651.htm",
+   "summary": "Với 502 người hoàn thành chương trình “Bình dân học vụ số”, đạt tỷ lệ 94,2%, xã Bình Liêu, Quảng Ninh đang từng bước nâng cao năng lực số cho đội ngũ cán bộ, viên chức và người dân, góp phần đổi mới phương thức làm…",
+   "image": null,
+   "published": "2026-12-24T11:21:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quảng Ninh chuẩn hóa vùng nguyên liệu, nâng tầm thương hiệu chè Đường Hoa",
+   "url": "https://mst.gov.vn/quang-ninh-chuan-hoa-vung-nguyen-lieu-nang-tam-thuong-hieu-che-duong-hoa-197261222144450383.htm",
+   "summary": "Từ chuyển đổi vùng nguyên liệu theo hướng hữu cơ đến chuẩn hóa quy trình chế biến, xây dựng thương hiệu, Trà Việt Tú đang từng bước nâng cao giá trị chè Đường Hoa. Với 6 sản phẩm đạt OCOP 5 sao cấp quốc gia, doanh…",
+   "image": null,
+   "published": "2026-12-24T11:20:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Lạng Sơn nâng cao giá trị sản phẩm bản địa từ khởi nghiệp sáng tạo",
+   "url": "https://mst.gov.vn/lang-son-nang-cao-gia-tri-san-pham-ban-dia-tu-khoi-nghiep-sang-tao-197261222142914376.htm",
+   "summary": "Thông qua chế biến sâu, ứng dụng khoa học, công nghệ và chuyển đổi số, các dự án khởi nghiệp sáng tạo tại Lạng Sơn đang từng bước khai thác lợi thế bản địa, nâng cao giá trị nông sản, đa dạng hóa sản phẩm và mở rộng cơ…",
+   "image": null,
+   "published": "2026-12-24T11:19:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Ứng dụng tiến bộ kỹ thuật phát triển nghề nuôi rươi theo hướng hữu cơ",
+   "url": "https://mst.gov.vn/ung-dung-tien-bo-ky-thuat-phat-trien-nghe-nuoi-ruoi-theo-huong-huu-co-197261222222313729.htm",
+   "summary": "Xã Tây Thụy Anh, tỉnh Hưng Yên đang triển khai mô hình nuôi rươi sử dụng thức ăn tự chế kết hợp phân hữu cơ cải tạo đất, hướng tới hoàn thiện quy trình kỹ thuật, nâng cao năng suất, chất lượng sản phẩm và phát huy tiềm…",
+   "image": null,
+   "published": "2026-12-24T11:16:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Năm bản lề 2026: Chuyển động mạnh mẽ trong công tác dân tộc, tín ngưỡng, tôn giáo",
+   "url": "https://baochinhphu.vn/nam-ban-le-2026-chuyen-dong-manh-me-trong-cong-tac-dan-toc-tin-nguong-ton-giao-102261224105755648.htm",
+   "summary": "Ngày 24/12, tại Hà Nội, Bộ Dân tộc và Tôn giáo tổ chức Hội nghị tổng kết công tác dân tộc, tôn giáo năm 2026 và triển khai nhiệm vụ năm 2027.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/bo-tr-17980831646131221582216-44-0-1244-1920-crop-17980831732721601357919.jpg",
+   "published": "2026-12-24T11:12:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Xã hội",
+   "type": "rss"
+  },
+  {
+   "title": "Nhiều người đã được gỡ bỏ tạm hoãn xuất cảnh, thêm cơ hội cho các trường hợp còn vướng mắc",
+   "url": "https://baochinhphu.vn/nhieu-nguoi-da-duoc-go-bo-tam-hoan-xuat-canh-them-co-hoi-cho-cac-truong-hop-con-vuong-mac-102261224113046838.htm",
+   "summary": "Việc nhiều người được gỡ tạm hoãn xuất cảnh mở ra hướng tháo gỡ khó khăn cho người nộp thuế. Tuy nhiên, xử lý hồ sơ mạo danh, doanh nghiệp ngừng hoạt động vẫn là bài toán cần giải quyết.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/a-toa-dam-1-thue-1-17980865005161689471100-0-0-1250-2000-crop-1798086548625832793579.jpg",
+   "published": "2026-12-24T11:09:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Sửa cách tính trợ cấp một lần khi nghỉ hưu",
+   "url": "https://xaydungchinhsach.chinhphu.vn/sua-cach-tinh-tro-cap-mot-lan-khi-nghi-huu-119261223155017781.htm",
+   "summary": "Luật số 53/2026/QH16 sửa đổi, bổ sung một số điều của Luật BHXH 2024, có hiệu lực từ ngày 01/3/2027, bổ sung quy định về cách tính tháng lẻ khi xác định mức hưởng trợ cấp một lần khi nghỉ hưu.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/23/chinhsach-17980156920751625207603-0-0-853-1365-crop-17980156939641525339184.jpg",
+   "published": "2026-12-24T11:07:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Điều kiện hưởng chính sách học sinh bán trú",
+   "url": "https://baochinhphu.vn/dieu-kien-huong-chinh-sach-hoc-sinh-ban-tru-102261224145845287.htm",
+   "summary": "Gia đình ông Nguyễn Văn Tiệp có hộ khẩu thường trú tại thôn đặc biệt khó khăn thuộc xã khu vực III miền núi. Con ông đang học lớp 2 tại trường tiểu học đóng trên địa bàn xã khu vực I miền núi.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/bantru-17980990071591025190659-0-0-434-694-crop-1798099009136323262418.jpg",
+   "published": "2026-12-24T11:05:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Tiếp nhận 118 tỷ đồng chăm lo cho trẻ có hoàn cảnh khó khăn",
+   "url": "https://suckhoedoisong.vn/tiep-nhan-118-ty-dong-cham-lo-cho-tre-co-hoan-canh-kho-khan-169261224104830182.htm",
+   "summary": "Tại chương trình nghệ thuật \"Mùa xuân cho em\" lần thứ 20, Quỹ Bảo trợ trẻ em Việt Nam tiếp nhận cam kết tài trợ hơn 118 tỷ đồng từ các tổ chức, doanh nghiệp và cá nhân để hỗ trợ trẻ em có hoàn cảnh đặc biệt, khó khăn.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/bo-truong-quy-bao-tro-tre-em-6-17980804092031872757674-0-241-1076-1963-crop-17980841018711034779133.jpg",
+   "published": "2026-12-24T11:00:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Sân bay Cà Mau đón chuyến bay đầu tiên sau nâng cấp",
+   "url": "https://baochinhphu.vn/san-bay-ca-mau-don-chuyen-bay-dau-tien-sau-nang-cap-102261224095848685.htm",
+   "summary": "Sau khoảng 16 tháng thi công, Cảng hàng không Cà Mau đã được mở rộng, nâng cấp, đủ khả năng tiếp nhận tàu bay Airbus A320, A321 và tương đương, nâng công suất thiết kế nhà ga lên 500.000 hành khách/năm.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/179807910067929993153871381248262999315387138124826594a304dfd5969ba7de8ef062de236a3-179808049158528947487-0-0-1250-2000-crop-17980806544471833891146.jpg",
+   "published": "2026-12-24T10:43:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Định hướng cải cách tiền lương: Trả lương theo vị trí việc làm; xây dựng bảng lương mới; sắp xếp lại các chế độ phụ cấp",
+   "url": "https://xaydungchinhsach.chinhphu.vn/dinh-huong-cai-cach-tien-luong-khu-vuc-cong-va-khu-vuc-doanh-nghiep-119261221092914989.htm",
+   "summary": "Định hướng cải cách tiền lương khu vực công và khu vực doanh nghiệp nêu tại tham luận về “Cải cách chính sách tiền lương và bảo hiểm xã hội: yêu cầu, định hướng và giải pháp” của Cục Tiền lương và Bảo hiểm xã hội, Bộ…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/21/tienluong1-17978197233861714153139.jpeg",
+   "published": "2026-12-24T10:35:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "10 dấu ấn nổi bật của ngành Y tế TPHCM năm 2026",
+   "url": "https://suckhoedoisong.vn/10-dau-an-noi-bat-cua-nganh-y-te-tphcm-nam-2026-169261224092428708.htm",
+   "summary": "Ngành Y tế TPHCM đã có nhiều chính sách nhân văn, thành tựu y học chuyên sâu và những đổi mới trong chăm sóc sức khỏe cộng đồng.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/hinh-y-te-24-12-17980789288491025346382-0-3-767-1230-crop-17980789770681706843010.jpg",
+   "published": "2026-12-24T10:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Điều gì giữ chân nhân viên, chuyên viên y tế gắn bó lâu dài cùng Long Châu?",
+   "url": "https://suckhoedoisong.vn/dieu-gi-giu-chan-nhan-vien-chuyen-vien-y-te-gan-bo-lau-dai-cung-long-chau-16926122407524095.htm",
+   "summary": "Ngày 17/12, Long Châu vào \"Top 10 Nơi làm việc tốt nhất Việt Nam\" ngành dược - thiết bị y tế - chăm sóc sức khỏe.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/1-17980734071201020474006-0-0-1280-2048-crop-17980735342951735675068.jpg",
+   "published": "2026-12-24T09:49:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "PVFCCo - Phú Mỹ ước vượt kế hoạch năm, củng cố các động lực tăng trưởng mới",
+   "url": "https://baochinhphu.vn/pvfcco-phu-my-uoc-vuot-ke-hoach-nam-cung-co-cac-dong-luc-tang-truong-moi-102261224091528249.htm",
+   "summary": "Tổng công ty Phân bón và Hóa chất Dầu khí (PVFCCo) dự kiến hoàn thành vượt mức toàn bộ 5 chỉ tiêu đặt ra theo kế hoạch kinh doanh năm 2026.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/anh-1-1798078454614686963484-0-64-844-1414-crop-1798078493673225500647.png",
+   "published": "2026-12-24T09:41:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Đấu thầu, đàm phán giá thuốc năm 2026 giúp tiết kiệm gần 4.000 tỷ đồng",
+   "url": "https://suckhoedoisong.vn/dau-thau-dam-phan-gia-thuoc-nam-2026-giup-tiet-kiem-gan-4000-ty-dong-169261224073944941.htm",
+   "summary": "Năm 2026, công tác đấu thầu tập trung quốc gia và đàm phán giá thuốc dự kiến giúp tiết kiệm gần 4.000 tỷ đồng...",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/24/edit-le-duc-luan-243-1798072759790230330640-32-0-621-942-crop-17980727757961761884913.jpeg",
+   "published": "2026-12-24T09:38:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Thị trường gỗ nội địa: Khơi thông chuỗi cung ứng và đổi mới chính sách mua sắm công",
+   "url": "https://baochinhphu.vn/thi-truong-go-noi-dia-khoi-thong-chuoi-cung-ung-va-doi-moi-chinh-sach-mua-sam-cong-102261224082840946.htm",
+   "summary": "Với quy mô dự báo đạt gần 8 tỷ USD vào năm 2030, thị trường gỗ nội địa đang mở ra dư địa tăng trưởng lớn cho ngành lâm nghiệp. Tuy nhiên, để khai thác hiệu quả thị trường này, cần tháo gỡ điểm nghẽn nguyên liệu, thúc…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/24/go-1798075490405103834-0-0-360-576-crop-17980756913141592285200.jpg",
+   "published": "2026-12-24T09:10:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "KHẨN TRƯƠNG TINH CHỈNH BỘ MÁY; BÁO CÁO ĐỀ ÁN TIỀN LƯƠNG, PHỤ CẤP, CHÍNH SÁCH XÃ HỘI",
+   "url": "https://xaydungchinhsach.chinhphu.vn/khan-truong-tinh-chinh-bo-may-bao-cao-de-an-tien-luong-phu-cap-chinh-sach-xa-hoi-119261221133533664.htm",
+   "summary": "Thủ tướng Chính phủ Lê Minh Hưng chỉ đạo Bộ Nội vụ khẩn trương tinh chỉnh, hoàn thiện để bộ máy chạy nhuần nhuyễn hơn, thực sự hiệu lực, hiệu quả; khẩn trương báo cáo cấp có thẩm quyền Đề án tiền lương, phụ cấp và chính…",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/21/edit-img9542-179782860354686515199-1797834886709-1797834886778790687793-0-0-486-777-crop-1797834949815691513274.png",
+   "published": "2026-12-24T09:00:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định các tình tiết tăng nặng trách nhiệm hình sự",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-cac-tinh-tiet-tang-nang-trach-nhiem-hinh-su-119261224084038848.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó quy định các tình tiết tăng nặng trách nhiệm hình sự.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17980205384841534243421-0-25-170-297-crop-179807635731151985642.jpg",
+   "published": "2026-12-24T08:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Nghị định 368/2026/NĐ-CP quy định chi tiết, hướng dẫn thi hành Luật Thi đua, khen thưởng",
+   "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-368-2026-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-luat-thi-dua-khen-thuong-119261008093628303.htm",
+   "summary": "Toàn văn Nghị định 368/2026/NĐ-CP ngày 25/9/2026 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thi đua, khen thưởng.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/10/8/khenthuong-17914269497991502569244.jpg",
+   "published": "2026-12-24T08:55:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Trường hợp nào áp dụng quyết định hình phạt dưới mức thấp nhất của khung hình phạt?",
+   "url": "https://xaydungchinhsach.chinhphu.vn/truong-hop-nao-ap-dung-quyet-dinh-hinh-phat-duoi-muc-thap-nhat-cua-khung-hinh-phat-119261224084529458.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó Điều 57 quy định trường hợp áp dụng quyết định hình phạt dưới mức thấp nhất của khung hình phạt.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17980205384841534243421-0-25-170-297-crop-1798076658829420861946.jpg",
+   "published": "2026-12-24T08:54:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định mới về cơ cấu tổ chức của Cục Thống kê thuộc Bộ Tài chính",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-co-cau-to-chuc-cua-cuc-thong-ke-thuoc-bo-tai-chinh-11926122408062122.htm",
+   "summary": "Quyết định số 3758/QĐ-BTC ngày 22/12/2026 của Bộ Tài chính trong đó quy định cơ cấu tổ chức của Cục Thống kê thuộc Bộ Tài chính.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/thongke-17980743115121749298983-0-0-360-576-crop-17980743158761238074823.jpg",
+   "published": "2026-12-24T08:54:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định các tình tiết giảm nhẹ trách nhiệm hình sự",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-cac-tinh-tiet-giam-nhe-trach-nhiem-hinh-su-11926122408375541.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự, trong đó Điều 54 quy định các tình tiết giảm nhẹ trách nhiệm hình sự.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17980205384841534243421-0-25-170-297-crop-17980762223411900213721.jpg",
+   "published": "2026-12-24T08:52:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Trường hợp nào không áp dụng hình phạt tử hình; không thi hành án tử hình đối với người bị kết án?",
+   "url": "https://xaydungchinhsach.chinhphu.vn/truong-hop-nao-khong-ap-dung-hinh-phat-tu-hinh-khong-thi-hanh-an-tu-hinh-doi-voi-nguoi-bi-ket-an-119261224083144819.htm",
+   "summary": "Luật số 36/2026/QH16 Bộ luật Hình sự trong đó Điều 43 quy định trường hợp không áp dụng hình phạt tử hình; không thi hành án tử hình đối với người bị kết án.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/24/luat-17980205384841534243421-0-25-170-297-crop-1798075770279223461730.jpg",
+   "published": "2026-12-24T08:51:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Công khai quyết toán ngân sách nhà nước năm 2025 của Bộ Khoa học và Công nghệ",
+   "url": "https://mst.gov.vn/cong-khai-quyet-toan-ngan-sach-nha-nuoc-nam-2025-cua-bo-khoa-hoc-va-cong-nghe-197261224080057115.htm",
+   "summary": "",
+   "image": null,
+   "published": "2026-12-24T08:00:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định số 207-QĐ/TW về những điều đảng viên không được làm",
+   "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-so-207-qd-tw-ve-nhung-dieu-dang-vien-khong-duoc-lam-119260728171731919.htm",
+   "summary": "Toàn văn Quy định số 207-QĐ/TW ngày 26/7/2026 của Ban Chấp hành Trung ương về những điều đảng viên không được làm.",
+   "image": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/7/28/toancanh4ok-1785233626165-17852336273361584895345-0-55-944-1565-crop-1785233799750955291477.jpg",
+   "published": "2026-12-24T07:57:00+07:00",
+   "source": "Xây dựng chính sách",
+   "topic": "Chính sách",
+   "type": "rss"
+  },
+  {
+   "title": "Nhập viện cấp cứu vì chủ quan với cơn đau bụng kéo dài",
+   "url": "https://suckhoedoisong.vn/nhap-vien-cap-cuu-vi-chu-quan-voi-con-dau-bung-keo-dai-169261223170800554.htm",
+   "summary": "Chủ quan với những cơn đau bụng kéo dài, người đàn ông 50 tuổi nhập viện cấp cứu.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/dau-ruot-thua-1798020255052530559214-56-0-1306-2000-crop-17980202626811354626347.jpg",
+   "published": "2026-12-24T07:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Nhiều bệnh nhân nghi ngộ độc bánh mì ở Hà Tĩnh đã xuất viện",
+   "url": "https://suckhoedoisong.vn/nhieu-benh-nhan-nghi-ngo-doc-banh-mi-o-ha-tinh-da-xuat-vien-169261224060100372.htm",
+   "summary": "Sau khi được điều trị, nhiều bệnh nhân nghi ngộ độc thực phẩm ở Hà Tĩnh đã xuất viện hoặc chuyển tuyến tiếp tục điều trị.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/179793402925584622108121294360688462210812129436068dda27d4d0ea7506649ccbfe9ff7805f2f7620-1797987222769470335271-67-0-1067-1600-crop-1798066934210598445704.jpg",
+   "published": "2026-12-24T07:32:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Phẫu thuật tim hở cho bệnh nhi 11 tháng tuổi mắc dị tật tim bẩm sinh",
+   "url": "https://suckhoedoisong.vn/phau-thuat-tim-ho-cho-benh-nhi-11-thang-tuoi-mac-di-tat-tim-bam-sinh-169261223112821614.htm",
+   "summary": "Các bác sĩ Bệnh viện Sản Nhi Quảng Ninh vừa phẫu thuật tim hở thành công cho bệnh nhi 11 tháng tuổi mắc dị tật tim bẩm sinh.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/5-17979982071581005480537-0-106-1152-1949-crop-17979999609441997951630.jpg",
+   "published": "2026-12-24T06:44:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Lý do Bộ Y tế thu hồi toàn quốc 3 lô mỹ phẩm không đạt chất lượng",
+   "url": "https://suckhoedoisong.vn/ly-do-bo-y-te-thu-hoi-toan-quoc-3-lo-my-pham-khong-dat-chat-luong-16926122221054178.htm",
+   "summary": "Cục Quản lý Dược - Bộ Y tế yêu cầu đình chỉ lưu hành, thu hồi trên toàn quốc 3 lô mỹ phẩm gồm Milk Cream, Lena - IQ và Bạch Ngọc Linh.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/22/my-pham-23-17979482119171748864000-0-150-844-1500-crop-17979483356482081093460.jpeg",
+   "published": "2026-12-24T06:00:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "V/v thực hiện chế độ báo cáo nhanh theo tuần tình hình phân bổ và giải ngân vốn đầu tư công nguồn ngân sách nhà nước năm 2026 - lũy kế đến hết ngày 17/12/2026",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220851",
+   "code": "21073/BTC-ĐTPT",
+   "published": "2026-12-24T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Danh mục ngành, nghề đào tạo nặng nhọc, độc hại, nguy hiểm và Danh mục ngành, nghề đào tạo khó tuyển sinh nhưng xã hội có nhu cầu",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220850",
+   "code": "117/2026/TT-BGDĐT",
+   "published": "2026-12-24T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định Thực hành tốt nuôi trồng, thu hái dược liệu và các nguyên tắc, tiêu chuẩn khai thác dược liệu tự nhiên",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220845",
+   "code": "63/2026/TT-BYT",
+   "published": "2026-12-24T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Phát huy kết quả năm 2026, nâng cao hiệu quả truyền thông khoa học và công nghệ",
+   "url": "https://mst.gov.vn/phat-huy-ket-qua-nam-2026-nang-cao-hieu-qua-truyen-thong-khoa-hoc-va-cong-nghe-197261223213058753.htm",
+   "summary": "Năm 2026, Trung tâm Truyền thông khoa học và công nghệ ghi nhận nhiều kết quả nổi bật, hoàn thành và vượt các chỉ tiêu chủ yếu về công tác truyền thông. Trên cơ sở những kết quả đạt được, Thứ trưởng Bộ Khoa học và Công…",
+   "image": null,
+   "published": "2026-12-23T23:42:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Thành lập Ban Chỉ đạo Trung ương về tổng rà soát các văn bản của Đảng",
+   "url": "https://baochinhphu.vn/thanh-lap-ban-chi-dao-trung-uong-ve-tong-ra-soat-cac-van-ban-cua-dang-102261223222300028.htm",
+   "summary": "Thay mặt Bộ Chính trị, Tổng Bí thư, Chủ tịch nước Tô Lâm đã ký ban hành Quyết định thành lập Ban Chỉ đạo Trung ương về tổng rà soát các văn bản của Đảng (Quyết định số 667-QĐ/TW, ngày 21/12/2026).",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/23/179803909942122713360123709568563892730040234113976n-17980391671721805666478-63-0-576-820-crop-17980391936951594285825.jpg",
+   "published": "2026-12-23T23:25:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ trưởng Vũ Hải Quân: Không để tư duy an toàn cản bước đột phá của NAFOSTED",
+   "url": "https://mst.gov.vn/bo-truong-vu-hai-quan-khong-de-tu-duy-an-toan-can-buoc-dot-pha-cua-nafosted-197261223210955725.htm",
+   "summary": "Đột phá tư duy, vượt qua tâm lý sợ hãi và đề cao tính tuân thủ là ba yêu cầu Bộ trưởng Bộ KH&CN Vũ Hải Quân đặt ra đối với Quỹ Phát triển KH&CN Quốc gia (NAFOSTED) tại Hội nghị tổng kết công tác năm 2026 và triển khai…",
+   "image": null,
+   "published": "2026-12-23T23:18:00+07:00",
+   "source": "Bộ Khoa học và Công nghệ",
+   "topic": "Khoa học công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Hoàn thiện vị trí việc làm, quản lý biên chế giai đoạn 2027-2031",
+   "url": "https://baochinhphu.vn/hoan-thien-vi-tri-viec-lam-quan-ly-bien-che-giai-doan-2027-2031-102261223221801537.htm",
+   "summary": "Ban Chỉ đạo Trung ương về vị trí việc làm và quản lý biên chế vừa ban hành Thông báo Kết luận của đồng chí Thường trực Ban Bí thư, Trưởng Ban Chỉ đạo tại Hội nghị Ban Chỉ đạo Trung ương về vị trí việc làm và quản lý…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/23/179803890414222713360123709568563892730040234113976n-17980389184111077298377-0-17-482-788-crop-1798038924689314293947.jpg",
+   "published": "2026-12-23T23:17:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chính trị",
+   "type": "rss"
+  },
+  {
+   "title": "Bệnh viện Bạch Mai bố trí máy sưởi, giữ ấm cho người bệnh, người nhà",
+   "url": "https://suckhoedoisong.vn/benh-vien-bach-mai-bo-tri-may-suoi-giu-am-cho-nguoi-benh-nguoi-nha-16926122322143329.htm",
+   "summary": "Trong những ngày Hà Nội rét buốt, Bệnh viện Bạch Mai triển khai nhiều giải pháp giữ ấm cho người bệnh nội trú và người nhà trong thời gian chờ đợi, từ bố trí thiết bị sưởi đến bảo đảm nước nóng, suất ăn nóng...",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/gia-ret-bach-mai-6-1798037920173363791599-152-0-1752-2560-crop-1798038847240148180829.jpg",
+   "published": "2026-12-23T22:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ trưởng Đào Hồng Lan: Những nhịp cầu yêu thương góp phần thay đổi cuộc đời trẻ em có hoàn cảnh đặc biệt",
+   "url": "https://suckhoedoisong.vn/bo-truong-dao-hong-lan-nhung-nhip-cau-yeu-thuong-gop-phan-thay-doi-cuoc-doi-tre-em-co-hoan-canh-dac-biet-169261223212918607.htm",
+   "summary": "Tối 23/12/2026, tại Hà Nội, Quỹ Bảo trợ trẻ em Việt Nam (Bộ Y tế) tổ chức Chương trình nghệ thuật \"Mùa xuân cho em\" lần thứ 20 với chủ đề \"35 năm - Hành trình nhân ái\", hướng tới kỷ niệm 35 năm Ngày thành lập Quỹ…",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/23/bo-truong-dao-hong-lan-23jpg-17980356557431421136827-27-0-1166-1823-crop-17980361479381465564915.jpg",
+   "published": "2026-12-23T22:20:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Ban hành Kế hoạch triển khai thi hành Luật sửa đổi, bổ sung một số điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220802",
+   "code": "2570/QĐ-TTg",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của các Nghị định trong lĩnh vực đường bộ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220833",
+   "code": "452/2026/NĐ-CP",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Chương trình hành động của Chính phủ thực hiện Kết luận số 83-KL/TW ngày 08 tháng 8 năm 2026 của Bộ Chính trị về phát triển công nghiệp vật liệu Việt Nam",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220832",
+   "code": "424/NQ-CP",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Người cao tuổi",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220831",
+   "code": "216/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Biển Việt Nam",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220830",
+   "code": "215/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Khám bệnh, chữa bệnh",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220829",
+   "code": "214/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Thủy sản",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220828",
+   "code": "213/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Bảo hiểm y tế",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220827",
+   "code": "212/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Về các cơ chế, chính sách phát triển năng lượng quốc gia giai đoạn 2026 - 2030",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220826",
+   "code": "211/2026/VBHN-NQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Điện lực",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220825",
+   "code": "210/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Giá",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220824",
+   "code": "209/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Dược",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220823",
+   "code": "208/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định về tổ chức thực hiện dự toán ngân sách nhà nước năm 2027",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220844",
+   "code": "184/2026/TT-BTC",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định yêu cầu kỹ thuật, cấu trúc, định dạng dữ liệu phục vụ kết nối, chia sẻ dữ liệu với Cơ sở dữ liệu quốc gia về giá",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220843",
+   "code": "183/2026/TT-BTC",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Hướng dẫn thực hiện một số điều của Luật Phòng, chống rửa tiền",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220822",
+   "code": "124/2026/VBHN-TT-NHNN",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của Thông tư số 47/2025/TT-BKHCN ngày 24 tháng 12 năm 2025 của Bộ trưởng Bộ Khoa học và Công nghệ quy định chế độ báo cáo định kỳ thuộc phạm vi quản lý nhà nước của Bộ Khoa học và Công nghệ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220839",
+   "code": "77/2026/TT-BKHCN",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định xếp hạng quỹ tín dụng nhân dân",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220847",
+   "code": "62/2026/TT-NHNN",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định thủ tục cấp Giấy phép nhập cảnh thi thể, hài cốt, tro cốt về Việt Nam",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220836",
+   "code": "16/2026/TT-BNG",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Chuẩn chương trình đào tạo lĩnh vực Báo chí và thông tin trình độ đại học",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220817",
+   "code": "3727/QĐ-BGDĐT",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 59/2026/QH16 của Quốc hội về một số cơ chế, chính sách đặc thù phát triển du lịch Việt Nam",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220800",
+   "code": "2568/QĐ-TTg",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Về việc điều chỉnh phân công Lãnh đạo Chính phủ theo dõi, chỉ đạo thực hiện mục tiêu tăng trưởng kinh tế tại Quyết định số 923/QĐ-TTg của Thủ tướng Chính phủ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220783",
+   "code": "2566/QĐ-TTg",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Kế hoạch triển khai thi hành Luật sửa đổi, bổ sung một số điều của Luật Trẻ em, Luật Người khuyết tật, Luật Khám bệnh, chữa bệnh, Luật Dược, Luật Người cao tuổi và Luật Bảo hiểm y tế số 54/2026/QH16",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220796",
+   "code": "2565/QĐ-TTg",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Kế hoạch thực hiện Kết luận số 114-KL/TW ngày 03 tháng 11 năm 2026 của Bộ Chính trị về tiếp tục hoàn thiện bộ máy quản lý nhà nước về an toàn thực phẩm theo hướng thống nhất một đầu mối từ trung ương đến địa phương",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220801",
+   "code": "2562/QĐ-TTg",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định về giải quyết khiếu nại trong lĩnh vực lao động, an toàn, vệ sinh lao động, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220795",
+   "code": "451/2026/NĐ-CP",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của Nghị định số 23/2025/NĐ-CP, Nghị định số 332/2025/NĐ-CP và Nghị định số 101/2026/NĐ-CP để phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính, điều kiện kinh doanh thuộc phạm vi quản lý nhà nước của Bộ Khoa học và Công nghệ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220798",
+   "code": "450/2026/NĐ-CP",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Quản lý ngoại thương về xuất xứ hàng hóa",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220819",
+   "code": "449/2026/NĐ-CP",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Tài nguyên nước",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220816",
+   "code": "207/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Trẻ em",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220815",
+   "code": "206/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Dữ liệu",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220814",
+   "code": "205/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật An toàn, vệ sinh lao động",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220813",
+   "code": "204/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Người khuyết tật",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220812",
+   "code": "203/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Cơ yếu",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220811",
+   "code": "202/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật An ninh mạng",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220810",
+   "code": "201/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Công chứng",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220794",
+   "code": "200/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Phòng, chống ma túy",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220793",
+   "code": "199/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Tổ chức chính quyền địa phương",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220792",
+   "code": "198/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Quy hoạch",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220791",
+   "code": "197/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Nghị quyết về một số cơ chế, chính sách đặc biệt phát triển kinh tế tư nhân",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220790",
+   "code": "196/2026/VBHN-NQ-VPQH",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành quy chuẩn kỹ thuật quốc gia về an toàn trong sản xuất, kinh doanh, bảo quản, vận chuyển, sử dụng và tiêu hủy pháo hoa, pháo hoa nổ; danh mục pháo hoa, pháo hoa nổ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220809",
+   "code": "194/2026/TT-BCA",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Phân cấp thẩm quyền quyết định phê duyệt, điều chỉnh vị trí việc làm, tỷ lệ công chức bố trí theo vị trí việc làm của các cơ quan, tổ chức thuộc phạm vi quản lý trên địa bàn tỉnh An Giang",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220804",
+   "code": "172/2026/QĐ-UBND",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định tiêu chuẩn, điều kiện và quy trình bổ nhiệm, miễn nhiệm chức danh giáo sư, phó giáo sư",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220841",
+   "code": "116/2026/TT-BGDĐT",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định quản lý nhiệm vụ khoa học, công nghệ và đổi mới sáng tạo trong khuôn khổ hợp tác quốc tế theo hình thức hợp tác song phương do Bộ Giáo dục và Đào tạo tài trợ, đặt hàng",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220840",
+   "code": "115/2026/TT-BGDĐT",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của các Thông tư về lĩnh vực giáo dục phổ thông",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220821",
+   "code": "114/2026/TT-BGDĐT",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Quy chế tiếp nhận học sinh đầu cấp giáo dục phổ thông",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220820",
+   "code": "113/2026/TT-BGDĐT",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công viên, cây xanh",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220849",
+   "code": "91/2026/TT-BXD",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định về an ninh vật liệu hạt nhân, thiết bị hạt nhân, cơ sở hạt nhân và thanh sát hạt nhân",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220838",
+   "code": "76/2026/TT-BKHCN",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Về Quỹ Hỗ trợ việc làm ngoài nước",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220806",
+   "code": "16/2026/VBHN-QĐ-BNV",
+   "published": "2026-12-22T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  }
+ ]
+}
