@@ -1,6 +1,7 @@
 """Thu thập tin từ các trang chính phủ, ghi thành số báo theo ngày (site/data/YYYY-MM-DD.json).
 
-Chỉ dùng thư viện chuẩn của Python. Mỗi tin chỉ lưu tiêu đề, trích dẫn ngắn và link gốc.
+Chỉ dùng thư viện chuẩn của Python. Mỗi tin lưu tiêu đề, trích dẫn ngắn, link ảnh và link gốc.
+Toàn văn do reader.py đọc lúc có người mở bài.
 """
 import gzip
 import html
@@ -194,6 +195,23 @@ def build_edition(collected, current, seen, now):
     return sorted(items.values(), key=lambda item: item["published"], reverse=True)
 
 
+def fill_images(items):
+    """Vài feed không có ảnh, nên lấy ảnh đại diện từ chính trang bài viết. Lỗi thì để trống."""
+    import reader  # reader cũng dùng file này
+
+    def fill(item):
+        try:
+            found = reader.read(item["url"])
+        except Exception as error:
+            print(f"Không lấy được ảnh: {item['url']} ({type(error).__name__})")
+            return
+        item["image"] = found["image"]
+        item["summary"] = item.get("summary") or shorten(found["summary"])
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(fill, [item for item in items if item["type"] == "rss" and not item.get("image")]))
+
+
 def main():
     now = datetime.now(VN)
     today = now.date().isoformat()
@@ -215,6 +233,7 @@ def main():
     previous = [date for date in edition_dates() if date < today]
     seen = {item["url"] for date in previous[:10] for item in load(date)["items"]}
     items = build_edition(collected, load(today)["items"], seen, now)
+    fill_images(items)
     save(DATA / f"{today}.json", {
         "date": today,
         "updated": now.isoformat(timespec="seconds"),

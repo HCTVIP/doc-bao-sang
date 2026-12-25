@@ -1,10 +1,10 @@
 # Đọc báo sáng
 
-Trang đọc tin cá nhân, tự tổng hợp mỗi sáng từ các trang thông tin của cơ quan nhà nước. Đây không phải trang chính thức của cơ quan nào. Trang chỉ lưu tiêu đề, trích dẫn ngắn và link; bấm vào tin để đọc bản gốc.
+Trang đọc tin cá nhân, tự tổng hợp mỗi sáng từ các trang thông tin của cơ quan nhà nước. Đây không phải trang chính thức của cơ quan nào. Bản chạy trên máy chủ mở bài ngay trong trang, có ghi nguồn; bản tĩnh trên GitHub Pages dẫn link tới bản gốc.
 
 ## Chạy trên máy
 
-Cần Python 3.10 trở lên, không cần cài thêm thư viện.
+Cần Python 3.11 trở lên, không cần cài thêm thư viện.
 
 ```bash
 python3 collect.py
@@ -32,6 +32,10 @@ Thêm một dòng vào `sources.json`. Trang có RSS thì dùng `"type": "rss"`.
 
 Số báo được giữ 60 ngày (`KEEP_DAYS`).
 
+## Đọc bài trong trang
+
+`reader.py` tải trang gốc khi có người mở bài, tách thành đoạn văn, ảnh, bảng và nhớ lại tới lần khởi động sau. Chỉ lấy toàn văn ở các tên miền trong `CREDITS`, là những trang ghi rõ được phát hành lại khi nêu nguồn. Trang khác, như Sức khỏe và Đời sống, chỉ có phần giới thiệu và link. Trước khi thêm tên miền vào `CREDITS`, đọc điều kiện ở chân trang của họ.
+
 ## Lưu trữ
 
 `site/data/archive/` có mỗi tháng một file, chỉ gồm tiêu đề, ngày, nguồn, chuyên mục và link. Lượt thu thập hằng ngày tự bổ sung vào đây. Lịch sử 5 năm được lấy một lần bằng:
@@ -50,6 +54,7 @@ Chưa có lịch sử của Bộ Khoa học và Công nghệ: sitemap của tran
 |---|---|
 | `GET /api/articles?q=&from=2024-01-15&to=2024-12&source=&topic=&limit=&offset=` | Tìm và lọc tin; `from`, `to` nhận ngày hoặc tháng |
 | `GET /api/editions/{YYYY-MM-DD}` | Một số báo |
+| `GET /api/article?url=` | Nội dung một bài đã có trong dữ liệu |
 | `GET /api/index` | Danh sách ngày, tháng, nguồn, chuyên mục |
 | `GET /api/health` | Kiểm tra hoạt động |
 

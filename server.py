@@ -22,6 +22,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 import collect as c
+import reader
 
 log = logging.getLogger("uvicorn.error")
 SITE = c.ROOT / "site"
@@ -29,6 +30,7 @@ DATABASE = Path(os.environ.get("DATABASE_PATH", Path(tempfile.gettempdir()) / "d
 UPSTREAM = os.environ.get("UPSTREAM_URL", "https://hctvip.github.io/doc-bao-sang/data")
 REFRESH_SECONDS = int(os.environ.get("REFRESH_SECONDS", 1800))
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
+FIELDS = "title, url, code, published, source, topic, summary, image"
 DATE = r"^\d{4}-\d{2}-\d{2}$"
 MONTH_OR_DAY = r"^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$"
 
@@ -63,12 +65,14 @@ def create_schema(db):
     db.executescript("""
         CREATE TABLE articles (
             id INTEGER PRIMARY KEY, url TEXT UNIQUE NOT NULL, title TEXT NOT NULL, code TEXT,
-            published TEXT NOT NULL, month TEXT NOT NULL, source TEXT NOT NULL, topic TEXT NOT NULL);
+            published TEXT NOT NULL, month TEXT NOT NULL, source TEXT NOT NULL, topic TEXT NOT NULL,
+            summary TEXT, image TEXT);
         CREATE INDEX by_published ON articles (published DESC, id);
         CREATE INDEX by_source ON articles (source, published DESC);
         CREATE INDEX by_group ON articles (source, topic, published);
         CREATE INDEX by_topic ON articles (topic, published DESC);
         CREATE VIRTUAL TABLE search USING fts5(exact, folded, content='', tokenize="unicode61 remove_diacritics 0");
+        CREATE TABLE contents (url TEXT PRIMARY KEY, body TEXT NOT NULL);
         CREATE TABLE editions (date TEXT PRIMARY KEY, body TEXT NOT NULL);
     """)
 
@@ -83,6 +87,8 @@ def store_articles(db, rows):
             db.execute("INSERT INTO search (rowid, exact, folded) VALUES (?,?,?)", (inserted.lastrowid, text, fold(text)))
         elif row["topic"] != c.OTHER_TOPIC:
             db.execute("UPDATE articles SET topic = ? WHERE url = ? AND topic = ?", (row["topic"], row["url"], c.OTHER_TOPIC))
+        if row.get("image") or row.get("summary"):  # chỉ số báo mới có, kho lưu trữ thì không
+            db.execute("UPDATE articles SET image = ?, summary = ? WHERE url = ?", (row.get("image"), row.get("summary"), row["url"]))
 
 
 def store_edition(db, edition):
@@ -98,7 +104,9 @@ def build_database():
         for path in sorted(c.ARCHIVE.glob("*.json"), reverse=True):
             store_articles(db, json.loads(path.read_text("utf-8")))
         for date in c.edition_dates():
-            store_edition(db, c.load(date))
+            edition = c.load(date)
+            store_edition(db, edition)
+            store_articles(db, edition["items"])
         count = db.execute("SELECT count(*) FROM articles").fetchone()[0]
     db.close()
     draft.replace(DATABASE)
@@ -216,9 +224,31 @@ def articles(
         total = sum(group["total"] for group in groups
                     if source in (None, "", group["source"]) and topic in (None, "", group["topic"]))
         clause, values = conditions(*period, ("source = ?", source), ("topic = ?", topic))
-        rows = db.execute(f"SELECT title, url, code, published, source, topic FROM articles WHERE {clause} "
+        rows = db.execute(f"SELECT {FIELDS} FROM articles WHERE {clause} "
                           "ORDER BY published DESC, id LIMIT ? OFFSET ?", [*values, limit, offset]).fetchall()
     return {"total": total, "groups": groups, "items": [dict(row) for row in rows]}
+
+
+@app.get("/api/article")
+def article(url: Annotated[str, Query(max_length=1000, description="Link gốc của một tin đã có trong dữ liệu")]):
+    """Nội dung một bài. `full` sai nghĩa là chỉ có phần giới thiệu; `failed` nghĩa là trang nguồn đang lỗi."""
+    with connect() as db:
+        row = db.execute(f"SELECT {FIELDS} FROM articles WHERE url = ?", (url,)).fetchone()
+        saved = db.execute("SELECT body FROM contents WHERE url = ?", (url,)).fetchone()
+    if row is None:  # chỉ mở link đã thu thập, để không ai dùng máy chủ này tải trang tuỳ ý
+        raise HTTPException(404, "Không có tin này")
+    found = dict(row)
+    if saved:
+        content = json.loads(saved["body"])
+    else:
+        try:
+            content = reader.read(url)
+        except Exception as error:
+            log.warning("Không đọc được bài %s: %r", url, error)
+            return {**found, "credit": reader.credit(url), "full": False, "failed": True, "blocks": []}
+        with connect() as db:
+            db.execute("INSERT OR REPLACE INTO contents VALUES (?,?)", (url, json.dumps(content, ensure_ascii=False)))
+    return {**found, "credit": reader.credit(url), "failed": False, **content, "image": content["image"] or found["image"]}
 
 
 @app.get("/", include_in_schema=False)
