@@ -67,6 +67,14 @@ class Api(unittest.TestCase):
             self.assertEqual(self.client.get("/api/article", params={"url": "https://evil.example/"}).status_code, 404)
             self.assertEqual(read.call_count, 1)
 
+    def test_preview_fills_missing_image(self):
+        content = {"summary": "Mở đầu", "image": "https://a.vn/anh.jpg", "full": False, "blocks": []}
+        with mock.patch.object(server.reader, "read", return_value=content):
+            found = self.client.get("/api/preview", params={"url": "https://a.vn/2"}).json()
+        self.assertEqual(found, {"image": "https://a.vn/anh.jpg", "summary": "Mở đầu"})
+        listed = self.client.get("/api/articles", params={"topic": "Xã hội"}).json()["items"][0]
+        self.assertEqual(listed["image"], "https://a.vn/anh.jpg")
+
     def test_article_survives_broken_source(self):
         with mock.patch.object(server.reader, "read", side_effect=OSError("hỏng")):
             found = self.client.get("/api/article", params={"url": "https://a.vn/3"}).json()
