@@ -17,6 +17,8 @@ from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "site" / "data"
+ARCHIVE = DATA / "archive"  # mỗi tháng một file, chỉ có tiêu đề và link
+OTHER_TOPIC = "Tin khác"
 VN = timezone(timedelta(hours=7))
 USER_AGENT = "Mozilla/5.0 (compatible; NewsReader/1.0)"
 TIMEOUT = 20
@@ -53,7 +55,7 @@ def parse_date(text):
     """Các feed dùng nhiều kiểu ngày. Ngày không ghi múi giờ được hiểu là giờ Việt Nam."""
     text = (text or "").strip()
     text = re.sub(r"([+-]\d{2})$", r"\g<1>00", text)  # "+07" -> "+0700"
-    for fmt in ("%m/%d/%Y %I:%M:%S %p", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y"):
+    for fmt in ("%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y"):
         try:
             return datetime.strptime(text, fmt).replace(tzinfo=VN)
         except ValueError:
@@ -90,14 +92,16 @@ def parse_documents(body, source):
     page = body.decode("utf-8", "replace")
     items = []
     for row in re.split(r"<tr\b", page)[1:]:
-        link = re.search(r"href=['\"]([^'\"]*docid=\d+)['\"]", row)
+        link = re.search(r"href=['\"]([^'\"]*docid=\d+[^'\"]*)['\"]", row)
         code = re.search(r'class="code">(.*?)</span>', row, re.S)
         issued = re.search(r'class="issued-date">(.*?)</span>', row, re.S)
         title = re.search(r'class="substract">(.*?)</span>', row, re.S)
         if not (link and code and issued and title):
             continue
         published = parse_date(clean(issued[1]))
-        url = safe_url(link[1], source["url"])
+        # Cùng một văn bản có nhiều link (khác pageid), nên chuẩn hoá theo docid.
+        docid = re.search(r"docid=(\d+)", link[1])[1]
+        url = safe_url(f"/?pageid=27160&docid={docid}", source["url"])
         if published and url:
             items.append({
                 "title": clean(title[1]),
@@ -149,6 +153,36 @@ def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
+def add_to_archive(items):
+    """Gộp tin vào file tháng, không trùng link. Chuyên mục cụ thể được ưu tiên hơn "Tin khác"."""
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    months = {}
+    for item in items:
+        months.setdefault(item["published"][:7], []).append(item)
+    for month, added in months.items():
+        path = ARCHIVE / f"{month}.json"
+        rows = {row["url"]: row for row in json.loads(path.read_text("utf-8"))} if path.exists() else {}
+        for item in added:
+            old = rows.get(item["url"])
+            if old is None or old["topic"] == OTHER_TOPIC:
+                keys = ("title", "url", "code", "published", "source", "topic")
+                rows[item["url"]] = {key: item[key] for key in keys if item.get(key)}
+        ordered = sorted(rows.values(), key=lambda row: (row["published"], row["url"]), reverse=True)
+        lines = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in ordered)
+        path.write_text(f"[\n{lines}\n]\n", "utf-8")
+
+
+def write_index():
+    months = sorted((p.stem for p in ARCHIVE.glob("*.json")), reverse=True)
+    sources = json.loads((ROOT / "sources.json").read_text("utf-8"))
+    save(DATA / "index.json", {
+        "dates": edition_dates(),
+        "months": months,
+        "sources": list(dict.fromkeys(source["name"] for source in sources)),
+        "topics": list(dict.fromkeys(source["topic"] for source in sources)),
+    })
+
+
 def build_edition(collected, current, seen, now):
     """Giữ tin đã có trong số hôm nay, thêm tin mới chưa từng xuất hiện ở số trước."""
     items = {item["url"]: item for item in current}
@@ -192,7 +226,8 @@ def main():
     for date in previous:
         if date < oldest:
             (DATA / f"{date}.json").unlink()
-    save(DATA / "index.json", {"dates": edition_dates()})
+    add_to_archive(items)
+    write_index()
     print(f"Số báo {today}: {len(items)} tin")
 
 

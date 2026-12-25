@@ -31,3 +31,30 @@ python3 -m unittest discover -s tests
 Thêm một dòng vào `sources.json`. Trang có RSS thì dùng `"type": "rss"`. Trang không có RSS cần viết thêm hàm đọc trong `PARSERS` của `collect.py`.
 
 Số báo được giữ 60 ngày (`KEEP_DAYS`).
+
+## Lưu trữ
+
+`site/data/archive/` có mỗi tháng một file, chỉ gồm tiêu đề, ngày, nguồn, chuyên mục và link. Lượt thu thập hằng ngày tự bổ sung vào đây. Lịch sử 5 năm được lấy một lần bằng:
+
+```bash
+python3 backfill.py 5
+```
+
+Chưa có lịch sử của Bộ Khoa học và Công nghệ: sitemap của trang không kèm tiêu đề, còn các đường dẫn `/ajax/` và `/api/` bị `robots.txt` cấm. Xây dựng chính sách có dữ liệu từ tháng 6/2022.
+
+## Backend
+
+`server.py` (FastAPI) phục vụ cả trang web lẫn API. Khi khởi động, nó nạp `site/data` vào SQLite, sau đó cứ 30 phút lấy số báo mới từ GitHub Pages. Tài liệu API ở `/docs`.
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `GET /api/articles?q=&from=2024-01&to=2024-12&source=&topic=&limit=&offset=` | Tìm và lọc tin |
+| `GET /api/editions/{YYYY-MM-DD}` | Một số báo |
+| `GET /api/index` | Danh sách ngày, tháng, nguồn, chuyên mục |
+| `GET /api/health` | Kiểm tra hoạt động |
+
+```bash
+pip install -r requirements.txt && uvicorn server:app --port 4180
+```
+
+`render.yaml` là cấu hình triển khai trên Render.
