@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25T15:42:27+07:00",
+ "updated": "2026-12-25T15:46:47+07:00",
  "sources": [
   {
    "name": "VnExpress",
@@ -195,7 +195,7 @@
   {
    "name": "VnExpress",
    "topic": "Đời sống",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Xây dựng chính sách",
@@ -270,6 +270,16 @@
    "type": "rss"
   },
   {
+   "title": "Sở Y tế Đà Nẵng bác thông tin 'bệnh viện bó bột nhầm tay, chân' bệnh nhân",
+   "url": "https://vnexpress.net/so-y-te-da-nang-bac-thong-tin-benh-vien-bo-bot-nham-tay-chan-benh-nhan-5160167.html",
+   "summary": "Cử tri xã Thu Bồn phản ánh hai bệnh nhân điều trị tại Bệnh viện Đa khoa khu vực miền núi phía Bắc Quảng Nam \"cần bó bột tay trái nhưng bị nhầm sang tay phải, chân trái cần bó bột thì bó chân phải\".",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/25/233a4142-1798186457-5287-1798186528.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=rKb848WUEu2X3JirCvrp7Q",
+   "published": "2026-12-25T15:19:04+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
    "title": "Doanh nghiệp có thể giảm lãng phí thực phẩm thế nào với tiêu chuẩn ISO mới?",
    "url": "https://mst.gov.vn/doanh-nghiep-co-the-giam-lang-phi-thuc-pham-the-nao-voi-tieu-chuan-iso-moi-197261225140200261.htm",
    "summary": "Việc ban hành ISO 20001:2026 tạo cơ sở để doanh nghiệp kiểm soát tình trạng này một cách có hệ thống, nâng cao hiệu quả vận hành và hướng tới phát triển chuỗi cung ứng thực phẩm bền vững.",
@@ -280,6 +290,16 @@
    "type": "rss"
   },
   {
+   "title": "Bà chủ Nhật Nam cùng 4 cấp dưới lãnh án chung thân, kiến nghị làm rõ hành vi của ca sĩ Khánh Phương",
+   "url": "https://tuoitre.vn/ba-chu-nhat-nam-cung-4-cap-duoi-lanh-an-chung-than-kien-nghi-lam-ro-hanh-vi-cua-ca-si-khanh-phuong-100261225141103856.htm",
+   "summary": "Sau nhiều ngày xét hỏi, tranh luận làm rõ dòng tiền hơn 9.100 tỉ đồng huy động từ các nhà đầu tư, Tòa án nhân dân TP Hà Nội đã phán quyết bà chủ Nhật Nam cùng 4 cấp dưới lãnh án chung thân.",
+   "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/25/bat-dong-san-nhat-nam-3a-17977818834241083520396-0-527-765-1750-crop-1798186863406628863109.jpg",
+   "published": "2026-12-25T15:18:00+07:00",
+   "source": "Tuổi Trẻ",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
    "title": "Tổng Bí thư: Thái độ tận tình của cán bộ hơn nhiều lời nói",
    "url": "https://vnexpress.net/tong-bi-thu-thai-do-tan-tinh-cua-can-bo-hon-nhieu-loi-noi-5160164.html",
    "summary": "Tổng Bí thư, Chủ tịch nước Tô Lâm nhấn mạnh một chính sách đúng, một công việc của người dân được giải quyết tốt, thái độ tận tình, trách nhiệm của cán bộ có giá trị dân vận hơn nhiều lời nói.",
@@ -287,6 +307,16 @@
    "published": "2026-12-25T15:17:49+07:00",
    "source": "VnExpress",
    "topic": "Thời sự",
+   "type": "rss"
+  },
+  {
+   "title": "Cựu cán bộ phường rút đơn kháng cáo vụ tham ô tiền hỗ trợ Covid-19",
+   "url": "https://dantri.com.vn/phap-luat/cuu-can-bo-phuong-rut-don-khang-cao-vu-tham-o-tien-ho-tro-covid-19-20261225145928117.htm",
+   "summary": "(Dân trí) - Bị tuyên phạt 7 năm tù vì chiếm đoạt hơn 456 triệu đồng tiền hỗ trợ người dân cách ly Covid-19, cựu cán bộ ở Sóc Trăng (cũ) đã rút kháng cáo tại phiên phúc thẩm.",
+   "image": "https://cdnphoto.dantri.com.vn/SGnmVGNcd0I26ggNgZRh0Fql3wo=/2026/12/25/tham-o-covid19-cropped-1798185261296.jpg",
+   "published": "2026-12-25T15:16:42+07:00",
+   "source": "Dân trí",
+   "topic": "Pháp luật",
    "type": "rss"
   },
   {
@@ -1713,7 +1743,7 @@
    "title": "Trung Quốc dọa trả đũa khi ông Trump nói sẽ ký dự luật siết bán chip",
    "url": "https://vnexpress.net/trung-quoc-doa-tra-dua-khi-ong-trump-noi-se-ky-du-luat-siet-ban-chip-5160012.html",
    "summary": "Bắc Kinh tuyên bố sẽ đáp trả nếu Tổng thống Mỹ ký dự luật hạn chế bán chip và thiết bị sản xuất chip sang nước này.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/25/Screenshot20261225101653-17981-6154-8387-1798168636.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=LcJtRTI9Lc4YDzCjOJKCHg",
    "published": "2026-12-25T12:00:00+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -2163,7 +2193,7 @@
    "title": "Sacombank-SBJ đưa bạc ép vỉ phục vụ nhu cầu quà Tết",
    "url": "https://vnexpress.net/sacombank-sbj-dua-bac-ep-vi-phuc-vu-nhu-cau-qua-tet-5160053.html",
    "summary": "Sacombank-SBJ giới thiệu dòng bạc \"Quý linh Kim-Phúc-Lộc\" 0,5 chỉ và một chỉ, kết hợp hình tượng linh vật Đinh Mùi, cây tùng, đáp ứng nhu cầu tích lũy, biếu tặng.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/25/img-1798168956-8550-1798169047.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=FJ-OhshIz3rvgT0zXy7l-A",
    "published": "2026-12-25T11:00:00+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -3530,6 +3560,16 @@
    "type": "rss"
   },
   {
+   "title": "Iran cảnh báo đáp trả không giới hạn",
+   "url": "https://dantri.com.vn/the-gioi/iran-canh-bao-dap-tra-khong-gioi-han-20261225072659974.htm",
+   "summary": "(Dân trí) - Iran tiếp tục cảnh báo đáp trả không giới hạn về địa lý trước bất cứ hành động gây hấn mới tiềm tàng nhằm vào nước này.",
+   "image": "https://cdnphoto.dantri.com.vn/roZkws8CEcmvNTMZ9ltpsxvitgE=/2026/12/25/iran-shutter11zon-cropped-1798158350817.jpg",
+   "published": "2026-12-25T07:30:06+07:00",
+   "source": "Dân trí",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
    "title": "Máy bay Mỹ chở gần 200 người trượt khỏi đường lăn",
    "url": "https://vnexpress.net/may-bay-my-cho-gan-200-nguoi-truot-khoi-duong-lan-5159951.html",
    "summary": "Máy bay Delta Air Lines trượt khỏi đường lăn sân bay bang Minnesota giữa trời tuyết rơi dày, khi chuẩn bị cất cánh trong dịp Giáng sinh.",
@@ -4023,7 +4063,7 @@
    "title": "Một năm mòn mỏi chờ sàn crypto trong nước",
    "url": "https://vnexpress.net/mot-nam-mon-moi-cho-san-crypto-trong-nuoc-5159731.html",
    "summary": "Nhà đầu tư tiền số phải giao dịch qua các nền tảng nước ngoài, đối mặt nhiều rủi ro, trong khi sàn nội địa hiện chưa có giấy phép hoạt động dù đã được \"bật đèn xanh\".",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/24/wm1-wm1-thumbnailsancrypto5x3-1798-7848-9921-1798095466.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=Bo9XZ6c_U1dVa42UUVgMDg",
    "published": "2026-12-25T05:00:00+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -4073,7 +4113,7 @@
    "title": "Bốn bài toán đau đầu của các ngân hàng trung ương năm 2027",
    "url": "https://vnexpress.net/bon-bai-toan-dau-dau-cua-cac-ngan-hang-trung-uong-nam-2027-5159746.html",
    "summary": "Lạm phát, rủi ro kinh tế và an ninh từ AI, sức ép chính trị phải nới lỏng tiền tệ đặt bài toán cho các ngân hàng trung ương năm 2027.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/24/2024t133812z-rc2ndv9y0up6-rtrm-6294-6250-1798098922.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=wcv8ucqHHRJyS3VHXRZUQQ",
    "published": "2026-12-25T04:00:26+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -4223,7 +4263,7 @@
    "title": "Thủ tướng: Không gây sức ép hạ lãi suất, đẩy mạnh tín dụng để tăng trưởng",
    "url": "https://vnexpress.net/thu-tuong-khong-gay-suc-ep-ha-lai-suat-day-manh-tin-dung-de-tang-truong-5159933.html",
    "summary": "Thủ tướng Lê Minh Hưng cho biết Chính phủ không gây sức ép buộc ngân hàng hạ lãi suất, tăng tín dụng để phục vụ tăng trưởng, nhưng yêu cầu chủ động dẫn dắt thị trường.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/24/wm31-wm31-base641798114825460154594-4096-4392-1798128640.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=burZ2BJz4EzVNTjC4k7cBw",
    "published": "2026-12-24T23:20:27+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -4393,7 +4433,7 @@
    "title": "Đề xuất cấm dùng nhựa một lần tại quán cà phê, hàng ăn từ cuối năm 2030",
    "url": "https://vnexpress.net/de-xuat-cam-dung-nhua-mot-lan-tai-quan-ca-phe-hang-an-tu-cuoi-nam-2030-5159898.html",
    "summary": "Ống hút, thìa, bát, đĩa nhựa… dùng một lần được đề xuất dừng sử dụng tại chỗ ở các cơ sở F&B, từ 31/12/2030, thay vì hạn chế sản xuất và nhập khẩu.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/24/ong-hut-1798115407-7514-1798115445.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=Ztcbjvfd-S0936SCxumM_g",
    "published": "2026-12-24T21:51:14+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -4493,7 +4533,7 @@
    "title": "Hộ doanh thu vượt 3 tỷ đồng chưa phải đổi cách tính thuế ngay năm nay",
    "url": "https://vnexpress.net/ho-doanh-thu-vuot-3-ty-dong-chua-phai-doi-cach-tinh-thue-ngay-nam-nay-5159886.html",
    "summary": "Hộ kinh doanh đã chọn tính thuế thu nhập cá nhân theo doanh thu từ đầu năm 2026 được tiếp tục áp dụng đến hết năm, kể cả khi doanh thu thực tế vượt 3 tỷ đồng.",
-   "image": null,
+   "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/24/wm1-wm1-huy7102-1798113864-7637-1798114033.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=NjB_i_R2gfZq4UqaJZ6nVw",
    "published": "2026-12-24T21:29:37+07:00",
    "source": "VnExpress",
    "topic": "Kinh doanh",
@@ -6790,6 +6830,16 @@
    "type": "rss"
   },
   {
+   "title": "Bát phở Việt Nam 550.000 đồng ở Paris, khách châu Âu xếp hàng chờ trước cửa",
+   "url": "https://dantri.com.vn/du-lich/bat-pho-viet-nam-550000-dong-o-paris-khach-chau-au-xep-hang-cho-truoc-cua-20261223161053937.htm",
+   "summary": "(Dân trí) - Mang những món ăn quen thuộc của Hà Nội vào nhà hàng tại Paris, vợ chồng anh Tuấn Anh và chị Tuyết Ngân thu hút rất đông thực khách.",
+   "image": "https://cdnphoto.dantri.com.vn/UewCXFNFN06q6mJqZU3MuXd0LlY=/2026/12/23/sequence-02-cropped-1798032854382.jpg",
+   "published": "2026-12-24T06:01:00+07:00",
+   "source": "Dân trí",
+   "topic": "Du lịch",
+   "type": "rss"
+  },
+  {
    "title": "Lý do Bộ Y tế thu hồi toàn quốc 3 lô mỹ phẩm không đạt chất lượng",
    "url": "https://suckhoedoisong.vn/ly-do-bo-y-te-thu-hoi-toan-quoc-3-lo-my-pham-khong-dat-chat-luong-16926122221054178.htm",
    "summary": "Cục Quản lý Dược - Bộ Y tế yêu cầu đình chỉ lưu hành, thu hồi trên toàn quốc 3 lô mỹ phẩm gồm Milk Cream, Lena - IQ và Bạch Ngọc Linh.",
@@ -6851,6 +6901,24 @@
    "title": "Quy định Thực hành tốt nuôi trồng, thu hái dược liệu và các nguyên tắc, tiêu chuẩn khai thác dược liệu tự nhiên",
    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220845",
    "code": "63/2026/TT-BYT",
+   "published": "2026-12-24T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Quy định về thu phí sử dụng đường bộ cao tốc đối với phương tiện lưu thông trên tuyến đường bộ cao tốc thuộc sở hữu toàn dân do nhà nước đại diện chủ sở hữu và trực tiếp quản lý, khai thác",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220859",
+   "code": "142/2026/VBHN-NĐ-BXD",
+   "published": "2026-12-24T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của Thông tư số 16/2020/TT-BYT ngày 29 tháng 10 năm 2020 của Bộ trưởng Bộ Y tế ban hành tiêu chuẩn và hướng dẫn xét tặng giải thưởng Hải Thượng Lãn Ông về công tác y dược cổ truyền đã được sửa đổi, bổ sung tại Thông tư số 24/2024/TT-BYT",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220852",
+   "code": "64/2026/TT-BYT",
    "published": "2026-12-24T00:00:00+07:00",
    "source": "Hệ thống văn bản Chính phủ",
    "topic": "Văn bản mới",
@@ -7073,6 +7141,24 @@
    "title": "Quy định thủ tục cấp Giấy phép nhập cảnh thi thể, hài cốt, tro cốt về Việt Nam",
    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220836",
    "code": "16/2026/TT-BNG",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Bình đẳng giới",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220861",
+   "code": "218/2026/VBHN-LQ-VPQH",
+   "published": "2026-12-23T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Luật Việc làm",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220860",
+   "code": "217/2026/VBHN-LQ-VPQH",
    "published": "2026-12-23T00:00:00+07:00",
    "source": "Hệ thống văn bản Chính phủ",
    "topic": "Văn bản mới",
