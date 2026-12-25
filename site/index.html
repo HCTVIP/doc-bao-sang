@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <script src="theme.js?v=1"></script>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="masthead">
@@ -36,13 +36,12 @@
       </button>
       <div id="calendar" role="dialog" aria-label="Chọn ngày hoặc khoảng ngày" hidden></div>
     </div>
+    <button id="date-clear" class="more" type="button" hidden>Về tin mới nhất</button>
+    <p id="status" role="status"></p>
+    <div id="active"></div>
     <label class="source">Nguồn <select id="sources"></select></label>
   </form>
   <main>
-    <div id="bar" class="bar">
-      <p id="status" role="status"></p>
-      <div id="active"></div>
-    </div>
     <div id="content"></div>
   </main>
   <footer>
@@ -50,6 +49,6 @@
     <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn, được ghi tên và dẫn link ở từng bài.</p>
   </footer>
 </div>
-<script src="app.js?v=8" type="module"></script>
+<script src="app.js?v=9" type="module"></script>
 </body>
 </html>

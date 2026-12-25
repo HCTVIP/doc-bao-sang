@@ -9,6 +9,8 @@ const LATEST_ON_FRONT = 9;
 const RELATED = 6;
 const RESULTS_STEP = 100;
 const PARALLEL_MONTHS = 6;
+const PARALLEL_PREVIEWS = 4;
+const DENSE_DAY = 4; // từ chừng này tin mỗi ngày trở lên thì chia kết quả theo ngày
 const READ_KEY = 'read-links';
 const READ_LIMIT = 1000;
 // Bản chạy trên máy chủ có API; bản tĩnh trên GitHub Pages thì đọc thẳng các file JSON.
@@ -168,19 +170,72 @@ function renderCards(items) {
     el('button', { type: 'button', className: 'action', textContent: 'Xem tin các ngày trước', onclick: () => change({ period: Period.Custom, from: daysAgo(OLDER_DAYS - 1), to: daysAgo(0) }) })].filter(Boolean);
 }
 
-function appendRows(container, items) {
+// Tin trong kho lưu trữ chưa có ảnh. Cuộn tới đâu thì nhờ máy chủ lấy ảnh tới đó, mỗi lúc vài tin.
+const waiting = [];
+let loadingPreviews = 0;
+function loadPreviews() {
+  while (loadingPreviews < PARALLEL_PREVIEWS && waiting.length) {
+    const { item, show, node } = waiting.shift();
+    if (!node.isConnected) continue; // đã sang trang khác
+    loadingPreviews++;
+    getJson(`${API}/preview?${new URLSearchParams({ url: item.url })}`)
+      .then(found => show(Object.assign(item, found))).catch(console.error)
+      .finally(() => { loadingPreviews--; loadPreviews(); });
+  }
+}
+const previews = new WeakMap();
+const nearby = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    nearby.unobserve(target);
+    waiting.push({ node: target, ...previews.get(target) });
+  }
+  loadPreviews();
+}, { rootMargin: '300px' });
+
+// Khung ảnh giữ sẵn chỗ và ghi tên nguồn, nên thẻ không nhảy khi ảnh tới hoặc khi tin không có ảnh.
+function resultCard(item, byDay) {
+  const frame = el('div', { className: 'frame' }, el('span', { textContent: item.source }));
+  const summary = el('p', { className: 'text' });
+  const show = ({ image, summary: text }) => {
+    summary.textContent = text ?? '';
+    if (!image) return;
+    const picture = el('img', { src: image, alt: '', loading: 'lazy' });
+    picture.addEventListener('error', () => picture.remove());
+    frame.append(picture);
+  };
+  const published = new Date(item.published);
+  const link = storyLink(item, frame, el('div', {}, el('h3', { textContent: item.title }), summary,
+    el('p', { className: 'meta' }, el('span', { textContent: item.topic }), el('time', { textContent: byDay ? clock.format(published) : fullDate.format(published) }))));
+  link.classList.add('story', 'result');
+  show(item);
+  if (!item.image && API) {
+    previews.set(link, { item, show });
+    nearby.observe(link);
+  }
+  return link;
+}
+
+function resultDocument(item) {
+  const link = storyLink(item, el('p', { className: 'code' }, el('b', { textContent: item.code }), el('time', { textContent: fullDate.format(new Date(item.published)) })),
+    el('p', { className: 'title', textContent: item.title }));
+  link.classList.add('result');
+  return el('li', {}, link);
+}
+
+// Nhiều tin mỗi ngày thì chia theo ngày; tin thưa (tìm từ khoá trong nhiều năm) thì xếp liền một mạch.
+function appendResults(container, items, byDay) {
   for (const item of items) {
-    const day = item.published.slice(0, 10);
+    const day = byDay ? item.published.slice(0, 10) : 'all';
     if (container.lastElementChild?.dataset.day !== day) {
-      const group = el('section', { className: 'day' }, el('h2', { textContent: longDate.format(noon(day)) }), el('ul'));
+      const group = el('section', { className: byDay ? 'day' : '' }, byDay && el('h2', { textContent: longDate.format(noon(day)) }));
       group.dataset.day = day;
       container.append(group);
     }
-    container.lastElementChild.lastElementChild.append(el('li', { className: 'row' }, storyLink(item,
-      item.image && picture(item),
-      el('div', {}, el('p', { className: 'title', textContent: item.title }),
-        item.summary && el('p', { className: 'text', textContent: item.summary }),
-        el('p', { className: 'meta' }, ...[item.code, item.source, item.topic].filter(Boolean).map(text => el('span', { textContent: text })))))));
+    const group = container.lastElementChild;
+    const look = item.code ? 'documents' : 'grid';
+    if (group.lastElementChild?.className !== look) group.append(el(item.code ? 'ul' : 'div', { className: look }));
+    group.lastElementChild.append(item.code ? resultDocument(item) : resultCard(item, byDay));
   }
 }
 
@@ -424,6 +479,7 @@ function closeCalendar({ focus = true } = {}) {
 
 function renderPeriod() {
   $('date-label').textContent = periodLabel();
+  $('date-clear').hidden = state.period === Period.Latest;
   renderCalendar();
 }
 
@@ -445,16 +501,10 @@ function periodLabel() {
   return from === to ? from : `${from} – ${to}`;
 }
 
+// Ngày, nguồn và chuyên mục đã hiện ở ô chọn của chúng, nên ở đây chỉ nhắc từ khoá.
 function renderActive() {
-  const chips = [
-    state.query && [`“${state.query}”`, { query: '' }],
-    state.period !== Period.Latest && [periodLabel(), { period: Period.Latest }],
-    state.source && [state.source, { source: '' }],
-    state.topic && [state.topic, { topic: '' }],
-  ].filter(Boolean);
-  $('active').replaceChildren(...chips.map(([label, patch]) => el('button', { type: 'button', className: 'chip', title: 'Bỏ lọc', onclick: () => change(patch) },
-    label, el('span', { textContent: '×', ariaLabel: 'Bỏ lọc' }))),
-    chips.length > 1 && el('button', { type: 'button', className: 'more', textContent: 'Xoá tất cả', onclick: () => change(DEFAULTS) }) || '');
+  $('active').replaceChildren(state.query ? el('button', { type: 'button', className: 'chip', title: 'Bỏ từ khoá', onclick: () => change({ query: '' }) },
+    `“${state.query}”`, el('span', { textContent: '×', ariaLabel: 'Bỏ từ khoá' })) : '');
 }
 
 $('sources').onchange = event => chooseSource(event.target.value);
@@ -482,7 +532,7 @@ async function render(shown = 0) {
   renderActive();
   renderFacets();
   $('content').ariaBusy = String(!state.article);
-  $('filters').hidden = $('bar').hidden = Boolean(state.article);
+  $('filters').hidden = Boolean(state.article);
   document.title = 'Đọc báo sáng';
   try {
     if (state.article) await showArticle(isCurrent);
@@ -530,7 +580,8 @@ async function showResults(isCurrent, shown) {
   showCount(first.total);
   if (!first.total) return $('content').replaceChildren(emptyMessage());
 
-  const list = el('div');
+  const list = el('div', { className: 'results' });
+  const byDay = first.items.length / new Set(first.items.map(item => item.published.slice(0, 10))).size >= DENSE_DAY;
   const more = el('button', { type: 'button', className: 'action', textContent: 'Xem thêm', onclick: async () => {
     more.disabled = true;
     try { await next(); } catch (error) { console.error(error); more.textContent = 'Lỗi mạng, bấm để thử lại'; }
@@ -538,7 +589,7 @@ async function showResults(isCurrent, shown) {
   } });
   let count = 0;
   const add = items => {
-    appendRows(list, items);
+    appendResults(list, items, byDay);
     count += items.length;
     more.hidden = count >= first.total || !items.length;
     more.textContent = 'Xem thêm';
@@ -555,7 +606,7 @@ async function showResults(isCurrent, shown) {
 // ---- Địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên bộ lọc ----
 const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q', article: 'bai' };
 function rememberPlace() {
-  history.replaceState({ ...history.state, y: window.scrollY, shown: document.querySelectorAll('.row').length }, '');
+  history.replaceState({ ...history.state, y: window.scrollY, shown: document.querySelectorAll('.result').length }, '');
 }
 function saveToUrl(push) {
   const params = new URLSearchParams();
@@ -604,6 +655,7 @@ $('search').oninput = event => {
   }, 300);
 };
 $('filters').onsubmit = event => event.preventDefault();
+$('date-clear').onclick = () => { change({ period: Period.Latest }); closeCalendar(); };
 $('date').onclick = () => $('calendar').hidden ? openCalendar() : closeCalendar();
 document.addEventListener('pointerdown', event => event.target.closest('.date') || closeCalendar({ focus: false }));
 $('calendar').parentElement.addEventListener('keydown', event => {
