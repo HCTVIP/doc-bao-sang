@@ -10,6 +10,7 @@ import os
 import re
 import sqlite3
 import tempfile
+import threading
 import time
 import unicodedata
 from contextlib import asynccontextmanager
@@ -29,6 +30,7 @@ SITE = c.ROOT / "site"
 DATABASE = Path(os.environ.get("DATABASE_PATH", Path(tempfile.gettempdir()) / "doc-bao-sang.db"))
 UPSTREAM = os.environ.get("UPSTREAM_URL", "https://hctvip.github.io/doc-bao-sang/data")
 REFRESH_SECONDS = int(os.environ.get("REFRESH_SECONDS", 1800))
+SOURCE_PAGES = threading.Semaphore(4)  # số trang nguồn tải cùng lúc, để nhẹ cho cả hai bên
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
 FIELDS = "title, url, code, published, source, topic, summary, image"
 DATE = r"^\d{4}-\d{2}-\d{2}$"
@@ -229,26 +231,47 @@ def articles(
     return {"total": total, "groups": groups, "items": [dict(row) for row in rows]}
 
 
-@app.get("/api/article")
-def article(url: Annotated[str, Query(max_length=1000, description="Link gốc của một tin đã có trong dữ liệu")]):
-    """Nội dung một bài. `full` sai nghĩa là chỉ có phần giới thiệu; `failed` nghĩa là trang nguồn đang lỗi."""
+def load_article(url):
+    """Trả về (tin, nội dung). Nội dung là None khi trang nguồn đang lỗi."""
     with connect() as db:
         row = db.execute(f"SELECT {FIELDS} FROM articles WHERE url = ?", (url,)).fetchone()
         saved = db.execute("SELECT body FROM contents WHERE url = ?", (url,)).fetchone()
     if row is None:  # chỉ mở link đã thu thập, để không ai dùng máy chủ này tải trang tuỳ ý
         raise HTTPException(404, "Không có tin này")
-    found = dict(row)
     if saved:
-        content = json.loads(saved["body"])
-    else:
-        try:
+        return dict(row), json.loads(saved["body"])
+    try:
+        with SOURCE_PAGES:
             content = reader.read(url)
-        except Exception as error:
-            log.warning("Không đọc được bài %s: %r", url, error)
-            return {**found, "credit": reader.credit(url), "full": False, "failed": True, "blocks": []}
-        with connect() as db:
-            db.execute("INSERT OR REPLACE INTO contents VALUES (?,?)", (url, json.dumps(content, ensure_ascii=False)))
+    except Exception as error:
+        log.warning("Không đọc được bài %s: %r", url, error)
+        return dict(row), None
+    with connect() as db:
+        db.execute("INSERT OR REPLACE INTO contents VALUES (?,?)", (url, json.dumps(content, ensure_ascii=False)))
+        # Tin trong kho lưu trữ chưa có ảnh và trích dẫn, nhớ lại để danh sách lần sau có sẵn.
+        db.execute("UPDATE articles SET image = coalesce(image, ?), summary = coalesce(nullif(summary, ''), ?) WHERE url = ?",
+                   (content["image"], c.shorten(content["summary"]), url))
+    return dict(row), content
+
+
+KnownUrl = Annotated[str, Query(max_length=1000, description="Link gốc của một tin đã có trong dữ liệu")]
+
+
+@app.get("/api/article")
+def article(url: KnownUrl):
+    """Nội dung một bài. `full` sai nghĩa là chỉ có phần giới thiệu; `failed` nghĩa là trang nguồn đang lỗi."""
+    found, content = load_article(url)
+    if content is None:
+        return {**found, "credit": reader.credit(url), "full": False, "failed": True, "blocks": []}
     return {**found, "credit": reader.credit(url), "failed": False, **content, "image": content["image"] or found["image"]}
+
+
+@app.get("/api/preview")
+def preview(url: KnownUrl):
+    """Ảnh và trích dẫn của một tin cũ, để hiện trong danh sách."""
+    found, content = load_article(url)
+    content = content or {"image": None, "summary": ""}
+    return {"image": found["image"] or content["image"], "summary": found["summary"] or c.shorten(content["summary"])}
 
 
 @app.get("/", include_in_schema=False)

@@ -55,6 +55,7 @@ Chưa có lịch sử của Bộ Khoa học và Công nghệ: sitemap của tran
 | `GET /api/articles?q=&from=2024-01-15&to=2024-12&source=&topic=&limit=&offset=` | Tìm và lọc tin; `from`, `to` nhận ngày hoặc tháng |
 | `GET /api/editions/{YYYY-MM-DD}` | Một số báo |
 | `GET /api/article?url=` | Nội dung một bài đã có trong dữ liệu |
+| `GET /api/preview?url=` | Ảnh và trích dẫn của một tin cũ, lấy từ trang nguồn |
 | `GET /api/index` | Danh sách ngày, tháng, nguồn, chuyên mục |
 | `GET /api/health` | Kiểm tra hoạt động |
 
