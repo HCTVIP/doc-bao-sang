@@ -49,6 +49,7 @@ class Gold(unittest.TestCase):
         for _ in range(2):
             gold.add_history(prices)
         self.assertEqual(prices["history"], [{"date": "2026-12-24", "buy": 1, "sell": 2}, {"date": "2026-12-25", **EXPECTED}])
+        self.assertIn("SJC", prices["shops"][1]["rows"][0]["name"])
 
 
 if __name__ == "__main__":
