@@ -5,6 +5,7 @@ const PERIODS = [
   [Period.Year, '12 tháng qua'], [Period.All, 'Cả 5 năm'], [Period.Custom, 'Chọn ngày'],
 ];
 const PERIOD_DAYS = { [Period.Week]: 7, [Period.Month]: 30, [Period.Year]: 365 };
+const DAYS_SHOWN = 7;
 const PER_SECTION = 6;
 const DOCUMENTS_ON_FRONT = 8;
 const RESULTS_STEP = 100;
@@ -27,6 +28,8 @@ const fullDate = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-di
 const clock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', ...VN });
 const isoDay = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', ...VN });
 const noon = date => new Date(`${date}T12:00:00+07:00`);
+const weekday = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', ...VN });
+const shiftDay = (day, offset) => isoDay.format(noon(day).getTime() + offset * 86400000);
 const daysAgo = days => isoDay.format(Date.now() - days * 86400000);
 const number = value => value.toLocaleString('vi-VN');
 
@@ -239,6 +242,38 @@ function renderPeriods() {
   $('to').value = state.to;
 }
 
+const dayName = day => day === daysAgo(0) ? 'Hôm nay' : day === daysAgo(1) ? 'Hôm qua' : weekday.format(noon(day));
+const chosenDay = () => state.period === Period.Custom && state.from === state.to ? state.from : '';
+const chooseDay = day => change({ period: Period.Custom, from: day, to: day });
+
+// Bảy ngày gần nhất; đang xem ngày cũ hơn thì dời dải ngày để ngày đó nằm giữa.
+function renderDays() {
+  const today = daysAgo(0);
+  const oldest = $('from').min;
+  const day = chosenDay();
+  const middle = day && shiftDay(day, Math.floor(DAYS_SHOWN / 2));
+  const last = middle && middle < today ? middle : today;
+  const days = Array.from({ length: DAYS_SHOWN }, (_, i) => shiftDay(last, i - DAYS_SHOWN + 1)).filter(value => value >= oldest);
+  const step = (label, text, target, disabled) => {
+    const button = el('button', { type: 'button', className: 'step', ariaLabel: label, title: label, textContent: text, disabled, onclick: () => chooseDay(target()) });
+    button.dataset.key = label;
+    return button;
+  };
+  fill('days', [
+    step('Ngày trước', '‹', () => shiftDay(day || today, -1), day !== '' && day <= oldest),
+    ...days.map(value => {
+      const button = el('button', { type: 'button', ariaPressed: String(value === day), onclick: () => chooseDay(value) },
+        el('b', { textContent: dayName(value) }), el('span', { textContent: dayMonth.format(noon(value)) }));
+      button.dataset.key = value;
+      return button;
+    }),
+    step('Ngày sau', '›', () => shiftDay(day, 1), !day || day >= today),
+  ]);
+  const strip = $('days');
+  const target = strip.querySelector('[aria-pressed="true"]') ?? strip.lastElementChild;
+  strip.scrollLeft = target.offsetLeft - strip.offsetLeft - (strip.clientWidth - target.offsetWidth) / 2;
+}
+
 // Số tin cạnh mỗi mục là số kết quả sẽ thấy khi bấm vào; mục không có tin thì không hiện.
 let groups = [];
 function renderFacets() {
@@ -254,7 +289,7 @@ function renderFacets() {
 function periodLabel() {
   if (state.period !== Period.Custom) return PERIODS.find(([period]) => period === state.period)[1];
   const [from, to] = [state.from, state.to].map(day => fullDate.format(noon(day)));
-  return from === to ? from : `${from} đến ${to}`;
+  return from === to ? `${dayName(state.from)}, ${from}` : `${from} đến ${to}`;
 }
 
 function renderActive() {
@@ -298,6 +333,7 @@ async function render(shown = 0) {
   const run = ++currentRun;
   const isCurrent = () => run === currentRun;
   renderPeriods();
+  renderDays();
   renderActive();
   renderFacets();
   $('content').ariaBusy = 'true';
