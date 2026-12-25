@@ -157,7 +157,7 @@ async def revalidate(request, call_next):
     return response
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     with connect() as db:
         return {"ok": True, "articles": db.execute("SELECT count(*) FROM articles").fetchone()[0]}
