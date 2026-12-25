@@ -11,23 +11,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<script src="theme.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="masthead">
   <div class="wrap brand">
     <h1><a href="./" id="home">Đọc báo sáng</a></h1>
     <p id="edition">Đang tải…</p>
-    <input id="search" type="search" placeholder="Tìm tin trong 5 năm" aria-label="Tìm tin">
+    <input id="search" type="search" placeholder="Tìm tin tức" aria-label="Tìm tin">
+    <button id="theme" type="button" aria-label="Đổi nền sáng, tối">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
   </div>
   <nav class="wrap" aria-label="Chuyên mục"><div id="topics"></div></nav>
 </header>
 <div class="wrap">
   <form id="filters" class="filters">
-    <div id="periods" role="group" aria-label="Thời gian"></div>
-    <div id="range" class="range" hidden>
-      <label>Từ <input id="from" type="date"></label>
-      <label>đến <input id="to" type="date"></label>
+    <div class="date">
+      <button id="date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M8 3v4m8-4v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+        <span id="date-label">Tin mới nhất</span>
+      </button>
+      <div id="calendar" role="dialog" aria-label="Chọn ngày hoặc khoảng ngày" hidden></div>
     </div>
     <label class="source">Nguồn <select id="sources"></select></label>
   </form>
@@ -43,6 +50,6 @@
     <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn, được ghi tên và dẫn link ở từng bài.</p>
   </footer>
 </div>
-<script src="app.js?v=7" type="module"></script>
+<script src="app.js?v=8" type="module"></script>
 </body>
 </html>

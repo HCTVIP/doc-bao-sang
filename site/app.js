@@ -1,11 +1,8 @@
 const Kind = Object.freeze({ News: 'rss', Document: 'documents' });
 const Block = Object.freeze({ Text: 'text', Heading: 'heading', Quote: 'quote', Item: 'item', Image: 'image', Table: 'table', File: 'file' });
-const Period = Object.freeze({ Latest: 'moi-nhat', Yesterday: 'hom-qua', Week: '7-ngay', Month: '30-ngay', Year: '12-thang', All: '5-nam', Custom: 'chon-ngay' });
-const PERIODS = [
-  [Period.Latest, 'Mới nhất'], [Period.Yesterday, 'Hôm qua'], [Period.Week, '7 ngày qua'], [Period.Month, '30 ngày qua'],
-  [Period.Year, '12 tháng qua'], [Period.All, 'Cả 5 năm'], [Period.Custom, 'Chọn ngày'],
-];
-const PERIOD_DAYS = { [Period.Week]: 7, [Period.Month]: 30, [Period.Year]: 365 };
+const Period = Object.freeze({ Latest: 'moi-nhat', All: '5-nam', Custom: 'chon-ngay' });
+const Theme = Object.freeze({ Light: 'light', Dark: 'dark' });
+const OLDER_DAYS = 30;
 const PER_SECTION = 5;
 const DOCUMENTS_ON_FRONT = 8;
 const LATEST_ON_FRONT = 9;
@@ -168,7 +165,7 @@ function renderCards(items) {
   const documents = items.filter(item => item.type === Kind.Document);
   return [news.length && el('div', { className: 'grid' }, ...news.map(item => story(item, { summary: true }))),
     documents.length && documentList(documents),
-    el('button', { type: 'button', className: 'action', textContent: 'Xem tin các ngày trước', onclick: () => change({ period: Period.Month }) })].filter(Boolean);
+    el('button', { type: 'button', className: 'action', textContent: 'Xem tin các ngày trước', onclick: () => change({ period: Period.Custom, from: daysAgo(OLDER_DAYS - 1), to: daysAgo(0) }) })].filter(Boolean);
 }
 
 function appendRows(container, items) {
@@ -271,12 +268,7 @@ async function showArticle(isCurrent) {
 }
 
 // ---- Lấy dữ liệu ----
-function range() {
-  if (state.period === Period.Custom) return { from: state.from, to: state.to };
-  if (state.period === Period.Yesterday) return { from: daysAgo(1), to: daysAgo(1) };
-  const days = PERIOD_DAYS[state.period];
-  return { from: days ? daysAgo(days - 1) : '', to: '' };
-}
+const range = () => state.period === Period.Custom ? { from: state.from, to: state.to } : { from: '', to: '' };
 
 function countGroups(rows) {
   const groups = new Map();
@@ -354,11 +346,85 @@ function fill(id, buttons) {
   if (focused !== false) buttons.find(button => button.dataset.key === focused)?.focus({ preventScroll: true });
 }
 
-function renderPeriods() {
-  fill('periods', PERIODS.map(([period, label]) => option(period, label, period === state.period, () => choosePeriod(period))));
-  $('range').hidden = state.period !== Period.Custom;
-  $('from').value = state.from;
-  $('to').value = state.to;
+// ---- Ô chọn ngày: bấm một ngày để xem ngày đó, bấm thêm ngày thứ hai để lấy cả khoảng ----
+const calendar = { month: '', start: '' }; // start là ngày đầu đã bấm, đang chờ ngày thứ hai
+const lastDay = month => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)).getUTCDate();
+const addDays = (day, days) => new Date(Date.parse(`${day}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+const addMonths = (month, months) => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5) - 1 + months, 1)).toISOString().slice(0, 7);
+const firstDate = () => `${index.months.at(-1)}-01`;
+
+function showMonth(month) {
+  const [first, last] = [firstDate().slice(0, 7), daysAgo(0).slice(0, 7)];
+  calendar.month = month < first ? first : month > last ? last : month;
+  renderCalendar();
+}
+
+function pickDay(day) {
+  const { start } = calendar;
+  const [from, to] = start && start > day ? [day, start] : [start || day, day];
+  calendar.start = start ? '' : day;
+  // Ngày thứ hai chỉ mở rộng lần chọn đầu, nên không thêm một bước Quay lại.
+  change({ period: Period.Custom, from, to }, { push: !start });
+  if (start) closeCalendar();
+  else focusDay(day);
+}
+
+function focusDay(day) {
+  if (day < firstDate() || day > daysAgo(0)) return;
+  if (day.slice(0, 7) !== calendar.month) showMonth(day.slice(0, 7));
+  $('calendar').querySelector(`[data-day="${day}"]`)?.focus({ preventScroll: true });
+}
+
+function renderCalendar() {
+  if ($('calendar').hidden) return;
+  const { month } = calendar;
+  const [today, first] = [daysAgo(0), firstDate()];
+  const step = (label, text, months) => el('button', { type: 'button', className: 'step', ariaLabel: label, textContent: text, onclick: () => showMonth(addMonths(month, months)),
+    disabled: addMonths(month, months) < first.slice(0, 7) || addMonths(month, months) > today.slice(0, 7) });
+  const select = (label, options, value, onchange) => el('select', { ariaLabel: label, onchange: event => onchange(event.target.value) },
+    ...options.map(([key, text]) => new Option(text, key, false, key === value)));
+  const years = [...new Set(index.months.map(value => value.slice(0, 4)).concat(today.slice(0, 4)))].sort().reverse();
+  const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const custom = state.period === Period.Custom;
+  const days = Array.from({ length: lastDay(month) }, (_, i) => {
+    const day = `${month}-${String(i + 1).padStart(2, '0')}`;
+    const button = el('button', { type: 'button', textContent: i + 1, ariaLabel: longDate.format(noon(day)), disabled: day < first || day > today, onclick: () => pickDay(day) });
+    button.dataset.day = day;
+    const inside = custom && day >= state.from && day <= state.to;
+    button.ariaPressed = String(inside);
+    button.classList.toggle('edge', inside && (day === state.from || day === state.to));
+    button.classList.toggle('today', day === today);
+    return button;
+  });
+  const blanks = (new Date(`${month}-01T00:00:00Z`).getUTCDay() + 6) % 7; // tuần bắt đầu từ thứ Hai
+  $('calendar').replaceChildren(
+    el('div', { className: 'months' }, step('Tháng trước', '‹', -1),
+      select('Tháng', months.map(value => [value, `Tháng ${+value}`]), month.slice(5), value => showMonth(`${month.slice(0, 4)}-${value}`)),
+      select('Năm', years.map(value => [value, value]), month.slice(0, 4), value => showMonth(`${value}-${month.slice(5)}`)),
+      step('Tháng sau', '›', 1)),
+    el('div', { className: 'days' }, ...['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(name => el('span', { textContent: name })),
+      ...Array.from({ length: blanks }, () => el('i')), ...days),
+    el('p', { className: 'hint', textContent: calendar.start ? `Đang xem ${fullDate.format(noon(calendar.start))}. Bấm thêm một ngày để lấy cả khoảng.` : 'Bấm một ngày, hoặc hai ngày để lấy cả khoảng.' }),
+    el('div', { className: 'shortcuts' }, ...[[Period.Latest, 'Tin mới nhất'], [Period.All, 'Cả 5 năm']].map(([period, label]) =>
+      option(period, label, state.period === period, () => { change({ period }); closeCalendar(); }))));
+}
+
+function openCalendar() {
+  calendar.start = '';
+  $('calendar').hidden = false;
+  $('date').ariaExpanded = 'true';
+  showMonth((state.period === Period.Custom ? state.to : daysAgo(0)).slice(0, 7));
+}
+function closeCalendar({ focus = true } = {}) {
+  if ($('calendar').hidden) return;
+  $('calendar').hidden = true;
+  $('date').ariaExpanded = 'false';
+  if (focus) $('date').focus({ preventScroll: true });
+}
+
+function renderPeriod() {
+  $('date-label').textContent = periodLabel();
+  renderCalendar();
 }
 
 // Số tin cạnh mỗi nguồn là số kết quả sẽ thấy khi chọn; nguồn không có tin thì không hiện.
@@ -373,9 +439,10 @@ function renderFacets() {
 }
 
 function periodLabel() {
-  if (state.period !== Period.Custom) return PERIODS.find(([period]) => period === state.period)[1];
+  if (state.period === Period.Latest) return 'Tin mới nhất';
+  if (state.period === Period.All) return 'Cả 5 năm';
   const [from, to] = [state.from, state.to].map(day => fullDate.format(noon(day)));
-  return from === to ? from : `${from} đến ${to}`;
+  return from === to ? from : `${from} – ${to}`;
 }
 
 function renderActive() {
@@ -388,12 +455,6 @@ function renderActive() {
   $('active').replaceChildren(...chips.map(([label, patch]) => el('button', { type: 'button', className: 'chip', title: 'Bỏ lọc', onclick: () => change(patch) },
     label, el('span', { textContent: '×', ariaLabel: 'Bỏ lọc' }))),
     chips.length > 1 && el('button', { type: 'button', className: 'more', textContent: 'Xoá tất cả', onclick: () => change(DEFAULTS) }) || '');
-}
-
-function choosePeriod(period) {
-  const patch = { period };
-  if (period === Period.Custom && !state.from) Object.assign(patch, { from: daysAgo(6), to: daysAgo(0) });
-  change(patch);
 }
 
 $('sources').onchange = event => chooseSource(event.target.value);
@@ -417,7 +478,7 @@ let currentRun = 0;
 async function render(shown = 0) {
   const run = ++currentRun;
   const isCurrent = () => run === currentRun;
-  renderPeriods();
+  renderPeriod();
   renderActive();
   renderFacets();
   $('content').ariaBusy = String(!state.article);
@@ -512,7 +573,7 @@ function loadFromUrl() {
   Object.assign(state, DEFAULTS);
   for (const [name, key] of Object.entries(URL_NAMES)) state[name] = params.get(key) ?? DEFAULTS[name];
   const isDay = day => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(noon(day).getTime());
-  if (!PERIODS.some(([period]) => period === state.period)) state.period = state.query ? Period.All : Period.Latest;
+  if (!Object.values(Period).includes(state.period)) state.period = state.query ? Period.All : Period.Latest;
   if (!isDay(state.from) || !isDay(state.to)) {
     state.from = state.to = '';
     if (state.period === Period.Custom) state.period = Period.Latest;
@@ -543,16 +604,32 @@ $('search').oninput = event => {
   }, 300);
 };
 $('filters').onsubmit = event => event.preventDefault();
-for (const name of ['from', 'to']) {
-  $(name).onchange = event => {
-    const { value } = event.target;
-    if (!value || !event.target.checkValidity()) return; // đang gõ dở
-    const patch = { [name]: value };
-    if (name === 'from' && value > state.to) patch.to = value;
-    if (name === 'to' && value < state.from) patch.from = value;
-    change(patch);
-  };
+$('date').onclick = () => $('calendar').hidden ? openCalendar() : closeCalendar();
+document.addEventListener('pointerdown', event => event.target.closest('.date') || closeCalendar({ focus: false }));
+$('calendar').parentElement.addEventListener('keydown', event => {
+  if (event.key === 'Escape') return closeCalendar();
+  const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+  if (!move || !event.target.dataset.day) return;
+  event.preventDefault();
+  focusDay(addDays(event.target.dataset.day, move));
+});
+
+// ---- Sáng, tối: theme.js đã áp dụng lựa chọn cũ trước khi trang hiện; chưa chọn thì theo máy ----
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const currentTheme = () => document.documentElement.dataset.theme ?? (dark.matches ? Theme.Dark : Theme.Light);
+function renderTheme() {
+  const label = currentTheme() === Theme.Dark ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối';
+  Object.assign($('theme'), { title: label, ariaLabel: label });
+  $('theme').dataset.now = currentTheme();
 }
+$('theme').onclick = () => {
+  const theme = currentTheme() === Theme.Dark ? Theme.Light : Theme.Dark;
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('theme', theme); } catch { /* bộ nhớ bị chặn thì chỉ đổi cho lần này */ }
+  renderTheme();
+};
+dark.addEventListener('change', renderTheme);
+renderTheme();
 $('home').onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
@@ -564,8 +641,6 @@ window.addEventListener('pagehide', rememberPlace);
 try {
   history.scrollRestoration = 'manual';
   Object.assign(index, await getJson(API ? `${API}/index` : 'data/index.json'));
-  $('from').min = $('to').min = `${index.months.at(-1)}-01`;
-  $('from').max = $('to').max = daysAgo(0);
   loadEdition().catch(console.error); // để có ngày cập nhật ở đầu trang dù đang xem mục nào
   await restore();
 } catch (error) {
