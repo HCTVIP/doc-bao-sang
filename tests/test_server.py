@@ -13,6 +13,9 @@ except ImportError as error:
     raise unittest.SkipTest(f"Thiếu thư viện để thử API: {error}")
 
 
+REFRESH = server.refresh
+
+
 def row(url, title, published, topic="Kinh tế"):
     return {"url": url, "title": title, "published": f"{published}T08:00:00+07:00", "source": "S", "topic": topic}
 
@@ -67,6 +70,22 @@ class Api(unittest.TestCase):
         self.assertEqual(self.client.get("/api/editions/2024-04-01").json()["date"], "2024-04-01")
         self.assertEqual(self.client.get("/api/editions/1999-01-01").status_code, 404)
         self.assertIn('name="api"', self.client.get("/").text)
+
+    def test_refresh_fills_missing_days(self):
+        article = row("https://a.vn/9", "Tin bù", "2024-05-02")
+        files = {"index.json": {"dates": ["2024-05-03", "2024-05-02"], "months": ["2024-05", "2024-04"]},
+                 "2024-05-03.json": {"date": "2024-05-03", "items": []}, "2024-05-02.json": {"date": "2024-05-02", "items": []},
+                 "archive/2024-05.json": [article], "archive/2024-04.json": []}
+        with mock.patch.object(server.c, "fetch", lambda url: json.dumps(files[url.removeprefix(server.UPSTREAM + "/")])):
+            REFRESH()
+        self.addCleanup(self.remove, article["url"])
+        self.assertEqual(self.titles(q="tin bù"), ["Tin bù"])
+        self.assertEqual(self.client.get("/api/editions/2024-05-02").status_code, 200)
+
+    @staticmethod
+    def remove(url):
+        with server.connect() as db:
+            db.execute("DELETE FROM articles WHERE url = ?", (url,))
 
 
 if __name__ == "__main__":
