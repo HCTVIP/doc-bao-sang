@@ -78,6 +78,10 @@ class Api(unittest.TestCase):
         self.assertEqual(self.client.get("/api/editions/1999-01-01").status_code, 404)
         self.assertIn('name="api"', self.client.get("/").text)
 
+    def test_health_answers_uptime_monitor(self):
+        self.assertEqual(self.client.head("/api/health").status_code, 200)
+        self.assertTrue(self.client.get("/api/health").json()["ok"])
+
     def test_refresh_fills_missing_days(self):
         article = row("https://a.vn/9", "Tin bù", "2024-05-02")
         files = {"index.json": {"dates": ["2024-05-03", "2024-05-02"], "months": ["2024-05", "2024-04"]},
