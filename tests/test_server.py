@@ -1,0 +1,73 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+try:
+    from fastapi.testclient import TestClient
+    import server
+except ImportError as error:
+    raise unittest.SkipTest(f"Thiếu thư viện để thử API: {error}")
+
+
+def row(url, title, published, topic="Kinh tế"):
+    return {"url": url, "title": title, "published": f"{published}T08:00:00+07:00", "source": "S", "topic": topic}
+
+
+class Api(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        root = Path(folder.name)
+        archive = root / "archive"
+        archive.mkdir()
+        (archive / "2024-03.json").write_text(json.dumps([
+            row("https://a.vn/1", "Giá vàng tăng", "2024-03-02"), row("https://a.vn/2", "Giải thưởng Vàng", "2024-03-01", "Xã hội"),
+            row("https://a.vn/4", "Trùng link", "2024-03-01")]), "utf-8")
+        (archive / "2024-04.json").write_text(json.dumps([
+            row("https://a.vn/3", "Luật Đất đai", "2024-04-01"), row("https://a.vn/4", "Trùng link", "2024-04-01", "Tin khác")]), "utf-8")
+        (root / "2024-04-01.json").write_text(json.dumps({"date": "2024-04-01", "items": []}), "utf-8")
+        for target, name, value in ((server, "DATABASE", root / "t.db"), (server.c, "ARCHIVE", archive),
+                                    (server.c, "DATA", root), (server, "refresh", lambda: None)):
+            patch = mock.patch.object(target, name, value)
+            patch.start()
+            cls.addClassCleanup(patch.stop)
+        client = TestClient(server.app)
+        cls.client = client.__enter__()
+        cls.addClassCleanup(client.__exit__, None, None, None)
+
+    def titles(self, **params):
+        return [item["title"] for item in self.client.get("/api/articles", params=params).json()["items"]]
+
+    def test_search_matches_whole_words_with_or_without_accents(self):
+        for query in ("giá vàng", "gia vang", "giá v"):
+            self.assertEqual(self.titles(q=query), ["Giá vàng tăng"], query)
+        self.assertEqual(self.titles(q="dat dai"), ["Luật Đất đai"])
+
+    def test_filters_and_paging(self):
+        self.assertEqual(self.titles(topic="Xã hội"), ["Giải thưởng Vàng"])
+        self.assertEqual(self.titles(**{"from": "2024-04", "q": "luật"}), ["Luật Đất đai"])
+        self.assertEqual(len(self.titles(limit=1)), 1)
+        self.assertEqual(self.client.get("/api/articles").json()["total"], 4)
+
+    def test_duplicate_link_keeps_specific_topic(self):
+        item, = self.client.get("/api/articles", params={"q": "trùng"}).json()["items"]
+        self.assertEqual(item["topic"], "Kinh tế")
+
+    def test_hostile_input(self):
+        for query in ('" OR 1=1 --', "exact:*", "!!!", "NEAR("):
+            self.assertEqual(self.client.get("/api/articles", params={"q": query}).status_code, 200, query)
+        self.assertEqual(self.client.get("/api/articles", params={"from": "abc"}).status_code, 422)
+
+    def test_editions_and_page(self):
+        self.assertEqual(self.client.get("/api/editions/2024-04-01").json()["date"], "2024-04-01")
+        self.assertEqual(self.client.get("/api/editions/1999-01-01").status_code, 404)
+        self.assertIn('name="api"', self.client.get("/").text)
+
+
+if __name__ == "__main__":
+    unittest.main()

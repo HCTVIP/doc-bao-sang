@@ -1,7 +1,10 @@
+import json
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import collect as c
@@ -12,7 +15,7 @@ SOURCE = {"url": "https://example.gov.vn/"}
 class ParseDate(unittest.TestCase):
     def test_feed_formats(self):
         expected = datetime(2026, 12, 25, 9, 50, tzinfo=c.VN)
-        for text in ("12/25/2026 9:50:00 AM", "Fri, 25 Dec 2026 09:50:00 +0700",
+        for text in ("12/25/2026 9:50:00 AM", "12/25/2026 09:50:00", "Fri, 25 Dec 2026 09:50:00 +0700",
                      "Fri, 25 Dec 2026 09:50:00 +07", "Fri, 25 Dec 2026 02:50:00 +0000"):
             self.assertEqual(c.parse_date(text), expected, text)
 
@@ -40,7 +43,7 @@ class Parsers(unittest.TestCase):
           <td><span class="substract">Trích yếu</span></td></tr></table>""".encode()
         item, = c.parse_documents(body, SOURCE)
         self.assertEqual((item["code"], item["title"], item["url"]),
-                         ("117/2026/TT", "Trích yếu", "https://example.gov.vn/?pageid=1&docid=22"))
+                         ("117/2026/TT", "Trích yếu", "https://example.gov.vn/?pageid=27160&docid=22"))
 
 
 class Edition(unittest.TestCase):
@@ -54,6 +57,20 @@ class Edition(unittest.TestCase):
             [item("new", 1), item("new", 1), item("seen", 2), item("old", 50), item("doc", 50, "documents")],
             [item("current", 3)], {"seen"}, now)
         self.assertEqual([i["url"] for i in result], ["new", "current", "doc"])
+
+
+class Archive(unittest.TestCase):
+    def test_merges_by_url_and_prefers_specific_topic(self):
+        def item(topic):
+            return {"title": "T", "url": "https://a.vn/1", "published": "2024-03-02T08:00:00+07:00",
+                    "source": "S", "topic": topic, "image": "https://a.vn/x.jpg"}
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(c, "ARCHIVE", Path(folder)):
+            for topic in (c.OTHER_TOPIC, "Kinh tế", c.OTHER_TOPIC):
+                c.add_to_archive([item(topic)])
+            row, = json.loads((Path(folder) / "2024-03.json").read_text("utf-8"))
+        self.assertEqual(row["topic"], "Kinh tế")
+        self.assertNotIn("image", row)
 
 
 if __name__ == "__main__":
