@@ -8,6 +8,7 @@ import collect as c
 
 FILE = c.DATA / "gold.json"
 KEEP_HISTORY = 400
+HISTORY_SHOP = "PNJ"  # máy chạy GitHub Actions không đọc được trang SJC, nên theo giá vàng miếng SJC do PNJ niêm yết
 CHI = 10  # một lượng bằng mười chỉ
 PNJ_ROWS = ("SJC", "N24K", "24K", "75", "58.5", "41")
 BTMC_ROWS = {"VÀNG MIẾNG SJC": "Vàng miếng SJC", "VÀNG MIẾNG VRTL": "Vàng miếng Rồng Thăng Long",
@@ -90,7 +91,7 @@ def load():
 
 def add_history(prices):
     """Mỗi ngày nhớ giá vàng miếng SJC một lần, lần đọc sau trong ngày ghi đè lần trước."""
-    shop = next((shop for shop in prices["shops"] if shop["name"] == "SJC" and shop["updated"]), None)
+    shop = next((shop for shop in prices["shops"] if shop["name"] == HISTORY_SHOP and shop["updated"]), None)
     if shop:
         days = {day["date"]: day for day in prices["history"]}
         date = shop["updated"][:10]

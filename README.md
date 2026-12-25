@@ -34,7 +34,7 @@ VnExpress, Tuổi Trẻ và Dân trí cung cấp RSS miễn phí cho cá nhân v
 
 ## Giá vàng
 
-`gold.py` đọc bảng giá công khai của SJC, PNJ và Bảo Tín Minh Châu, quy về đồng/lượng. Máy chủ đọc lại nhiều nhất 15 phút một lần khi có người xem; lượt thu thập hằng ngày ghi giá vàng miếng SJC vào `site/data/gold.json` để có lịch sử theo ngày. Thương hiệu nào lỗi thì giữ giá cũ kèm giờ cũ.
+`gold.py` đọc bảng giá công khai của SJC, PNJ và Bảo Tín Minh Châu, quy về đồng/lượng. Máy chủ đọc lại nhiều nhất 15 phút một lần khi có người xem; lượt thu thập hằng ngày ghi giá vàng miếng SJC do PNJ niêm yết vào `site/data/gold.json` để có lịch sử theo ngày. Thương hiệu nào lỗi thì giữ giá cũ kèm giờ cũ.
 
 Số báo được giữ 60 ngày (`KEEP_DAYS`).
 
