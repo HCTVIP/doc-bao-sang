@@ -57,6 +57,13 @@ class Api(unittest.TestCase):
         self.assertEqual(len(self.titles(limit=1)), 1)
         self.assertEqual(self.client.get("/api/articles").json()["total"], 4)
 
+    def test_day_range_and_groups(self):
+        self.assertEqual(self.titles(**{"from": "2024-03-02", "to": "2024-03-02"}), ["Giá vàng tăng"])
+        self.assertEqual(len(self.titles(to="2024-03")), 2)
+        result = self.client.get("/api/articles", params={"topic": "Xã hội"}).json()
+        self.assertEqual(result["total"], 1)
+        self.assertEqual({group["topic"]: group["total"] for group in result["groups"]}, {"Kinh tế": 3, "Xã hội": 1})
+
     def test_duplicate_link_keeps_specific_topic(self):
         item, = self.client.get("/api/articles", params={"q": "trùng"}).json()["items"]
         self.assertEqual(item["topic"], "Kinh tế")
