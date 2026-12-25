@@ -1,31 +1,58 @@
 const Kind = Object.freeze({ News: 'rss', Document: 'documents' });
-const View = Object.freeze({ Edition: 'so-bao', Archive: 'luu-tru' });
-const ALL = 'Tất cả';
+const Period = Object.freeze({ Latest: 'moi-nhat', Week: '7-ngay', Month: '30-ngay', Year: '12-thang', All: '5-nam', Custom: 'chon-ngay' });
+const PERIODS = [
+  [Period.Latest, 'Số báo mới nhất'], [Period.Week, '7 ngày qua'], [Period.Month, '30 ngày qua'],
+  [Period.Year, '12 tháng qua'], [Period.All, 'Cả 5 năm'], [Period.Custom, 'Chọn ngày'],
+];
+const PERIOD_DAYS = { [Period.Week]: 7, [Period.Month]: 30, [Period.Year]: 365 };
 const PER_SECTION = 6;
 const DOCUMENTS_ON_FRONT = 8;
+const RESULTS_STEP = 100;
+const PARALLEL_MONTHS = 6;
 const READ_KEY = 'read-links';
 const READ_LIMIT = 1000;
-const RESULTS_STEP = 100;
 // Bản chạy trên máy chủ có API; bản tĩnh trên GitHub Pages thì đọc thẳng các file JSON.
 const API = document.querySelector('meta[name="api"]')?.content;
-const PARALLEL_MONTHS = 6;
-const DEFAULT_MONTHS = 3;
 
 const $ = id => document.getElementById(id);
-const state = { view: View.Edition, dates: [], months: [], date: '', edition: null, source: '', topic: ALL, query: '' };
+const DEFAULTS = Object.freeze({ period: Period.Latest, from: '', to: '', source: '', topic: '', query: '' });
+const state = { ...DEFAULTS };
+const index = { dates: [], months: [], sources: [], topics: [] };
+let edition = null;
 
-const longDate = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
-const shortDate = new Intl.DateTimeFormat('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
-const dayMonth = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
-const fullDate = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
-const clock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+const VN = { timeZone: 'Asia/Ho_Chi_Minh' };
+const longDate = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', ...VN });
+const dayMonth = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', ...VN });
+const fullDate = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', ...VN });
+const clock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', ...VN });
+const isoDay = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', ...VN });
 const noon = date => new Date(`${date}T12:00:00+07:00`);
+const daysAgo = days => isoDay.format(Date.now() - days * 86400000);
+const number = value => value.toLocaleString('vi-VN');
 
 // So theo từ nguyên vẹn, riêng từ cuối được gõ dở. Gõ không dấu thì bỏ qua dấu, gõ có dấu thì phân biệt dấu.
 const words = text => ` ${text.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
-const searchable = text => { const exact = words(text); return { exact, folded: fold(exact) }; };
+function matcher() {
+  const query = words(state.query).trim();
+  if (state.query && !query) return () => false;
+  const ignoreAccents = fold(query) === query;
+  const parts = query.split(' ').filter(Boolean).map((word, i, all) => i === all.length - 1 ? ` ${word}` : ` ${word} `);
+  return row => {
+    if (!parts.length) return true;
+    row.exact ??= words(`${row.title} ${row.code ?? ''}`);
+    const text = ignoreAccents ? row.folded ??= fold(row.exact) : row.exact;
+    return parts.every(part => text.includes(part));
+  };
+}
 
+async function getJson(path, cache = 'no-cache') {
+  const response = await fetch(path, { cache });
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.json();
+}
+
+// ---- Hiển thị tin ----
 function loadRead() {
   try { return new Set(JSON.parse(localStorage.getItem(READ_KEY)) ?? []); } catch { return new Set(); }
 }
@@ -58,7 +85,7 @@ function story(item, { lead = false, summary = lead } = {}) {
   const image = item.image && el('img', { src: item.image, alt: '', loading: lead ? 'eager' : 'lazy' });
   const link = externalLink(item, image, el('div', {},
     el('h3', { textContent: item.title }),
-    summary && item.summary && el('p', { className: 'summary', textContent: item.summary }),
+    summary && item.summary && el('p', { className: 'text', textContent: item.summary }),
     el('p', { className: 'meta', textContent: `${item.source}, ${clock.format(published)} ${dayMonth.format(published)}` })));
   link.classList.add('story');
   link.classList.toggle('lead', lead && Boolean(image));
@@ -72,363 +99,357 @@ function story(item, { lead = false, summary = lead } = {}) {
 }
 
 function documentList(items) {
-  return el('ul', {}, ...items.map(item => el('li', {}, externalLink(item,
-    el('div', { className: 'code' }, el('b', { textContent: item.code }), el('span', { textContent: dayMonth.format(new Date(item.published)) })),
+  return el('ul', { className: 'documents' }, ...items.map(item => el('li', {}, externalLink(item,
+    el('p', { className: 'code' }, el('b', { textContent: item.code }), el('span', { textContent: dayMonth.format(new Date(item.published)) })),
     el('p', { className: 'title', textContent: item.title })))));
 }
 
-function sectionHead(topic, total, shown, unit = 'tin') {
-  return el('div', { className: 'section-head' },
-    el('h2', { textContent: topic }),
-    total > shown && el('button', { type: 'button', className: 'more', textContent: `Xem cả ${total} ${unit}`, onclick: () => selectTopic(topic) }));
-}
-
-function topicsOf(items) {
-  // Giữ thứ tự chuyên mục như trong sources.json.
-  const order = [...new Set(state.edition.sources.map(source => source.topic))];
-  return order.map(topic => [topic, items.filter(item => item.topic === topic)]).filter(([, list]) => list.length);
+function section(topic, total, shown, body) {
+  return el('section', {},
+    el('div', { className: 'section-head' },
+      el('h2', { textContent: topic }),
+      total > shown && el('button', { type: 'button', className: 'more', textContent: `Xem cả ${total}`, onclick: () => change({ topic }) })),
+    body);
 }
 
 function renderFront(items) {
-  const news = items.filter(item => item.type === Kind.News);
-  const documents = items.filter(item => item.type === Kind.Document);
-  const groups = topicsOf(news);
-  const lead = groups.flatMap(([, list]) => list).find(item => item.image) ?? news[0];
-  const column = el('div', {}, lead && story(lead, { lead: true }));
-  for (const [topic, list] of groups) {
-    const rest = list.filter(item => item !== lead);
+  const lead = items.find(item => item.type === Kind.News && item.image);
+  const parts = [lead && story(lead, { lead: true })];
+  for (const topic of index.topics) {
+    const all = items.filter(item => item.topic === topic);
+    const rest = all.filter(item => item !== lead);
     if (!rest.length) continue;
-    const shown = rest.slice(0, PER_SECTION);
-    column.append(el('section', { className: 'section' },
-      sectionHead(topic, list.length, shown.length + (list.length - rest.length)),
-      el('div', { className: 'grid' }, ...shown.map(item => story(item)))));
+    const documents = rest[0].type === Kind.Document;
+    const shown = rest.slice(0, documents ? DOCUMENTS_ON_FRONT : PER_SECTION);
+    parts.push(section(topic, all.length, shown.length + all.length - rest.length,
+      documents ? documentList(shown) : el('div', { className: 'grid' }, ...shown.map(item => story(item)))));
   }
-  const aside = documents.length && el('aside', { className: 'documents' },
-    sectionHead(documents[0].topic, documents.length, DOCUMENTS_ON_FRONT, 'văn bản'),
-    documentList(documents.slice(0, DOCUMENTS_ON_FRONT)));
-  return el('div', { className: aside ? 'front' : '' }, column, aside);
+  return parts.filter(Boolean);
 }
 
-function renderList(items) {
+function renderCards(items) {
   const news = items.filter(item => item.type === Kind.News);
   const documents = items.filter(item => item.type === Kind.Document);
-  return el('div', {},
-    news.length && el('div', { className: 'grid' }, ...news.map(item => story(item, { summary: true }))),
-    documents.length && el('div', { className: `documents full${news.length ? ' section' : ''}` }, documentList(documents)));
+  return [news.length && el('div', { className: 'grid' }, ...news.map(item => story(item, { summary: true }))),
+    documents.length && documentList(documents)].filter(Boolean);
 }
 
-function matcher() {
-  const query = words(state.query).trim();
-  const field = fold(query) === query ? 'folded' : 'exact';
-  const parts = query.split(' ').filter(Boolean).map((word, index, all) => index === all.length - 1 ? ` ${word}` : ` ${word} `);
-  return text => parts.every(part => text[field].includes(part));
-}
-
-function matching() {
-  const matches = matcher();
-  return state.edition.items.filter(item => (!state.source || item.source === state.source) && matches(searchable(`${item.title} ${item.summary ?? ''} ${item.code ?? ''} ${item.source}`)));
-}
-
-function renderTopics(entries) {
-  $('topics').replaceChildren(...entries.map(([topic, count]) =>
-    el('button', { type: 'button', ariaPressed: String(topic === state.topic), onclick: () => selectTopic(topic) },
-      topic, count !== undefined && el('span', { textContent: count }))));
-}
-
-// Mỗi nguồn chỉ có vài chuyên mục; chỉ cho chọn những mục có tin để bộ lọc không ra kết quả rỗng.
-function topicsFor(source) {
-  return [...new Set((state.edition?.sources ?? []).filter(({ name }) => !source || name === source).map(({ topic }) => topic))];
-}
-
-function searchAllMonths() {
-  $('from').value = state.months.at(-1);
-  $('to').value = state.months[0];
-  setView(View.Archive);
-}
-
-function emptyArchive() {
-  const all = $('from').value === state.months.at(-1) && $('to').value === state.months[0];
-  return [el('p', { className: 'empty', textContent: 'Không có tin nào khớp với bộ lọc.' }),
-    !all && el('button', { type: 'button', className: 'action', textContent: 'Tìm trong cả 5 năm', onclick: searchAllMonths })].filter(Boolean);
-}
-
-function renderEdition() {
-  if (!state.edition) return;
-  const found = matching();
-  const groups = topicsOf(found);
-  if (state.topic !== ALL && !groups.some(([topic]) => topic === state.topic)) groups.push([state.topic, []]);
-  renderTopics([[ALL, found.length], ...groups.map(([topic, list]) => [topic, list.length])]);
-
-  const items = state.topic === ALL ? found : found.filter(item => item.topic === state.topic);
-  const body = !items.length ? el('p', { className: 'empty', textContent: state.query ? `Không có tin nào khớp với “${state.query}”.` : 'Số báo này chưa có tin phù hợp với bộ lọc.' })
-    : state.topic === ALL && !state.query && !state.source ? renderFront(items) : renderList(items);
-  $('content').replaceChildren(body);
-  if (state.months.length && (state.query || !items.length)) {
-    $('content').append(el('button', { type: 'button', className: 'action', textContent: 'Tìm tiếp trong lưu trữ 5 năm', onclick: searchAllMonths }));
+function appendRows(container, items) {
+  for (const item of items) {
+    const day = item.published.slice(0, 10);
+    if (container.lastElementChild?.dataset.day !== day) {
+      const group = el('section', { className: 'day' }, el('h2', { textContent: longDate.format(noon(day)) }), el('ul'));
+      group.dataset.day = day;
+      container.append(group);
+    }
+    container.lastElementChild.lastElementChild.append(el('li', { className: 'row' }, externalLink(item,
+      el('p', { className: 'title', textContent: item.title }),
+      el('p', { className: 'meta', textContent: [item.code, item.source, item.topic].filter(Boolean).join(', ') }))));
   }
 }
 
-// ---- Lưu trữ: mỗi tháng một file, chỉ tải các tháng nằm trong khoảng đã chọn ----
-const monthCache = new Map();
-let archiveRun = 0;
-let resultLimit = RESULTS_STEP;
+// ---- Lấy dữ liệu ----
+function range() {
+  if (state.period === Period.Custom) return { from: state.from, to: state.to };
+  const days = PERIOD_DAYS[state.period];
+  return { from: days ? daysAgo(days - 1) : '', to: '' };
+}
 
+function countGroups(rows) {
+  const groups = new Map();
+  for (const { source, topic } of rows) {
+    const key = `${source}|${topic}`;
+    if (!groups.has(key)) groups.set(key, { source, topic, total: 0 });
+    groups.get(key).total++;
+  }
+  return [...groups.values()];
+}
+const chosen = row => (!state.source || row.source === state.source) && (!state.topic || row.topic === state.topic);
+
+const monthCache = new Map();
 function loadMonth(month) {
   if (!monthCache.has(month)) {
-    const request = getJson(`data/archive/${month}.json`, 'default').then(rows => {
-      for (const row of rows) row.text = searchable(`${row.title} ${row.code ?? ''}`);
-      return rows;
-    });
+    const request = getJson(`data/archive/${month}.json`, 'default');
     request.catch(() => monthCache.delete(month)); // để lần sau thử tải lại
     monthCache.set(month, request);
   }
   return monthCache.get(month);
 }
 
-function resultRow(item) {
-  const date = new Date(item.published);
-  return el('li', {}, externalLink(item,
-    el('time', { dateTime: item.published, textContent: fullDate.format(date) }),
-    el('div', {},
-      el('p', { className: 'title', textContent: item.title }),
-      el('p', { className: 'meta', textContent: [item.code, item.source, item.topic].filter(Boolean).join(', ') }))));
-}
-
-async function renderArchiveFromApi(shown) {
-  const run = ++archiveRun;
-  const status = el('p', { className: 'status', role: 'status', textContent: 'Đang tìm…' });
-  const list = el('ul', { className: 'results' });
-  const more = el('button', { type: 'button', className: 'action', textContent: 'Xem thêm', hidden: true, onclick: load });
-  $('content').replaceChildren(status, list, more);
-
-  async function load() {
-    const params = new URLSearchParams({ q: state.query, limit: RESULTS_STEP, offset: list.children.length });
-    for (const [name, value] of archiveFilters()) params.set(name, value);
-    more.disabled = true;
-    try {
-      const { total, items } = await getJson(`${API}/articles?${params}`);
-      if (run !== archiveRun) return; // bộ lọc đã đổi trong lúc tải
-      list.append(...items.map(resultRow));
-      status.textContent = `${total.toLocaleString('vi-VN')} kết quả`;
-      more.hidden = list.children.length >= total;
-      if (!total) $('content').append(...emptyArchive());
-    } catch (error) {
-      console.error(error);
-      if (run !== archiveRun) return;
-      status.textContent = 'Không tải được kết quả, hãy thử lại.';
-      more.hidden = false;
-    }
-    more.disabled = false;
-  }
-  do await load(); while (run === archiveRun && !more.hidden && list.children.length < shown && !status.textContent.startsWith('Không'));
-}
-
-async function renderArchive(shown) {
-  if (API) return renderArchiveFromApi(shown);
-  const run = ++archiveRun;
+// Bản tĩnh: mỗi tháng một file, chỉ tải các tháng nằm trong khoảng đã chọn.
+async function rowsFromFiles(isCurrent) {
+  const { from, to } = range();
   const matches = matcher();
-  const { source } = state;
-  const topic = state.topic === ALL ? '' : state.topic;
-  const months = state.months.filter(month => month >= $('from').value && month <= $('to').value);
-  const found = [];
-  const status = el('p', { className: 'status', role: 'status' });
-  const list = el('ul', { className: 'results' });
-  const more = el('button', { type: 'button', className: 'action', textContent: 'Xem thêm', hidden: true, onclick: () => { resultLimit += RESULTS_STEP; draw(true); } });
-  let failed = 0;
-  let loaded = 0;
-
-  function draw(done) {
-    list.append(...found.slice(list.children.length, resultLimit).map(resultRow));
-    more.hidden = found.length <= list.children.length;
-    status.textContent = `${found.length.toLocaleString('vi-VN')} kết quả`
-      + (done ? '' : `, đang tìm ${loaded}/${months.length} tháng…`)
-      + (failed ? `. Không tải được ${failed} tháng, hãy thử lại.` : '');
-  }
-
-  $('content').replaceChildren(status, list, more);
-  for (let start = 0; start < months.length; start += PARALLEL_MONTHS) {
-    draw(false);
-    const batch = await Promise.allSettled(months.slice(start, start + PARALLEL_MONTHS).map(loadMonth));
-    if (run !== archiveRun) return; // bộ lọc đã đổi trong lúc tải
-    for (const result of batch) {
-      loaded++;
-      if (result.status === 'rejected') { failed++; continue; }
-      for (const row of result.value) {
-        if ((!source || row.source === source) && (!topic || row.topic === topic) && matches(row.text)) found.push(row);
+  const months = index.months.filter(month => month >= from.slice(0, 7) && (!to || month <= to.slice(0, 7)));
+  const rows = [];
+  for (let start = 0; start < months.length && isCurrent(); start += PARALLEL_MONTHS) {
+    if (start) $('status').textContent = `Đang tìm ${start}/${months.length} tháng…`;
+    for (const month of await Promise.all(months.slice(start, start + PARALLEL_MONTHS).map(loadMonth))) {
+      for (const row of month) {
+        const day = row.published.slice(0, 10);
+        if (day >= from && (!to || day <= to) && matches(row)) rows.push(row);
       }
     }
   }
-  draw(true);
-  if (!found.length) $('content').append(...emptyArchive());
+  return rows;
 }
 
-async function render({ push = false, shown = 0 } = {}) {
-  const archive = state.view === View.Archive;
-  archiveRun++;
-  $('days').hidden = $('edition').hidden = archive;
-  $('range').hidden = !archive;
-  $('view-edition').ariaPressed = String(!archive);
-  $('view-archive').ariaPressed = String(archive);
-  $('search').placeholder = archive ? 'Tìm trong lưu trữ' : 'Tìm trong số báo này';
-  $('source').value = state.source;
-  $('reset').hidden = !(state.source || state.query || state.topic !== ALL
-    || (archive ? $('from').value !== defaultFrom() || $('to').value !== state.months[0] : state.date !== state.dates[0]));
-  saveToUrl(push);
-  if (!archive) return renderEdition();
-  renderTopics([ALL, ...topicsFor(state.source)].map(topic => [topic]));
-  resultLimit = Math.max(RESULTS_STEP, shown);
-  await renderArchive(shown);
-}
-
-function setView(view) {
-  state.view = view;
-  render({ push: true });
-  window.scrollTo({ top: 0 });
-}
-
-const defaultFrom = () => state.months[Math.min(DEFAULT_MONTHS, state.months.length) - 1];
-function resetFilters() {
-  $('from').value = defaultFrom();
-  $('to').value = state.months[0];
-  $('search').value = state.query = state.source = '';
-  state.topic = ALL;
-  state.date = state.dates[0];
-}
-
-// Bộ lọc nằm trên địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên.
-function archiveFilters() {
-  return [['from', $('from').value], ['to', $('to').value], ['source', state.source], ['topic', state.topic === ALL ? '' : state.topic]]
-    .filter(([, value]) => value);
-}
-function rememberPlace() {
-  history.replaceState({ y: window.scrollY, shown: document.querySelectorAll('.results > li').length }, '');
-}
-function saveToUrl(push) {
-  const archive = state.view === View.Archive;
-  const params = new URLSearchParams(archive ? { xem: View.Archive } : {});
-  for (const [name, value] of archiveFilters()) if (archive || !['from', 'to'].includes(name)) params.set(name, value);
-  if (!archive && state.date !== state.dates[0]) params.set('ngay', state.date);
-  if (state.query) params.set('q', state.query);
-  const url = params.size ? `?${params}` : location.pathname;
-  if (new URL(url, location.href).href === location.href) return;
-  if (push) {
-    rememberPlace();
-    history.pushState(null, '', url);
-  } else {
-    history.replaceState(null, '', url);
+async function openResults(isCurrent) {
+  if (API) {
+    return offset => {
+      const filters = { q: state.query, ...range(), source: state.source, topic: state.topic };
+      const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+      return getJson(`${API}/articles?${params}&limit=${RESULTS_STEP}&offset=${offset}`);
+    };
   }
-}
-function loadFromUrl() {
-  const params = new URLSearchParams(location.search);
-  const has = (id, value) => value && [...$(id).options].some(option => option.value === value);
-  resetFilters();
-  $('search').value = state.query = params.get('q') ?? '';
-  state.view = params.get('xem') === View.Archive ? View.Archive : View.Edition;
-  for (const name of ['from', 'to']) if (has(name, params.get(name))) $(name).value = params.get(name);
-  if (has('source', params.get('source'))) state.source = params.get('source');
-  if (has('date', params.get('ngay'))) state.date = params.get('ngay');
-  return params.get('topic');
+  const rows = await rowsFromFiles(isCurrent);
+  const found = rows.filter(chosen);
+  return async offset => ({ total: found.length, groups: countGroups(rows), items: found.slice(offset, offset + RESULTS_STEP) });
 }
 
-// Dựng lại trang theo địa chỉ, rồi cuộn về chỗ người đọc đã rời đi.
-async function restore() {
-  const place = history.state;
-  const topic = loadFromUrl();
-  if (!await loadEdition()) return;
-  if (topicsFor(state.source).includes(topic)) state.topic = topic;
-  await render({ shown: place?.shown ?? 0 });
-  window.scrollTo({ top: place?.y ?? 0 });
-}
-
-function selectTopic(topic) {
-  state.topic = topic;
-  render({ push: true });
-  $('topics').querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  if (window.scrollY > $('topics').offsetTop) window.scrollTo({ top: $('content').offsetTop - $('topics').offsetHeight });
-}
-
-async function getJson(path, cache = 'no-cache') {
-  const response = await fetch(path, { cache });
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.json();
-}
-
-// Trả về false khi người đọc đã chuyển sang ngày khác trong lúc tải.
 async function loadEdition() {
-  const { date } = state;
-  const position = state.dates.indexOf(date);
-  $('date').value = date;
-  $('older').disabled = position === state.dates.length - 1;
-  $('newer').disabled = position === 0;
-  const edition = await getJson(API ? `${API}/editions/${date}` : `data/${date}.json`);
-  if (state.date !== date) return false;
-  state.edition = edition;
+  const date = index.dates[0];
+  edition = await getJson(API ? `${API}/editions/${date}` : `data/${date}.json`);
   const failed = edition.sources.filter(source => !source.ok).map(source => `${source.name} (${source.topic})`);
   $('warning').hidden = !failed.length;
   $('warning').textContent = `Lần cập nhật gần nhất không lấy được tin từ: ${failed.join(', ')}.`;
-  $('edition').textContent = `${longDate.format(noon(date))}. ${edition.items.length} tin, cập nhật lúc ${clock.format(new Date(edition.updated))}`;
-  return true;
+  $('edition').textContent = `${longDate.format(noon(date))}, cập nhật lúc ${clock.format(new Date(edition.updated))}`;
 }
 
-function showError(error) {
-  console.error(error);
-  $('edition').textContent = '';
-  $('content').replaceChildren(el('p', { className: 'empty', textContent: 'Không tải được số báo. Hãy kiểm tra mạng rồi tải lại trang.' }));
+// ---- Bộ lọc ----
+const sum = groups => groups.reduce((total, group) => total + group.total, 0);
+
+function option(key, label, active, onclick, count) {
+  const button = el('button', { type: 'button', ariaPressed: String(active), onclick },
+    el('span', { textContent: label }), count !== undefined && el('span', { className: 'count', textContent: number(count) }));
+  button.dataset.key = key;
+  return button;
 }
-async function openEdition(date) {
-  state.date = date;
+
+function fill(id, buttons) {
+  const focused = $(id).contains(document.activeElement) && document.activeElement.dataset.key;
+  $(id).replaceChildren(...buttons);
+  if (focused !== false) buttons.find(button => button.dataset.key === focused)?.focus({ preventScroll: true });
+}
+
+function renderPeriods() {
+  fill('periods', PERIODS.map(([period, label]) => option(period, label, period === state.period, () => choosePeriod(period))));
+  $('range').hidden = state.period !== Period.Custom;
+  $('from').value = state.from;
+  $('to').value = state.to;
+}
+
+// Số tin cạnh mỗi mục là số kết quả sẽ thấy khi bấm vào; mục không có tin thì không hiện.
+let groups = [];
+function renderFacets() {
+  const inSource = groups.filter(group => !state.source || group.source === state.source);
+  const facet = (names, field, list) => names.map(name => [name, sum(list.filter(group => group[field] === name))])
+    .filter(([name, count]) => count || name === state[field]);
+  fill('sources', [option('', 'Tất cả nguồn', !state.source, () => chooseSource(''), sum(groups)),
+    ...facet(index.sources, 'source', groups).map(([name, count]) => option(name, name, name === state.source, () => chooseSource(name), count))]);
+  fill('topics', [option('', 'Tất cả chuyên mục', !state.topic, () => change({ topic: '' }), sum(inSource)),
+    ...facet(index.topics, 'topic', inSource).map(([name, count]) => option(name, name, name === state.topic, () => change({ topic: name }), count))]);
+}
+
+function periodLabel() {
+  if (state.period !== Period.Custom) return PERIODS.find(([period]) => period === state.period)[1];
+  const [from, to] = [state.from, state.to].map(day => fullDate.format(noon(day)));
+  return from === to ? from : `${from} đến ${to}`;
+}
+
+function renderActive() {
+  const chips = [
+    state.query && [`“${state.query}”`, { query: '' }],
+    state.period !== Period.Latest && [periodLabel(), { period: Period.Latest }],
+    state.source && [state.source, { source: '' }],
+    state.topic && [state.topic, { topic: '' }],
+  ].filter(Boolean);
+  $('active').replaceChildren(...chips.map(([label, patch]) => el('button', { type: 'button', className: 'chip', title: 'Bỏ lọc', onclick: () => change(patch) },
+    label, el('span', { textContent: '×', ariaLabel: 'Bỏ lọc' }))),
+    chips.length > 1 && el('button', { type: 'button', className: 'more', textContent: 'Xoá tất cả', onclick: () => change(DEFAULTS) }) || '');
+  $('summary').textContent = [periodLabel(), state.source, state.topic].filter(Boolean).join(', ');
+}
+
+function choosePeriod(period) {
+  const patch = { period };
+  if (period === Period.Custom && !state.from) Object.assign(patch, { from: daysAgo(6), to: daysAgo(0) });
+  change(patch);
+}
+
+function chooseSource(source) {
+  const hasTopic = groups.some(group => (!source || group.source === source) && group.topic === state.topic);
+  change({ source, topic: hasTopic ? state.topic : '' });
+}
+
+function change(patch, { push = true } = {}) {
+  Object.assign(state, patch);
+  // Tìm từ khoá là tìm trong toàn bộ dữ liệu, không chỉ trong số báo mới nhất.
+  if (patch.query && state.period === Period.Latest) state.period = Period.All;
+  if (!('query' in patch) || push) $('search').value = state.query;
+  saveToUrl(push);
+  render();
+  const top = document.querySelector('.layout').offsetTop;
+  if (push && window.scrollY > top && (wide.matches || !$('panel').open)) window.scrollTo({ top });
+}
+
+// ---- Dựng trang ----
+let currentRun = 0;
+async function render(shown = 0) {
+  const run = ++currentRun;
+  const isCurrent = () => run === currentRun;
+  renderPeriods();
+  renderActive();
+  renderFacets();
+  $('content').ariaBusy = 'true';
   try {
-    if (await loadEdition()) await render({ push: true });
+    if (state.period === Period.Latest) {
+      if (!edition) await loadEdition();
+      if (isCurrent()) showEdition();
+    } else {
+      $('status').textContent = 'Đang tìm…';
+      await showResults(isCurrent, shown);
+    }
   } catch (error) {
-    showError(error);
+    console.error(error);
+    if (!isCurrent()) return;
+    $('status').textContent = '';
+    $('content').replaceChildren(el('div', { className: 'empty' }, el('p', { textContent: 'Không tải được tin. Hãy kiểm tra mạng rồi thử lại.' }),
+      el('button', { type: 'button', className: 'action', textContent: 'Thử lại', onclick: () => render(shown) })));
   }
+  if (isCurrent()) $('content').ariaBusy = 'false';
 }
-const step = offset => openEdition(state.dates[state.dates.indexOf(state.date) + offset]);
 
-$('older').onclick = () => step(1);
-$('newer').onclick = () => step(-1);
-$('date').onchange = event => openEdition(event.target.value);
+function showCount(total) {
+  $('status').textContent = `${number(total)} tin`;
+  $('done').textContent = `Xem ${number(total)} tin`;
+}
+
+function showEdition() {
+  const items = edition.items.filter(chosen);
+  groups = countGroups(edition.items);
+  renderFacets();
+  showCount(items.length);
+  $('content').replaceChildren(...(!items.length ? [emptyMessage()] : state.source || state.topic ? renderCards(items) : renderFront(items)));
+}
+
+function emptyMessage() {
+  return el('div', { className: 'empty' }, el('p', { textContent: 'Không có tin nào khớp với bộ lọc.' }),
+    state.period !== Period.All && el('button', { type: 'button', className: 'action', textContent: 'Tìm trong cả 5 năm', onclick: () => change({ period: Period.All }) }));
+}
+
+async function showResults(isCurrent, shown) {
+  const load = await openResults(isCurrent);
+  if (!isCurrent()) return;
+  const first = await load(0);
+  if (!isCurrent()) return;
+  groups = first.groups;
+  renderFacets();
+  showCount(first.total);
+  if (!first.total) return $('content').replaceChildren(emptyMessage());
+
+  const list = el('div');
+  const more = el('button', { type: 'button', className: 'action', textContent: 'Xem thêm', onclick: async () => {
+    more.disabled = true;
+    try { await next(); } catch (error) { console.error(error); more.textContent = 'Lỗi mạng, bấm để thử lại'; }
+    more.disabled = false;
+  } });
+  let count = 0;
+  const add = items => {
+    appendRows(list, items);
+    count += items.length;
+    more.hidden = count >= first.total || !items.length;
+    more.textContent = 'Xem thêm';
+  };
+  async function next() {
+    const { items } = await load(count);
+    if (isCurrent()) add(items);
+  }
+  add(first.items);
+  while (isCurrent() && !more.hidden && count < shown) await next();
+  if (isCurrent()) $('content').replaceChildren(list, more);
+}
+
+// ---- Địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên bộ lọc ----
+const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q' };
+function rememberPlace() {
+  history.replaceState({ y: window.scrollY, shown: document.querySelectorAll('.row').length }, '');
+}
+function saveToUrl(push) {
+  const params = new URLSearchParams();
+  for (const [name, key] of Object.entries(URL_NAMES)) {
+    if (['from', 'to'].includes(name) && state.period !== Period.Custom) continue;
+    if (state[name] !== DEFAULTS[name]) params.set(key, state[name]);
+  }
+  const url = params.size ? `?${params}` : location.pathname;
+  if (new URL(url, location.href).href === location.href) return;
+  if (push) rememberPlace();
+  history[push ? 'pushState' : 'replaceState'](null, '', url);
+}
+function loadFromUrl() {
+  const params = new URLSearchParams(location.search);
+  Object.assign(state, DEFAULTS);
+  for (const [name, key] of Object.entries(URL_NAMES)) state[name] = params.get(key) ?? DEFAULTS[name];
+  const isDay = day => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(noon(day).getTime());
+  if (!PERIODS.some(([period]) => period === state.period)) state.period = state.query ? Period.All : Period.Latest;
+  if (!isDay(state.from) || !isDay(state.to)) {
+    state.from = state.to = '';
+    if (state.period === Period.Custom) state.period = Period.Latest;
+  }
+  if (!index.sources.includes(state.source)) state.source = '';
+  if (!index.topics.includes(state.topic)) state.topic = '';
+  $('search').value = state.query;
+}
+async function restore() {
+  const place = history.state;
+  loadFromUrl();
+  await render(place?.shown ?? 0);
+  if (place?.y) {
+    // Phông chữ tải xong làm chữ xuống dòng khác đi, nên phải chờ rồi mới cuộn cho đúng chỗ.
+    document.body.getBoundingClientRect();
+    await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1500))]);
+  }
+  window.scrollTo({ top: place?.y ?? 0 });
+}
+
 let typing;
 $('search').oninput = event => {
-  state.query = event.target.value.trim();
-  state.topic = ALL; // từ khoá tìm trên mọi chuyên mục, không kẹt trong mục đang chọn
   clearTimeout(typing);
-  typing = setTimeout(() => render(), 200);
+  typing = setTimeout(() => {
+    const query = event.target.value.trim();
+    if (query !== state.query) change({ query, ...(!query && state.period === Period.All ? { period: Period.Latest } : {}) }, { push: false });
+  }, 300);
 };
-$('view-edition').onclick = () => setView(View.Edition);
-$('view-archive').onclick = () => setView(View.Archive);
 $('filters').onsubmit = event => event.preventDefault();
-$('source').onchange = event => {
-  state.source = event.target.value;
-  if (!topicsFor(state.source).includes(state.topic)) state.topic = ALL;
-  render({ push: true });
-};
 for (const name of ['from', 'to']) {
   $(name).onchange = event => {
-    if ($('from').value > $('to').value) $(name === 'from' ? 'to' : 'from').value = event.target.value;
-    render({ push: true });
+    const { value } = event.target;
+    if (!value || !event.target.checkValidity()) return; // đang gõ dở
+    const patch = { [name]: value };
+    if (name === 'from' && value > state.to) patch.to = value;
+    if (name === 'to' && value < state.from) patch.from = value;
+    change(patch);
   };
 }
-$('reset').onclick = () => {
-  const { date } = state;
-  resetFilters();
-  if (date === state.date) render({ push: true });
-  else openEdition(state.date);
+// Máy tính luôn mở sẵn bộ lọc; điện thoại thì gập lại để thấy tin trước.
+const wide = matchMedia('(min-width: 900px)');
+const fitPanel = () => { $('panel').open = wide.matches; };
+wide.addEventListener('change', fitPanel);
+fitPanel();
+$('done').onclick = () => {
+  $('panel').open = false;
+  window.scrollTo({ top: document.querySelector('.layout').offsetTop });
 };
-window.addEventListener('popstate', () => restore().catch(showError));
+window.addEventListener('popstate', restore);
 window.addEventListener('pagehide', rememberPlace);
 
 try {
   history.scrollRestoration = 'manual';
-  const index = await getJson(API ? `${API}/index` : 'data/index.json');
-  state.dates = index.dates;
-  state.months = index.months;
-  for (const name of ['from', 'to']) {
-    $(name).append(...state.months.map(month => el('option', { value: month, textContent: month.split('-').reverse().join('/') })));
-  }
-  $('source').append(el('option', { value: '', textContent: 'Tất cả nguồn' }), ...index.sources.map(value => el('option', { value, textContent: value })));
-  $('date').append(...state.dates.map(date => el('option', { value: date, textContent: shortDate.format(noon(date)) })));
+  Object.assign(index, await getJson(API ? `${API}/index` : 'data/index.json'));
+  $('from').min = $('to').min = `${index.months.at(-1)}-01`;
+  $('from').max = $('to').max = daysAgo(0);
+  loadEdition().catch(console.error); // để có ngày cập nhật ở đầu trang dù đang xem mục nào
   await restore();
 } catch (error) {
-  showError(error);
+  console.error(error);
+  $('edition').textContent = 'Không tải được dữ liệu. Hãy kiểm tra mạng rồi tải lại trang.';
 }
