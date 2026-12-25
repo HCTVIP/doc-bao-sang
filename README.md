@@ -1,6 +1,6 @@
 # Đọc báo sáng
 
-Trang đọc tin cá nhân, tự tổng hợp mỗi sáng từ các trang thông tin của cơ quan nhà nước. Đây không phải trang chính thức của cơ quan nào. Bản chạy trên máy chủ mở bài ngay trong trang, có ghi nguồn; bản tĩnh trên GitHub Pages dẫn link tới bản gốc.
+Trang đọc tin cá nhân, tự tổng hợp mỗi sáng từ trang thông tin của cơ quan nhà nước và RSS của VnExpress, Tuổi Trẻ, Dân trí. Đây không phải trang chính thức của cơ quan nào. Bản chạy trên máy chủ mở bài ngay trong trang, có ghi nguồn; bản tĩnh trên GitHub Pages dẫn link tới bản gốc.
 
 ## Chạy trên máy
 
@@ -28,13 +28,19 @@ python3 -m unittest discover -s tests
 
 ## Thêm nguồn
 
-Thêm một dòng vào `sources.json`. Trang có RSS thì dùng `"type": "rss"`. Trang không có RSS cần viết thêm hàm đọc trong `PARSERS` của `collect.py`.
+Thêm một dòng vào `sources.json`. Trang có RSS thì dùng `"type": "rss"`. Trang không có RSS cần viết thêm hàm đọc trong `PARSERS` của `collect.py`. `"limit"` là số tin mới nhất lấy mỗi lượt. Thứ tự dòng cũng là thứ tự chuyên mục trên trang.
+
+VnExpress, Tuổi Trẻ và Dân trí cung cấp RSS miễn phí cho cá nhân và tổ chức phi lợi nhuận, và có quyền yêu cầu ngừng dùng. Muốn đặt quảng cáo hay kinh doanh trên trang này thì cần xin phép họ trước.
+
+## Giá vàng
+
+`gold.py` đọc bảng giá công khai của SJC, PNJ và Bảo Tín Minh Châu, quy về đồng/lượng. Máy chủ đọc lại nhiều nhất 15 phút một lần khi có người xem; lượt thu thập hằng ngày ghi giá vàng miếng SJC vào `site/data/gold.json` để có lịch sử theo ngày. Thương hiệu nào lỗi thì giữ giá cũ kèm giờ cũ.
 
 Số báo được giữ 60 ngày (`KEEP_DAYS`).
 
 ## Đọc bài trong trang
 
-`reader.py` tải trang gốc khi có người mở bài, tách thành đoạn văn, ảnh, bảng và nhớ lại tới lần khởi động sau. Chỉ lấy toàn văn ở các tên miền trong `CREDITS`, là những trang ghi rõ được phát hành lại khi nêu nguồn. Trang khác, như Sức khỏe và Đời sống, chỉ có phần giới thiệu và link. Trước khi thêm tên miền vào `CREDITS`, đọc điều kiện ở chân trang của họ.
+`reader.py` tải trang gốc khi có người mở bài, tách thành đoạn văn, ảnh, bảng và nhớ lại tới lần khởi động sau. Chỉ lấy toàn văn ở các tên miền trong `CREDITS`, là những trang ghi rõ được phát hành lại khi nêu nguồn. Trang khác, như Sức khỏe và Đời sống, VnExpress, Tuổi Trẻ, Dân trí, chỉ có phần giới thiệu và link. Trước khi thêm tên miền vào `CREDITS`, đọc điều kiện ở chân trang của họ.
 
 ## Lưu trữ
 
@@ -57,6 +63,7 @@ Chưa có lịch sử của Bộ Khoa học và Công nghệ: sitemap của tran
 | `GET /api/article?url=` | Nội dung một bài đã có trong dữ liệu |
 | `GET /api/preview?url=` | Ảnh và trích dẫn của một tin cũ, lấy từ trang nguồn |
 | `GET /api/index` | Danh sách ngày, tháng, nguồn, chuyên mục |
+| `GET /api/gold` | Giá vàng từng thương hiệu và giá vàng miếng SJC theo ngày |
 | `GET /api/health` | Kiểm tra hoạt động |
 
 ```bash

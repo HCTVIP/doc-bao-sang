@@ -23,6 +23,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 import collect as c
+import gold
 import reader
 
 log = logging.getLogger("uvicorn.error")
@@ -31,6 +32,7 @@ DATABASE = Path(os.environ.get("DATABASE_PATH", Path(tempfile.gettempdir()) / "d
 UPSTREAM = os.environ.get("UPSTREAM_URL", "https://hctvip.github.io/doc-bao-sang/data")
 REFRESH_SECONDS = int(os.environ.get("REFRESH_SECONDS", 1800))
 SOURCE_PAGES = threading.Semaphore(4)  # số trang nguồn tải cùng lúc, để nhẹ cho cả hai bên
+GOLD_SECONDS = 900
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
 FIELDS = "title, url, code, published, source, topic, summary, image"
 DATE = r"^\d{4}-\d{2}-\d{2}$"
@@ -115,6 +117,34 @@ def build_database():
     log.info("Đã nạp %s tin trong %.1f giây", count, time.monotonic() - started)
 
 
+class GoldPrices:
+    """Giá vàng, đọc lại từ các thương hiệu nhiều nhất 15 phút một lần và chỉ khi có người xem."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.prices = None
+        self.checked = float("-inf")
+
+    def get(self):
+        with self.lock:
+            if self.prices is None:
+                self.prices = gold.load()
+            if time.monotonic() - self.checked > GOLD_SECONDS:
+                self.prices = gold.add_history(gold.read_prices(self.prices))
+                self.checked = time.monotonic()
+            return self.prices
+
+    def merge_history(self, saved):
+        """Máy chủ khởi động lại là quên, nên lịch sử lấy từ file do lượt thu thập hằng ngày ghi."""
+        with self.lock:
+            now = self.prices or gold.load()
+            days = {day["date"]: day for day in [*saved["history"], *now["history"]]}
+            self.prices = {"shops": now["shops"] or saved["shops"], "history": [days[key] for key in sorted(days)]}
+
+
+gold_prices = GoldPrices()
+
+
 def refresh():
     """Lấy số báo mới nhất và mọi ngày, tháng còn thiếu kể từ lần build."""
     def read(name):
@@ -135,6 +165,7 @@ def refresh():
         for edition in editions:
             store_edition(db, edition)
             store_articles(db, edition["items"])
+    gold_prices.merge_history(read("gold.json"))
 
 
 async def refresh_forever():
@@ -272,6 +303,12 @@ def preview(url: KnownUrl):
     found, content = load_article(url)
     content = content or {"image": None, "summary": ""}
     return {"image": found["image"] or content["image"], "summary": found["summary"] or c.shorten(content["summary"])}
+
+
+@app.get("/api/gold")
+def gold_table():
+    """Giá mua, bán vàng (đồng/lượng) của từng thương hiệu và giá vàng miếng SJC theo ngày."""
+    return gold_prices.get()
 
 
 @app.get("/", include_in_schema=False)

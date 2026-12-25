@@ -141,6 +141,16 @@ def collect(source):
     return items, None
 
 
+def newest(items, limit):
+    return sorted(items, key=lambda item: item["published"], reverse=True)[:limit]
+
+
+def archived_feeds():
+    """Các cặp (nguồn, chuyên mục) đã có trong hai tháng lưu trữ gần nhất."""
+    paths = sorted(ARCHIVE.glob("*.json"), reverse=True)[:2]
+    return {(row["source"], row["topic"]) for path in paths for row in json.loads(path.read_text("utf-8"))}
+
+
 def edition_dates():
     return sorted((p.stem for p in DATA.glob("*.json") if DATE_FILE.match(p.stem)), reverse=True)
 
@@ -218,12 +228,16 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
     sources = json.loads((ROOT / "sources.json").read_text("utf-8"))
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         results = list(pool.map(collect, sources))
 
-    collected, status = [], []
+    collected, status, first_time = [], [], []
+    archived = archived_feeds()
     for source, (items, error) in zip(sources, results):
-        collected += items
+        # Báo lớn đăng rất nhiều, nên mỗi lượt chỉ lấy "limit" tin mới nhất. Riêng lần đầu lưu cả feed để có sẵn vài ngày trước.
+        collected += newest(items, source.get("limit"))
+        if (source["name"], source["topic"]) not in archived:
+            first_time += items
         status.append({"name": source["name"], "topic": source["topic"], "ok": error is None})
         print(f"{'LỖI' if error else 'OK ':<4}{len(items):>4}  {source['name']} / {source['topic']}  {error or ''}")
 
@@ -245,9 +259,12 @@ def main():
     for date in previous:
         if date < oldest:
             (DATA / f"{date}.json").unlink()
-    add_to_archive(items)
+    add_to_archive(items + first_time)
     write_index()
     print(f"Số báo {today}: {len(items)} tin")
+
+    import gold  # gold cũng dùng file này
+    gold.update()
 
 
 if __name__ == "__main__":
