@@ -7,6 +7,7 @@ const OLDER_DAYS = 30;
 const HEADLINES = ['Thời sự', 'Thế giới', 'Kinh doanh', 'Chính trị', 'Kinh tế', 'Chỉ đạo điều hành']; // chuyên mục được lên đầu trang nhất
 const GOLD_NEWS = 8;
 const HISTORY_DAYS = 10;
+const HISTORY_SHOP = 'PNJ'; // cùng nơi niêm yết với lịch sử giá trong gold.py
 const PER_SECTION = 5;
 const DOCUMENTS_ON_FRONT = 8;
 const LATEST_ON_FRONT = 9;
@@ -261,14 +262,14 @@ function goldChange(history, field, at = history.length - 1) {
 }
 
 function goldBox({ shops, history }) {
-  const shop = shops.find(({ name }) => name === 'SJC');
+  const shop = shops.find(({ name }) => name === HISTORY_SHOP);
   if (!shop) return [];
   const [bar] = shop.rows;
   const figure = (label, field) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: millions(bar[field]) }, goldChange(history, field)));
   return [el('div', { className: 'gold-head' }, el('h2', { textContent: 'Vàng miếng SJC' }),
     el('button', { type: 'button', className: 'more', textContent: 'Bảng giá', onclick: () => change({ ...DEFAULTS, view: View.Gold }) })),
   el('dl', {}, figure('Mua vào', 'buy'), figure('Bán ra', 'sell')),
-  el('p', { className: 'meta', textContent: `Triệu đồng/lượng, ${shortTime(shop.updated)}` })];
+  el('p', { className: 'meta', textContent: `Triệu đồng/lượng, ${shop.name} niêm yết ${shortTime(shop.updated)}` })];
 }
 
 const cells = (tag, values) => el('tr', {}, ...values.map(value => value instanceof Node ? el(tag, {}, value) : el(tag, { textContent: value })));
@@ -284,7 +285,7 @@ function goldShop({ name, url, updated, rows }) {
 function goldHistory(history) {
   const rows = history.map((day, at) => cells('td', [fullDate.format(noon(day.date)),
     el('span', {}, `${millions(day.buy)} `, goldChange(history, 'buy', at) ?? ''), el('span', {}, `${millions(day.sell)} `, goldChange(history, 'sell', at) ?? '')]));
-  return el('section', { className: 'gold-shop' }, el('div', { className: 'section-head' }, el('h2', { textContent: 'Vàng miếng SJC theo ngày' })),
+  return el('section', { className: 'gold-shop' }, el('div', { className: 'section-head' }, el('h2', { textContent: `Vàng miếng SJC tại ${HISTORY_SHOP} theo ngày` })),
     el('table', {}, el('thead', {}, cells('th', ['Ngày', 'Mua vào', 'Bán ra'])), el('tbody', {}, ...rows.slice(-HISTORY_DAYS).reverse())));
 }
 
