@@ -1,0 +1,42 @@
+{
+ "shops": [
+  {
+   "name": "PNJ",
+   "url": "https://www.pnj.com.vn/site/gia-vang",
+   "updated": "2026-12-25T08:43:08+07:00",
+   "rows": [
+    {
+     "name": "Vàng miếng SJC 999.9",
+     "buy": 131500000,
+     "sell": 135500000
+    },
+    {
+     "name": "Nhẫn Trơn PNJ 999.9",
+     "buy": 126000000,
+     "sell": 130500000
+    },
+    {
+     "name": "Vàng nữ trang 999.9",
+     "buy": 124500000,
+     "sell": 129000000
+    },
+    {
+     "name": "Vàng 750 (18K)",
+     "buy": 90550000,
+     "sell": 96750000
+    },
+    {
+     "name": "Vàng 585 (14K)",
+     "buy": 69270000,
+     "sell": 75470000
+    },
+    {
+     "name": "Vàng 416 (10K)",
+     "buy": 47460000,
+     "sell": 53660000
+    }
+   ]
+  }
+ ],
+ "history": []
+}
