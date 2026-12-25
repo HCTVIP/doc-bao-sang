@@ -289,8 +289,7 @@ function change(patch, { push = true } = {}) {
   if (!('query' in patch) || push) $('search').value = state.query;
   saveToUrl(push);
   render();
-  const top = document.querySelector('.layout').offsetTop;
-  if (push && window.scrollY > top && (wide.matches || !$('panel').open)) window.scrollTo({ top });
+  if (push && (wide.matches || !$('panel').open)) window.scrollTo({ top: 0 });
 }
 
 // ---- Dựng trang ----
@@ -438,7 +437,7 @@ wide.addEventListener('change', fitPanel);
 fitPanel();
 $('done').onclick = () => {
   $('panel').open = false;
-  window.scrollTo({ top: document.querySelector('.layout').offsetTop });
+  window.scrollTo({ top: 0 });
 };
 window.addEventListener('popstate', restore);
 window.addEventListener('pagehide', rememberPlace);
