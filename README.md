@@ -1,0 +1,33 @@
+# Đọc báo sáng
+
+Trang đọc tin cá nhân, tự tổng hợp mỗi sáng từ các trang thông tin của cơ quan nhà nước. Đây không phải trang chính thức của cơ quan nào. Trang chỉ lưu tiêu đề, trích dẫn ngắn và link; bấm vào tin để đọc bản gốc.
+
+## Chạy trên máy
+
+Cần Python 3.10 trở lên, không cần cài thêm thư viện.
+
+```bash
+python3 collect.py
+```
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 --directory site
+```
+
+Mở http://localhost:4173.
+
+## Kiểm thử
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Lịch chạy
+
+`.github/workflows/daily.yml` thu thập lúc 05:17 và chạy lại lúc 06:47 (giờ Việt Nam) để bù khi lượt đầu trễ hoặc có nguồn lỗi, sau đó commit dữ liệu và đăng lên GitHub Pages. Cần chọn **Settings → Pages → Source: GitHub Actions** một lần.
+
+## Thêm nguồn
+
+Thêm một dòng vào `sources.json`. Trang có RSS thì dùng `"type": "rss"`. Trang không có RSS cần viết thêm hàm đọc trong `PARSERS` của `collect.py`.
+
+Số báo được giữ 60 ngày (`KEEP_DAYS`).

@@ -1,0 +1,12 @@
+[
+  {"name": "Báo Chính phủ", "topic": "Chỉ đạo điều hành", "type": "rss", "url": "https://baochinhphu.vn/chi-dao-quyet-dinh-cua-chinh-phu-thu-tuong-chinh-phu.rss"},
+  {"name": "Báo Chính phủ", "topic": "Chính trị", "type": "rss", "url": "https://baochinhphu.vn/chinh-tri.rss"},
+  {"name": "Báo Chính phủ", "topic": "Kinh tế", "type": "rss", "url": "https://baochinhphu.vn/kinh-te.rss"},
+  {"name": "Báo Chính phủ", "topic": "Xã hội", "type": "rss", "url": "https://baochinhphu.vn/xa-hoi.rss"},
+  {"name": "Xây dựng chính sách", "topic": "Chính sách", "type": "rss", "url": "https://xaydungchinhsach.chinhphu.vn/home.rss"},
+  {"name": "Bộ Khoa học và Công nghệ", "topic": "Khoa học công nghệ", "type": "rss", "url": "https://mst.gov.vn/rss/home.rss"},
+  {"name": "Sức khỏe và Đời sống (Bộ Y tế)", "topic": "Y tế", "type": "rss", "url": "https://suckhoedoisong.vn/y-te.rss"},
+  {"name": "Cục Thống kê", "topic": "Thống kê", "type": "rss", "url": "https://www.nso.gov.vn/feed/"},
+  {"name": "Báo Chính phủ", "topic": "Tin khác", "type": "rss", "url": "https://baochinhphu.vn/home.rss"},
+  {"name": "Hệ thống văn bản Chính phủ", "topic": "Văn bản mới", "type": "documents", "url": "https://vanban.chinhphu.vn/"}
+]
