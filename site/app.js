@@ -1,12 +1,15 @@
 const Kind = Object.freeze({ News: 'rss', Document: 'documents' });
+const Block = Object.freeze({ Text: 'text', Heading: 'heading', Quote: 'quote', Item: 'item', Image: 'image', Table: 'table', File: 'file' });
 const Period = Object.freeze({ Latest: 'moi-nhat', Yesterday: 'hom-qua', Week: '7-ngay', Month: '30-ngay', Year: '12-thang', All: '5-nam', Custom: 'chon-ngay' });
 const PERIODS = [
-  [Period.Latest, 'Số báo mới nhất'], [Period.Yesterday, 'Hôm qua'], [Period.Week, '7 ngày qua'], [Period.Month, '30 ngày qua'],
+  [Period.Latest, 'Mới nhất'], [Period.Yesterday, 'Hôm qua'], [Period.Week, '7 ngày qua'], [Period.Month, '30 ngày qua'],
   [Period.Year, '12 tháng qua'], [Period.All, 'Cả 5 năm'], [Period.Custom, 'Chọn ngày'],
 ];
 const PERIOD_DAYS = { [Period.Week]: 7, [Period.Month]: 30, [Period.Year]: 365 };
-const PER_SECTION = 6;
+const PER_SECTION = 5;
 const DOCUMENTS_ON_FRONT = 8;
+const LATEST_ON_FRONT = 9;
+const RELATED = 6;
 const RESULTS_STEP = 100;
 const PARALLEL_MONTHS = 6;
 const READ_KEY = 'read-links';
@@ -15,7 +18,7 @@ const READ_LIMIT = 1000;
 const API = document.querySelector('meta[name="api"]')?.content;
 
 const $ = id => document.getElementById(id);
-const DEFAULTS = Object.freeze({ period: Period.Latest, from: '', to: '', source: '', topic: '', query: '' });
+const DEFAULTS = Object.freeze({ period: Period.Latest, from: '', to: '', source: '', topic: '', query: '', article: '' });
 const state = { ...DEFAULTS };
 const index = { dates: [], months: [], sources: [], topics: [] };
 let edition = null;
@@ -59,7 +62,7 @@ function loadRead() {
 const read = loadRead();
 function markRead(url, element) {
   read.add(url);
-  element.classList.add('read');
+  element?.classList.add('read');
   try { localStorage.setItem(READ_KEY, JSON.stringify([...read].slice(-READ_LIMIT))); } catch { /* bộ nhớ bị chặn thì bỏ qua */ }
 }
 
@@ -70,59 +73,92 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-function externalLink(item, ...children) {
-  // Mở ngay trong tab này để nút Quay lại của trình duyệt đưa về đúng chỗ đang đọc.
-  const link = el('a', { href: item.url, rel: 'noreferrer' }, ...children);
+// Các tin đã hiện trên trang, để mở bài là thấy ngay tiêu đề trong lúc chờ nội dung.
+const known = new Map();
+
+// Có API thì đọc bài ngay trong trang; bản tĩnh chỉ mở được link gốc.
+function storyLink(item, ...children) {
+  known.set(item.url, item);
+  const link = el('a', { href: API ? `?${new URLSearchParams({ [URL_NAMES.article]: item.url })}` : item.url, rel: 'noreferrer' }, ...children);
   if (read.has(item.url)) link.classList.add('read');
-  const mark = () => { markRead(item.url, link); rememberPlace(); };
-  link.addEventListener('click', mark);
-  link.addEventListener('auxclick', event => event.button === 1 && mark());
+  link.addEventListener('click', event => {
+    markRead(item.url, link);
+    if (!API) return rememberPlace();
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; // mở ở tab khác
+    event.preventDefault();
+    change({ ...DEFAULTS, article: item.url });
+  });
+  link.addEventListener('auxclick', event => event.button === 1 && markRead(item.url, link));
   return link;
 }
 
-function story(item, { lead = false, summary = lead } = {}) {
+function when(item) {
   const published = new Date(item.published);
-  const image = item.image && el('img', { src: item.image, alt: '', loading: lead ? 'eager' : 'lazy' });
-  const link = externalLink(item, image, el('div', {},
+  const today = isoDay.format(published) === daysAgo(0);
+  return item.code ? dayMonth.format(published) : today ? clock.format(published) : `${clock.format(published)} ${dayMonth.format(published)}`;
+}
+
+// Ảnh hỏng thì bỏ đi, thẻ tin tự chuyển sang dạng chỉ có chữ.
+function picture(item, eager) {
+  const image = el('img', { src: item.image, alt: '', loading: eager ? 'eager' : 'lazy' });
+  image.addEventListener('error', () => {
+    image.closest('.story')?.classList.add('plain');
+    image.remove();
+  });
+  return image;
+}
+
+function story(item, { look = '', summary = false, eager = false } = {}) {
+  const link = storyLink(item, item.image && picture(item, eager), el('div', {},
     el('h3', { textContent: item.title }),
     summary && item.summary && el('p', { className: 'text', textContent: item.summary }),
-    el('p', { className: 'meta', textContent: `${item.source}, ${clock.format(published)} ${dayMonth.format(published)}` })));
-  link.classList.add('story');
-  link.classList.toggle('lead', lead && Boolean(image));
-  link.classList.toggle('plain', !image);
-  image?.addEventListener('error', () => {
-    image.remove();
-    link.classList.remove('lead');
-    link.classList.add('plain');
-  });
+    el('p', { className: 'meta' }, el('span', { textContent: item.source }), el('time', { textContent: when(item) }))));
+  link.className += ` story ${look}`;
+  link.classList.toggle('plain', !item.image);
   return link;
 }
 
 function documentList(items) {
-  return el('ul', { className: 'documents' }, ...items.map(item => el('li', {}, externalLink(item,
-    el('p', { className: 'code' }, el('b', { textContent: item.code }), el('span', { textContent: dayMonth.format(new Date(item.published)) })),
+  return el('ul', { className: 'documents' }, ...items.map(item => el('li', {}, storyLink(item,
+    el('p', { className: 'code' }, el('b', { textContent: item.code }), el('time', { textContent: dayMonth.format(new Date(item.published)) })),
     el('p', { className: 'title', textContent: item.title })))));
 }
 
-function section(topic, total, shown, body) {
-  return el('section', {},
+function latestList(items) {
+  return el('aside', { className: 'latest' }, el('h2', { textContent: 'Vừa cập nhật' }),
+    el('ul', {}, ...items.map(item => el('li', {}, storyLink(item, el('time', { textContent: when(item) }), el('p', { className: 'title', textContent: item.title }))))));
+}
+
+function section(topic, body) {
+  return el('section', { className: 'topic' },
     el('div', { className: 'section-head' },
-      el('h2', { textContent: topic }),
-      total > shown && el('button', { type: 'button', className: 'more', textContent: `Xem cả ${total}`, onclick: () => change({ topic }) })),
+      el('h2', {}, el('button', { type: 'button', textContent: topic, onclick: () => change({ topic }) })),
+      el('button', { type: 'button', className: 'more', textContent: 'Xem tất cả', ariaLabel: `Xem tất cả ${topic}`, onclick: () => change({ topic }) })),
     body);
 }
 
+function topicGrid(items) {
+  // Tin có ảnh đứng trước để ô lớn không bị trống.
+  const shown = items.toSorted((a, b) => Boolean(b.image) - Boolean(a.image)).slice(0, PER_SECTION);
+  if (shown.length <= 2) return el('div', { className: 'pair' }, ...shown.map(item => story(item, { look: 'side', summary: true })));
+  if (shown.length < PER_SECTION) return el('div', { className: 'even' }, ...shown.map(item => story(item, { summary: true })));
+  const [first, ...rest] = shown;
+  return el('div', { className: 'topic-grid' }, story(first, { look: 'feature', summary: true }), ...rest.map(item => story(item)));
+}
+
 function renderFront(items) {
-  const lead = items.find(item => item.type === Kind.News && item.image);
-  const parts = [lead && story(lead, { lead: true })];
+  const news = items.filter(item => item.type === Kind.News);
+  // Ba tin đầu lấy tin mới nhất của ba nguồn khác nhau, để một nguồn đăng dồn dập không chiếm hết.
+  const top = index.sources.map(source => news.find(item => item.source === source && item.image)).filter(Boolean)
+    .sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
+  const [lead, ...second] = top;
+  const latest = news.filter(item => !top.includes(item)).slice(0, LATEST_ON_FRONT);
+  const parts = [lead && el('div', { className: 'hero' }, story(lead, { look: 'lead', summary: true, eager: true }),
+    el('div', { className: 'second' }, ...second.map(item => story(item, { eager: true }))), latestList(latest))];
   for (const topic of index.topics) {
-    const all = items.filter(item => item.topic === topic);
-    const rest = all.filter(item => item !== lead);
+    const rest = items.filter(item => item.topic === topic && !top.includes(item));
     if (!rest.length) continue;
-    const documents = rest[0].type === Kind.Document;
-    const shown = rest.slice(0, documents ? DOCUMENTS_ON_FRONT : PER_SECTION);
-    parts.push(section(topic, all.length, shown.length + all.length - rest.length,
-      documents ? documentList(shown) : el('div', { className: 'grid' }, ...shown.map(item => story(item)))));
+    parts.push(section(topic, rest[0].type === Kind.Document ? documentList(rest.slice(0, DOCUMENTS_ON_FRONT)) : topicGrid(rest)));
   }
   return parts.filter(Boolean);
 }
@@ -131,7 +167,8 @@ function renderCards(items) {
   const news = items.filter(item => item.type === Kind.News);
   const documents = items.filter(item => item.type === Kind.Document);
   return [news.length && el('div', { className: 'grid' }, ...news.map(item => story(item, { summary: true }))),
-    documents.length && documentList(documents)].filter(Boolean);
+    documents.length && documentList(documents),
+    el('button', { type: 'button', className: 'action', textContent: 'Xem tin các ngày trước', onclick: () => change({ period: Period.Month }) })].filter(Boolean);
 }
 
 function appendRows(container, items) {
@@ -142,10 +179,95 @@ function appendRows(container, items) {
       group.dataset.day = day;
       container.append(group);
     }
-    container.lastElementChild.lastElementChild.append(el('li', { className: 'row' }, externalLink(item,
-      el('p', { className: 'title', textContent: item.title }),
-      el('p', { className: 'meta', textContent: [item.code, item.source, item.topic].filter(Boolean).join(', ') }))));
+    container.lastElementChild.lastElementChild.append(el('li', { className: 'row' }, storyLink(item,
+      item.image && picture(item),
+      el('div', {}, el('p', { className: 'title', textContent: item.title }),
+        item.summary && el('p', { className: 'text', textContent: item.summary }),
+        el('p', { className: 'meta' }, ...[item.code, item.source, item.topic].filter(Boolean).map(text => el('span', { textContent: text })))))));
   }
+}
+
+// ---- Trang đọc bài ----
+const sourceLink = (item, text, className = '') => el('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer', className, textContent: text });
+
+function tableBlock({ rows }) {
+  return el('div', { className: 'table' }, el('table', {}, ...rows.map(row => el('tr', {}, ...row.map(cell =>
+    el('td', { textContent: cell.text, colSpan: cell.colspan ?? 1, rowSpan: cell.rowspan ?? 1 }))))));
+}
+
+function imageBlock({ url, caption }, eager) {
+  const image = el('img', { src: url, alt: caption ?? '', loading: eager ? 'eager' : 'lazy' });
+  const figure = el('figure', {}, image, caption && el('figcaption', { textContent: caption }));
+  image.addEventListener('error', () => figure.remove());
+  return figure;
+}
+
+function articleBody(blocks) {
+  const nodes = [];
+  for (const block of blocks) {
+    if (block.type === Block.Item) {
+      if (nodes.at(-1)?.tagName !== 'UL') nodes.push(el('ul'));
+      nodes.at(-1).append(el('li', { textContent: block.text }));
+    } else if (block.type === Block.Quote) {
+      if (nodes.at(-1)?.tagName !== 'BLOCKQUOTE') nodes.push(el('blockquote'));
+      nodes.at(-1).append(el('p', { textContent: block.text }));
+    } else if (block.type === Block.Image) nodes.push(imageBlock(block, block === blocks[0]));
+    else if (block.type === Block.Table) nodes.push(tableBlock(block));
+    else if (block.type === Block.File) nodes.push(sourceLink(block, `Tải ${block.text}`, 'file'));
+    else nodes.push(el(block.type === Block.Heading ? 'h2' : 'p', { textContent: block.text }));
+  }
+  return nodes;
+}
+
+function articlePage(item, body) {
+  const opened = history.state?.inside;
+  return el('article', { className: 'article' },
+    el('button', { type: 'button', className: 'back', textContent: '← Quay lại', onclick: () => opened ? history.back() : change(DEFAULTS) }),
+    el('button', { type: 'button', className: 'topic-name', textContent: item.topic, onclick: () => change({ ...DEFAULTS, topic: item.topic }) }),
+    el('h1', { textContent: item.title }),
+    el('p', { className: 'meta' }, el('span', { textContent: item.source }),
+      el('time', { textContent: item.code ? fullDate.format(new Date(item.published)) : `${longDate.format(new Date(item.published))}, ${clock.format(new Date(item.published))}` }),
+      sourceLink(item, 'Xem bản gốc')),
+    ...body);
+}
+
+function articleContent(item) {
+  const body = [];
+  if (item.summary) body.push(el('p', { className: 'sapo', textContent: item.summary }));
+  if (item.full) {
+    body.push(el('div', { className: 'body' }, ...articleBody(item.blocks)));
+    body.push(el('p', { className: 'credit' }, `Nguồn: ${item.credit}. `, sourceLink(item, 'Đọc bản gốc')));
+    return body;
+  }
+  if (item.image) body.push(imageBlock({ url: item.image }, true));
+  const reason = item.failed ? 'Trang nguồn đang không trả lời nên chưa lấy được nội dung bài.'
+    : item.credit ? 'Bài này có định dạng riêng, không lấy được nội dung về đây.'
+      : `${item.source} giữ bản quyền và không ghi điều kiện cho đăng lại, nên ở đây chỉ có phần giới thiệu.`;
+  body.push(el('div', { className: 'notice' }, el('p', { textContent: reason }),
+    item.failed && el('button', { type: 'button', className: 'action', textContent: 'Thử lại', onclick: () => render() }),
+    sourceLink(item, `Đọc toàn bài tại ${item.source}`, 'action')));
+  return body;
+}
+
+async function showArticle(isCurrent) {
+  const url = state.article;
+  const draft = known.get(url);
+  if (draft) {
+    document.title = `${draft.title} | Đọc báo sáng`;
+    $('content').replaceChildren(el('div', { className: 'reading' }, articlePage(draft, [
+      draft.summary && el('p', { className: 'sapo', textContent: draft.summary }), el('p', { className: 'loading', textContent: 'Đang tải bài viết…' })])));
+  } else $('content').replaceChildren(el('p', { className: 'loading', textContent: 'Đang tải bài viết…' }));
+  const item = await getJson(`${API}/article?${new URLSearchParams({ url })}`);
+  if (!isCurrent()) return;
+  document.title = `${item.title} | Đọc báo sáng`;
+  const page = el('div', { className: 'reading' }, articlePage(item, articleContent(item)));
+  $('content').replaceChildren(page);
+  markRead(url);
+  // Tin cùng chuyên mục là phần thêm, lỗi thì bỏ qua.
+  getJson(`${API}/articles?${new URLSearchParams({ topic: item.topic, limit: RELATED + 1 })}`).then(({ items }) => {
+    const others = items.filter(other => other.url !== url).slice(0, RELATED);
+    if (isCurrent() && others.length) page.append(el('aside', { className: 'related' }, el('h2', { textContent: 'Cùng chuyên mục' }), ...others.map(other => story(other, { look: 'small' }))));
+  }).catch(console.error);
 }
 
 // ---- Lấy dữ liệu ----
@@ -220,9 +342,8 @@ async function loadEdition() {
 // ---- Bộ lọc ----
 const sum = groups => groups.reduce((total, group) => total + group.total, 0);
 
-function option(key, label, active, onclick, count) {
-  const button = el('button', { type: 'button', ariaPressed: String(active), onclick },
-    el('span', { textContent: label }), count !== undefined && el('span', { className: 'count', textContent: number(count) }));
+function option(key, label, active, onclick) {
+  const button = el('button', { type: 'button', ariaPressed: String(active), onclick, textContent: label });
   button.dataset.key = key;
   return button;
 }
@@ -240,16 +361,15 @@ function renderPeriods() {
   $('to').value = state.to;
 }
 
-// Số tin cạnh mỗi mục là số kết quả sẽ thấy khi bấm vào; mục không có tin thì không hiện.
+// Số tin cạnh mỗi nguồn là số kết quả sẽ thấy khi chọn; nguồn không có tin thì không hiện.
 let groups = [];
 function renderFacets() {
-  const inSource = groups.filter(group => !state.source || group.source === state.source);
-  const facet = (names, field, list) => names.map(name => [name, sum(list.filter(group => group[field] === name))])
-    .filter(([name, count]) => count || name === state[field]);
-  fill('sources', [option('', 'Tất cả nguồn', !state.source, () => chooseSource(''), sum(groups)),
-    ...facet(index.sources, 'source', groups).map(([name, count]) => option(name, name, name === state.source, () => chooseSource(name), count))]);
-  fill('topics', [option('', 'Tất cả chuyên mục', !state.topic, () => change({ topic: '' }), sum(inSource)),
-    ...facet(index.topics, 'topic', inSource).map(([name, count]) => option(name, name, name === state.topic, () => change({ topic: name }), count))]);
+  const counted = index.sources.map(name => [name, sum(groups.filter(group => group.source === name && (!state.topic || group.topic === state.topic)))]);
+  $('sources').replaceChildren(new Option('Tất cả', '', false, !state.source), ...counted.filter(([name, count]) => count || name === state.source)
+    .map(([name, count]) => new Option(`${name} (${number(count)})`, name, false, name === state.source)));
+  const atHome = !state.article && !state.topic;
+  fill('topics', [option('', 'Trang chủ', atHome, () => change(DEFAULTS)),
+    ...index.topics.map(name => option(name, name, !state.article && name === state.topic, () => change({ topic: name })))]);
 }
 
 function periodLabel() {
@@ -268,7 +388,6 @@ function renderActive() {
   $('active').replaceChildren(...chips.map(([label, patch]) => el('button', { type: 'button', className: 'chip', title: 'Bỏ lọc', onclick: () => change(patch) },
     label, el('span', { textContent: '×', ariaLabel: 'Bỏ lọc' }))),
     chips.length > 1 && el('button', { type: 'button', className: 'more', textContent: 'Xoá tất cả', onclick: () => change(DEFAULTS) }) || '');
-  $('summary').textContent = [periodLabel(), state.source, state.topic].filter(Boolean).join(', ');
 }
 
 function choosePeriod(period) {
@@ -277,19 +396,20 @@ function choosePeriod(period) {
   change(patch);
 }
 
+$('sources').onchange = event => chooseSource(event.target.value);
 function chooseSource(source) {
   const hasTopic = groups.some(group => (!source || group.source === source) && group.topic === state.topic);
   change({ source, topic: hasTopic ? state.topic : '' });
 }
 
 function change(patch, { push = true } = {}) {
-  Object.assign(state, patch);
+  Object.assign(state, { article: '' }, patch);
   // Tìm từ khoá là tìm trong toàn bộ dữ liệu, không chỉ trong số báo mới nhất.
   if (patch.query && state.period === Period.Latest) state.period = Period.All;
   if (!('query' in patch) || push) $('search').value = state.query;
   saveToUrl(push);
   render();
-  if (push && (wide.matches || !$('panel').open)) window.scrollTo({ top: 0 });
+  if (push) window.scrollTo({ top: 0 });
 }
 
 // ---- Dựng trang ----
@@ -300,9 +420,12 @@ async function render(shown = 0) {
   renderPeriods();
   renderActive();
   renderFacets();
-  $('content').ariaBusy = 'true';
+  $('content').ariaBusy = String(!state.article);
+  $('filters').hidden = $('bar').hidden = Boolean(state.article);
+  document.title = 'Đọc báo sáng';
   try {
-    if (state.period === Period.Latest) {
+    if (state.article) await showArticle(isCurrent);
+    else if (state.period === Period.Latest) {
       if (!edition) await loadEdition();
       if (isCurrent()) showEdition();
     } else {
@@ -321,7 +444,6 @@ async function render(shown = 0) {
 
 function showCount(total) {
   $('status').textContent = `${number(total)} tin`;
-  $('done').textContent = `Xem ${number(total)} tin`;
 }
 
 function showEdition() {
@@ -370,9 +492,9 @@ async function showResults(isCurrent, shown) {
 }
 
 // ---- Địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên bộ lọc ----
-const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q' };
+const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q', article: 'bai' };
 function rememberPlace() {
-  history.replaceState({ y: window.scrollY, shown: document.querySelectorAll('.row').length }, '');
+  history.replaceState({ ...history.state, y: window.scrollY, shown: document.querySelectorAll('.row').length }, '');
 }
 function saveToUrl(push) {
   const params = new URLSearchParams();
@@ -383,7 +505,7 @@ function saveToUrl(push) {
   const url = params.size ? `?${params}` : location.pathname;
   if (new URL(url, location.href).href === location.href) return;
   if (push) rememberPlace();
-  history[push ? 'pushState' : 'replaceState'](null, '', url);
+  history[push ? 'pushState' : 'replaceState'](push ? { inside: true } : history.state, '', url);
 }
 function loadFromUrl() {
   const params = new URLSearchParams(location.search);
@@ -395,6 +517,7 @@ function loadFromUrl() {
     state.from = state.to = '';
     if (state.period === Period.Custom) state.period = Period.Latest;
   }
+  if (!API) state.article = '';
   if (!index.sources.includes(state.source)) state.source = '';
   if (!index.topics.includes(state.topic)) state.topic = '';
   $('search').value = state.query;
@@ -430,14 +553,10 @@ for (const name of ['from', 'to']) {
     change(patch);
   };
 }
-// Máy tính luôn mở sẵn bộ lọc; điện thoại thì gập lại để thấy tin trước.
-const wide = matchMedia('(min-width: 900px)');
-const fitPanel = () => { $('panel').open = wide.matches; };
-wide.addEventListener('change', fitPanel);
-fitPanel();
-$('done').onclick = () => {
-  $('panel').open = false;
-  window.scrollTo({ top: 0 });
+$('home').onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  change(DEFAULTS);
 };
 window.addEventListener('popstate', restore);
 window.addEventListener('pagehide', rememberPlace);

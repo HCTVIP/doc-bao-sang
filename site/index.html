@@ -10,48 +10,39 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b665a'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="masthead">
-  <div class="wrap">
-    <div>
-      <h1><a href="./">Đọc báo sáng</a></h1>
-      <p id="edition">Đang tải…</p>
-    </div>
-    <input id="search" type="search" placeholder="Tìm tin trong 5 năm, ví dụ: giá vàng" aria-label="Tìm tin">
+  <div class="wrap brand">
+    <h1><a href="./" id="home">Đọc báo sáng</a></h1>
+    <p id="edition">Đang tải…</p>
+    <input id="search" type="search" placeholder="Tìm tin trong 5 năm" aria-label="Tìm tin">
   </div>
+  <nav class="wrap" aria-label="Chuyên mục"><div id="topics"></div></nav>
 </header>
-<div class="wrap layout">
-  <details id="panel" class="panel">
-    <summary><span>Bộ lọc</span> <span id="summary"></span></summary>
-    <form id="filters">
-      <fieldset>
-        <legend>Thời gian</legend>
-        <div id="periods" class="options"></div>
-        <div id="range" class="range" hidden>
-          <label>Từ ngày <input id="from" type="date"></label>
-          <label>Đến ngày <input id="to" type="date"></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>Nguồn</legend><div id="sources" class="options"></div></fieldset>
-      <fieldset><legend>Chuyên mục</legend><div id="topics" class="options"></div></fieldset>
-      <button id="done" class="action" type="button">Xem kết quả</button>
-    </form>
-  </details>
+<div class="wrap">
+  <form id="filters" class="filters">
+    <div id="periods" role="group" aria-label="Thời gian"></div>
+    <div id="range" class="range" hidden>
+      <label>Từ <input id="from" type="date"></label>
+      <label>đến <input id="to" type="date"></label>
+    </div>
+    <label class="source">Nguồn <select id="sources"></select></label>
+  </form>
   <main>
-    <div class="bar">
+    <div id="bar" class="bar">
       <p id="status" role="status"></p>
       <div id="active"></div>
     </div>
     <div id="content"></div>
-    <footer>
-      <p id="warning" hidden></p>
-      <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn; bấm vào tin để đọc bản gốc, bấm nút Quay lại của trình duyệt để về đúng chỗ đang đọc.</p>
-    </footer>
   </main>
+  <footer>
+    <p id="warning" hidden></p>
+    <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn, được ghi tên và dẫn link ở từng bài.</p>
+  </footer>
 </div>
-<script src="app.js?v=6" type="module"></script>
+<script src="app.js?v=7" type="module"></script>
 </body>
 </html>
