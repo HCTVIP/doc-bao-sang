@@ -19,31 +19,33 @@
     <h1><a href="./">Đọc báo sáng</a></h1>
     <p id="edition">Đang tải…</p>
   </div>
-  <div class="tools">
-    <div class="days" id="days">
-      <button id="older" type="button" aria-label="Số báo trước">‹</button>
-      <select id="date" aria-label="Chọn ngày"></select>
-      <button id="newer" type="button" aria-label="Số báo sau">›</button>
-    </div>
-    <input id="search" type="search" placeholder="Tìm trong số báo này" aria-label="Từ khoá">
-  </div>
+  <input id="search" type="search" placeholder="Tìm trong số báo này" aria-label="Từ khoá">
 </header>
 <nav class="views" aria-label="Chế độ xem">
   <button id="view-edition" type="button">Số báo hằng ngày</button>
-  <button id="view-archive" type="button">Lưu trữ</button>
+  <button id="view-archive" type="button">Lưu trữ 5 năm</button>
 </nav>
-<form id="filters" class="filters" hidden>
-  <label>Từ tháng <select id="from"></select></label>
-  <label>Đến tháng <select id="to"></select></label>
-  <label>Nguồn <select id="source"></select></label>
-  <label>Chuyên mục <select id="topic"></select></label>
-  <button id="reset" type="reset">Xoá bộ lọc</button>
+<form id="filters" class="filters">
+  <div class="field" id="days">
+    <label for="date">Ngày</label>
+    <div class="days">
+      <button id="older" type="button" aria-label="Số báo trước">‹</button>
+      <select id="date"></select>
+      <button id="newer" type="button" aria-label="Số báo sau">›</button>
+    </div>
+  </div>
+  <div class="range" id="range" hidden>
+    <label class="field">Từ tháng <select id="from"></select></label>
+    <label class="field">Đến tháng <select id="to"></select></label>
+  </div>
+  <label class="field">Nguồn <select id="source"></select></label>
+  <button id="reset" type="button" hidden>Xoá bộ lọc</button>
 </form>
 <nav id="topics" class="topics" aria-label="Chuyên mục"></nav>
 <main id="content" aria-live="polite"></main>
 <footer>
   <p id="warning" hidden></p>
-  <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn; bấm vào tin để đọc bản gốc.</p>
+  <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn; bấm vào tin để đọc bản gốc, bấm nút Quay lại của trình duyệt để về đúng chỗ đang đọc.</p>
 </footer>
 <script src="app.js" type="module"></script>
 </body>

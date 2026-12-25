@@ -12,7 +12,7 @@ const PARALLEL_MONTHS = 6;
 const DEFAULT_MONTHS = 3;
 
 const $ = id => document.getElementById(id);
-const state = { view: View.Edition, dates: [], months: [], edition: null, topic: ALL, query: '' };
+const state = { view: View.Edition, dates: [], months: [], date: '', edition: null, source: '', topic: ALL, query: '' };
 
 const longDate = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
 const shortDate = new Intl.DateTimeFormat('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
@@ -44,9 +44,10 @@ function el(tag, props = {}, ...children) {
 }
 
 function externalLink(item, ...children) {
-  const link = el('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, ...children);
+  // Mở ngay trong tab này để nút Quay lại của trình duyệt đưa về đúng chỗ đang đọc.
+  const link = el('a', { href: item.url, rel: 'noreferrer' }, ...children);
   if (read.has(item.url)) link.classList.add('read');
-  const mark = () => markRead(item.url, link);
+  const mark = () => { markRead(item.url, link); rememberPlace(); };
   link.addEventListener('click', mark);
   link.addEventListener('auxclick', event => event.button === 1 && mark());
   return link;
@@ -125,7 +126,30 @@ function matcher() {
 
 function matching() {
   const matches = matcher();
-  return state.edition.items.filter(item => matches(searchable(`${item.title} ${item.summary ?? ''} ${item.code ?? ''} ${item.source}`)));
+  return state.edition.items.filter(item => (!state.source || item.source === state.source) && matches(searchable(`${item.title} ${item.summary ?? ''} ${item.code ?? ''} ${item.source}`)));
+}
+
+function renderTopics(entries) {
+  $('topics').replaceChildren(...entries.map(([topic, count]) =>
+    el('button', { type: 'button', ariaPressed: String(topic === state.topic), onclick: () => selectTopic(topic) },
+      topic, count !== undefined && el('span', { textContent: count }))));
+}
+
+// Mỗi nguồn chỉ có vài chuyên mục; chỉ cho chọn những mục có tin để bộ lọc không ra kết quả rỗng.
+function topicsFor(source) {
+  return [...new Set((state.edition?.sources ?? []).filter(({ name }) => !source || name === source).map(({ topic }) => topic))];
+}
+
+function searchAllMonths() {
+  $('from').value = state.months.at(-1);
+  $('to').value = state.months[0];
+  setView(View.Archive);
+}
+
+function emptyArchive() {
+  const all = $('from').value === state.months.at(-1) && $('to').value === state.months[0];
+  return [el('p', { className: 'empty', textContent: 'Không có tin nào khớp với bộ lọc.' }),
+    !all && el('button', { type: 'button', className: 'action', textContent: 'Tìm trong cả 5 năm', onclick: searchAllMonths })].filter(Boolean);
 }
 
 function renderEdition() {
@@ -133,21 +157,14 @@ function renderEdition() {
   const found = matching();
   const groups = topicsOf(found);
   if (state.topic !== ALL && !groups.some(([topic]) => topic === state.topic)) groups.push([state.topic, []]);
-
-  $('topics').replaceChildren(...[[ALL, found], ...groups].map(([topic, list]) =>
-    el('button', { type: 'button', ariaPressed: String(topic === state.topic), onclick: () => selectTopic(topic) },
-      topic, el('span', { textContent: list.length }))));
+  renderTopics([[ALL, found.length], ...groups.map(([topic, list]) => [topic, list.length])]);
 
   const items = state.topic === ALL ? found : found.filter(item => item.topic === state.topic);
-  const body = !items.length ? el('p', { className: 'empty', textContent: state.query ? `Không có tin nào khớp với “${state.query}”.` : 'Chưa có tin trong mục này.' })
-    : state.topic === ALL && !state.query ? renderFront(items) : renderList(items);
+  const body = !items.length ? el('p', { className: 'empty', textContent: state.query ? `Không có tin nào khớp với “${state.query}”.` : 'Số báo này chưa có tin phù hợp với bộ lọc.' })
+    : state.topic === ALL && !state.query && !state.source ? renderFront(items) : renderList(items);
   $('content').replaceChildren(body);
-  if (state.query && state.months.length) {
-    body.append(el('button', { type: 'button', className: 'action', textContent: 'Tìm từ khoá này trong lưu trữ', onclick: () => {
-      $('from').value = state.months.at(-1);
-      $('to').value = state.months[0];
-      setView(View.Archive);
-    } }));
+  if (state.months.length && (state.query || !items.length)) {
+    $('content').append(el('button', { type: 'button', className: 'action', textContent: 'Tìm tiếp trong lưu trữ 5 năm', onclick: searchAllMonths }));
   }
 }
 
@@ -177,7 +194,7 @@ function resultRow(item) {
       el('p', { className: 'meta', textContent: [item.code, item.source, item.topic].filter(Boolean).join(', ') }))));
 }
 
-async function renderArchiveFromApi() {
+async function renderArchiveFromApi(shown) {
   const run = ++archiveRun;
   const status = el('p', { className: 'status', role: 'status', textContent: 'Đang tìm…' });
   const list = el('ul', { className: 'results' });
@@ -186,7 +203,7 @@ async function renderArchiveFromApi() {
 
   async function load() {
     const params = new URLSearchParams({ q: state.query, limit: RESULTS_STEP, offset: list.children.length });
-    for (const name of FILTERS) if ($(name).value) params.set(name, $(name).value);
+    for (const [name, value] of archiveFilters()) params.set(name, value);
     more.disabled = true;
     try {
       const { total, items } = await getJson(`${API}/articles?${params}`);
@@ -194,6 +211,7 @@ async function renderArchiveFromApi() {
       list.append(...items.map(resultRow));
       status.textContent = `${total.toLocaleString('vi-VN')} kết quả`;
       more.hidden = list.children.length >= total;
+      if (!total) $('content').append(...emptyArchive());
     } catch (error) {
       console.error(error);
       if (run !== archiveRun) return;
@@ -202,14 +220,15 @@ async function renderArchiveFromApi() {
     }
     more.disabled = false;
   }
-  await load();
+  do await load(); while (run === archiveRun && !more.hidden && list.children.length < shown && !status.textContent.startsWith('Không'));
 }
 
-async function renderArchive() {
-  if (API) return renderArchiveFromApi();
+async function renderArchive(shown) {
+  if (API) return renderArchiveFromApi(shown);
   const run = ++archiveRun;
   const matches = matcher();
-  const [source, topic] = [$('source').value, $('topic').value];
+  const { source } = state;
+  const topic = state.topic === ALL ? '' : state.topic;
   const months = state.months.filter(month => month >= $('from').value && month <= $('to').value);
   const found = [];
   const status = el('p', { className: 'status', role: 'status' });
@@ -240,62 +259,90 @@ async function renderArchive() {
     }
   }
   draw(true);
+  if (!found.length) $('content').append(...emptyArchive());
 }
 
-function render() {
+async function render({ push = false, shown = 0 } = {}) {
   const archive = state.view === View.Archive;
   archiveRun++;
-  $('days').hidden = $('topics').hidden = $('edition').hidden = archive;
-  $('filters').hidden = !archive;
+  $('days').hidden = $('edition').hidden = archive;
+  $('range').hidden = !archive;
   $('view-edition').ariaPressed = String(!archive);
   $('view-archive').ariaPressed = String(archive);
   $('search').placeholder = archive ? 'Tìm trong lưu trữ' : 'Tìm trong số báo này';
-  saveToUrl();
-  if (archive) {
-    resultLimit = RESULTS_STEP;
-    renderArchive();
-  } else {
-    renderEdition();
-  }
+  $('source').value = state.source;
+  $('reset').hidden = !(state.source || state.query || state.topic !== ALL
+    || (archive ? $('from').value !== defaultFrom() || $('to').value !== state.months[0] : state.date !== state.dates[0]));
+  saveToUrl(push);
+  if (!archive) return renderEdition();
+  renderTopics([ALL, ...topicsFor(state.source)].map(topic => [topic]));
+  resultLimit = Math.max(RESULTS_STEP, shown);
+  await renderArchive(shown);
 }
 
 function setView(view) {
   state.view = view;
-  render();
+  render({ push: true });
+  window.scrollTo({ top: 0 });
 }
 
+const defaultFrom = () => state.months[Math.min(DEFAULT_MONTHS, state.months.length) - 1];
 function resetFilters() {
-  $('from').value = state.months[Math.min(DEFAULT_MONTHS, state.months.length) - 1];
+  $('from').value = defaultFrom();
   $('to').value = state.months[0];
-  $('source').value = $('topic').value = '';
+  $('search').value = state.query = state.source = '';
+  state.topic = ALL;
+  state.date = state.dates[0];
 }
 
-// Giữ bộ lọc trên địa chỉ trang để tải lại hoặc gửi link vẫn còn.
-const FILTERS = ['from', 'to', 'source', 'topic'];
-function saveToUrl() {
-  const params = new URLSearchParams();
-  if (state.view === View.Archive) {
-    params.set('xem', View.Archive);
-    for (const name of FILTERS) if ($(name).value) params.set(name, $(name).value);
-  }
+// Bộ lọc nằm trên địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên.
+function archiveFilters() {
+  return [['from', $('from').value], ['to', $('to').value], ['source', state.source], ['topic', state.topic === ALL ? '' : state.topic]]
+    .filter(([, value]) => value);
+}
+function rememberPlace() {
+  history.replaceState({ y: window.scrollY, shown: document.querySelectorAll('.results > li').length }, '');
+}
+function saveToUrl(push) {
+  const archive = state.view === View.Archive;
+  const params = new URLSearchParams(archive ? { xem: View.Archive } : {});
+  for (const [name, value] of archiveFilters()) if (archive || !['from', 'to'].includes(name)) params.set(name, value);
+  if (!archive && state.date !== state.dates[0]) params.set('ngay', state.date);
   if (state.query) params.set('q', state.query);
-  history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+  const url = params.size ? `?${params}` : location.pathname;
+  if (new URL(url, location.href).href === location.href) return;
+  if (push) {
+    rememberPlace();
+    history.pushState(null, '', url);
+  } else {
+    history.replaceState(null, '', url);
+  }
 }
 function loadFromUrl() {
   const params = new URLSearchParams(location.search);
-  state.query = params.get('q') ?? '';
-  $('search').value = state.query;
-  if (params.get('xem') !== View.Archive) return;
-  state.view = View.Archive;
-  for (const name of FILTERS) {
-    const value = params.get(name);
-    if (value && [...$(name).options].some(option => option.value === value)) $(name).value = value;
-  }
+  const has = (id, value) => value && [...$(id).options].some(option => option.value === value);
+  resetFilters();
+  $('search').value = state.query = params.get('q') ?? '';
+  state.view = params.get('xem') === View.Archive ? View.Archive : View.Edition;
+  for (const name of ['from', 'to']) if (has(name, params.get(name))) $(name).value = params.get(name);
+  if (has('source', params.get('source'))) state.source = params.get('source');
+  if (has('date', params.get('ngay'))) state.date = params.get('ngay');
+  return params.get('topic');
+}
+
+// Dựng lại trang theo địa chỉ, rồi cuộn về chỗ người đọc đã rời đi.
+async function restore() {
+  const place = history.state;
+  const topic = loadFromUrl();
+  if (!await loadEdition()) return;
+  if (topicsFor(state.source).includes(topic)) state.topic = topic;
+  await render({ shown: place?.shown ?? 0 });
+  window.scrollTo({ top: place?.y ?? 0 });
 }
 
 function selectTopic(topic) {
   state.topic = topic;
-  render();
+  render({ push: true });
   $('topics').querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (window.scrollY > $('topics').offsetTop) window.scrollTo({ top: $('content').offsetTop - $('topics').offsetHeight });
 }
@@ -306,19 +353,21 @@ async function getJson(path, cache = 'no-cache') {
   return response.json();
 }
 
-async function openEdition(date) {
+// Trả về false khi người đọc đã chuyển sang ngày khác trong lúc tải.
+async function loadEdition() {
+  const { date } = state;
   const position = state.dates.indexOf(date);
   $('date').value = date;
   $('older').disabled = position === state.dates.length - 1;
   $('newer').disabled = position === 0;
   const edition = await getJson(API ? `${API}/editions/${date}` : `data/${date}.json`);
-  if ($('date').value !== date) return; // người đọc đã chuyển sang ngày khác
+  if (state.date !== date) return false;
   state.edition = edition;
   const failed = edition.sources.filter(source => !source.ok).map(source => `${source.name} (${source.topic})`);
   $('warning').hidden = !failed.length;
   $('warning').textContent = `Lần cập nhật gần nhất không lấy được tin từ: ${failed.join(', ')}.`;
   $('edition').textContent = `${longDate.format(noon(date))}. ${edition.items.length} tin, cập nhật lúc ${clock.format(new Date(edition.updated))}`;
-  render();
+  return true;
 }
 
 function showError(error) {
@@ -326,47 +375,60 @@ function showError(error) {
   $('edition').textContent = '';
   $('content').replaceChildren(el('p', { className: 'empty', textContent: 'Không tải được số báo. Hãy kiểm tra mạng rồi tải lại trang.' }));
 }
-const open = date => openEdition(date).catch(showError);
-const step = offset => open(state.dates[state.dates.indexOf($('date').value) + offset]);
+async function openEdition(date) {
+  state.date = date;
+  try {
+    if (await loadEdition()) await render({ push: true });
+  } catch (error) {
+    showError(error);
+  }
+}
+const step = offset => openEdition(state.dates[state.dates.indexOf(state.date) + offset]);
 
 $('older').onclick = () => step(1);
 $('newer').onclick = () => step(-1);
-$('date').onchange = event => open(event.target.value);
+$('date').onchange = event => openEdition(event.target.value);
 let typing;
 $('search').oninput = event => {
   state.query = event.target.value.trim();
   state.topic = ALL; // từ khoá tìm trên mọi chuyên mục, không kẹt trong mục đang chọn
   clearTimeout(typing);
-  typing = setTimeout(render, 200);
+  typing = setTimeout(() => render(), 200);
 };
 $('view-edition').onclick = () => setView(View.Edition);
 $('view-archive').onclick = () => setView(View.Archive);
 $('filters').onsubmit = event => event.preventDefault();
-$('filters').onchange = event => {
-  if ($('from').value > $('to').value) $(event.target.id === 'from' ? 'to' : 'from').value = event.target.value;
-  render();
+$('source').onchange = event => {
+  state.source = event.target.value;
+  if (!topicsFor(state.source).includes(state.topic)) state.topic = ALL;
+  render({ push: true });
 };
-$('reset').onclick = event => {
-  event.preventDefault();
-  $('search').value = state.query = '';
+for (const name of ['from', 'to']) {
+  $(name).onchange = event => {
+    if ($('from').value > $('to').value) $(name === 'from' ? 'to' : 'from').value = event.target.value;
+    render({ push: true });
+  };
+}
+$('reset').onclick = () => {
+  const { date } = state;
   resetFilters();
-  render();
+  if (date === state.date) render({ push: true });
+  else openEdition(state.date);
 };
+window.addEventListener('popstate', () => restore().catch(showError));
+window.addEventListener('pagehide', rememberPlace);
 
 try {
+  history.scrollRestoration = 'manual';
   const index = await getJson(API ? `${API}/index` : 'data/index.json');
   state.dates = index.dates;
   state.months = index.months;
   for (const name of ['from', 'to']) {
     $(name).append(...state.months.map(month => el('option', { value: month, textContent: month.split('-').reverse().join('/') })));
   }
-  for (const name of ['source', 'topic']) {
-    $(name).append(el('option', { value: '', textContent: ALL }), ...index[`${name}s`].map(value => el('option', { value, textContent: value })));
-  }
-  resetFilters();
-  loadFromUrl();
+  $('source').append(el('option', { value: '', textContent: 'Tất cả nguồn' }), ...index.sources.map(value => el('option', { value, textContent: value })));
   $('date').append(...state.dates.map(date => el('option', { value: date, textContent: shortDate.format(noon(date)) })));
-  await openEdition(state.dates[0]);
+  await restore();
 } catch (error) {
   showError(error);
 }
