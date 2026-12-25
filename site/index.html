@@ -20,14 +20,25 @@
     <p id="edition">Đang tải…</p>
   </div>
   <div class="tools">
-    <div class="days">
+    <div class="days" id="days">
       <button id="older" type="button" aria-label="Số báo trước">‹</button>
       <select id="date" aria-label="Chọn ngày"></select>
       <button id="newer" type="button" aria-label="Số báo sau">›</button>
     </div>
-    <input id="search" type="search" placeholder="Tìm trong số báo này" aria-label="Tìm trong số báo này">
+    <input id="search" type="search" placeholder="Tìm trong số báo này" aria-label="Từ khoá">
   </div>
 </header>
+<nav class="views" aria-label="Chế độ xem">
+  <button id="view-edition" type="button">Số báo hằng ngày</button>
+  <button id="view-archive" type="button">Lưu trữ</button>
+</nav>
+<form id="filters" class="filters" hidden>
+  <label>Từ tháng <select id="from"></select></label>
+  <label>Đến tháng <select id="to"></select></label>
+  <label>Nguồn <select id="source"></select></label>
+  <label>Chuyên mục <select id="topic"></select></label>
+  <button id="reset" type="reset">Xoá bộ lọc</button>
+</form>
 <nav id="topics" class="topics" aria-label="Chuyên mục"></nav>
 <main id="content" aria-live="polite"></main>
 <footer>
