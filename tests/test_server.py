@@ -109,9 +109,14 @@ class Api(unittest.TestCase):
         article = row("https://a.vn/9", "Tin bù", "2024-05-02")
         files = {"index.json": {"dates": ["2024-05-03", "2024-05-02"], "months": ["2024-05", "2024-04"]},
                  "2024-05-03.json": {"date": "2024-05-03", "items": []}, "2024-05-02.json": {"date": "2024-05-02", "items": []},
-                 "archive/2024-05.json": [article], "archive/2024-04.json": []}
-        with mock.patch.object(server.c, "fetch", lambda url: json.dumps(files[url.removeprefix(server.UPSTREAM + "/")])):
+                 "archive/2024-05.json": [article], "archive/2024-04.json": [],
+                 "gold.json": {"shops": [], "history": [{"date": "2024-05-02", "buy": 1, "sell": 2}]}}
+        with (mock.patch.object(server.c, "fetch", lambda url: json.dumps(files[url.removeprefix(server.UPSTREAM + "/")])),
+              mock.patch.object(server.gold, "load", lambda: {"shops": [], "history": []}),
+              mock.patch.object(server, "gold_prices", server.GoldPrices())):
             REFRESH()
+            with mock.patch.object(server.gold, "read_prices", lambda old: old):
+                self.assertEqual(self.client.get("/api/gold").json()["history"], [{"date": "2024-05-02", "buy": 1, "sell": 2}])
         self.addCleanup(self.remove, article["url"])
         self.assertEqual(self.titles(q="tin bù"), ["Tin bù"])
         self.assertEqual(self.client.get("/api/editions/2024-05-02").status_code, 200)

@@ -59,6 +59,12 @@ class Edition(unittest.TestCase):
         self.assertEqual([i["url"] for i in result], ["new", "current", "doc"])
 
 
+    def test_newest_keeps_the_latest(self):
+        items = [{"published": day} for day in ("2026-12-01", "2026-12-03", "2026-12-02")]
+        self.assertEqual([item["published"] for item in c.newest(items, 2)], ["2026-12-03", "2026-12-02"])
+        self.assertEqual(len(c.newest(items, None)), 3)
+
+
 class Archive(unittest.TestCase):
     def test_merges_by_url_and_prefers_specific_topic(self):
         def item(topic):
