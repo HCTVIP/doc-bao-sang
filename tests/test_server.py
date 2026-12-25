@@ -57,6 +57,21 @@ class Api(unittest.TestCase):
         self.assertEqual(len(self.titles(limit=1)), 1)
         self.assertEqual(self.client.get("/api/articles").json()["total"], 4)
 
+    def test_article_reads_known_links_once(self):
+        content = {"summary": "Mở đầu", "image": None, "full": True, "blocks": [{"type": "text", "text": "Nội dung"}]}
+        with mock.patch.object(server.reader, "read", return_value=content) as read:
+            for _ in range(2):
+                found = self.client.get("/api/article", params={"url": "https://a.vn/1"}).json()
+                self.assertEqual((found["title"], found["blocks"][0]["text"], found["failed"]), ("Giá vàng tăng", "Nội dung", False))
+            self.assertEqual(read.call_count, 1)
+            self.assertEqual(self.client.get("/api/article", params={"url": "https://evil.example/"}).status_code, 404)
+            self.assertEqual(read.call_count, 1)
+
+    def test_article_survives_broken_source(self):
+        with mock.patch.object(server.reader, "read", side_effect=OSError("hỏng")):
+            found = self.client.get("/api/article", params={"url": "https://a.vn/3"}).json()
+        self.assertEqual((found["title"], found["full"], found["failed"]), ("Luật Đất đai", False, True))
+
     def test_day_range_and_groups(self):
         self.assertEqual(self.titles(**{"from": "2024-03-02", "to": "2024-03-02"}), ["Giá vàng tăng"])
         self.assertEqual(len(self.titles(to="2024-03")), 2)
