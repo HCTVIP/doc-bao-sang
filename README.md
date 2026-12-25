@@ -44,7 +44,7 @@ Chưa có lịch sử của Bộ Khoa học và Công nghệ: sitemap của tran
 
 ## Backend
 
-`server.py` (FastAPI) phục vụ cả trang web lẫn API. Khi khởi động, nó nạp `site/data` vào SQLite, sau đó cứ 30 phút lấy số báo mới từ GitHub Pages. Tài liệu API ở `/docs`.
+`server.py` (FastAPI) phục vụ cả trang web lẫn API. `python server.py` nạp `site/data` vào SQLite (chạy ở bước build). Khi chạy, cứ 30 phút máy chủ lấy số báo mới từ GitHub Pages. Tài liệu API ở `/docs`.
 
 | Đường dẫn | Nội dung |
 |---|---|

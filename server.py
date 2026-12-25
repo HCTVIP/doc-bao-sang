@@ -1,7 +1,7 @@
 """API và trang web cho Đọc báo sáng.
 
-Dữ liệu được nạp vào SQLite trong lúc khởi động từ site/data, sau đó định kỳ lấy số báo mới
-từ GitHub Pages. Nhờ vậy không cần database riêng: dịch vụ khởi động lại vẫn có đủ dữ liệu.
+`python server.py` nạp site/data vào SQLite, chạy ở bước build để khởi động nhanh. Khi chạy, máy chủ
+định kỳ lấy phần còn thiếu từ GitHub Pages. Nhờ vậy không cần database riêng: khởi động lại vẫn đủ dữ liệu.
 """
 import asyncio
 import json
@@ -52,8 +52,8 @@ def match_expression(query):
     return f"{column} : ({' AND '.join(parts)}*)"
 
 
-def connect():
-    connection = sqlite3.connect(DATABASE, timeout=30)
+def connect(path=None):
+    connection = sqlite3.connect(path or DATABASE, timeout=30)
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -89,24 +89,37 @@ def store_edition(db, edition):
 
 def build_database():
     started = time.monotonic()
-    DATABASE.unlink(missing_ok=True)
-    with connect() as db:
+    draft = DATABASE.with_suffix(".tmp")  # đổi tên khi xong, để không bao giờ dùng database dở dang
+    draft.unlink(missing_ok=True)
+    with connect(draft) as db:
         create_schema(db)
         for path in sorted(c.ARCHIVE.glob("*.json"), reverse=True):
             store_articles(db, json.loads(path.read_text("utf-8")))
         for date in c.edition_dates():
             store_edition(db, c.load(date))
         count = db.execute("SELECT count(*) FROM articles").fetchone()[0]
+    db.close()
+    draft.replace(DATABASE)
     log.info("Đã nạp %s tin trong %.1f giây", count, time.monotonic() - started)
 
 
 def refresh():
-    """Lấy các số báo mới nhất đã đăng trên GitHub Pages."""
+    """Lấy số báo mới nhất và mọi ngày, tháng còn thiếu kể từ lần build."""
     def read(name):
         return json.loads(c.fetch(f"{UPSTREAM}/{name}"))
 
-    editions = [read(f"{date}.json") for date in read("index.json")["dates"][:7] if re.match(DATE, date)]
+    index = read("index.json")
     with connect() as db:
+        known = {row[0] for row in db.execute("SELECT date FROM editions")}
+        newest_month = db.execute("SELECT max(month) FROM articles").fetchone()[0] or ""
+    dates = [date for date in index["dates"] if re.match(DATE, date)]
+    editions = [read(f"{date}.json") for date in dates if date not in known or date == dates[0]]
+    months = [month for month in index["months"] if re.match(MONTH, month) and month >= newest_month]
+    # Chỉ cần đọc lại file tháng khi thiếu nhiều hơn một ngày.
+    archives = [read(f"archive/{month}.json") for month in months] if len(editions) > 1 else []
+    with connect() as db:
+        for rows in archives:
+            store_articles(db, rows)
         for edition in editions:
             store_edition(db, edition)
             store_articles(db, edition["items"])
@@ -123,7 +136,8 @@ async def refresh_forever():
 
 @asynccontextmanager
 async def lifespan(_):
-    await asyncio.to_thread(build_database)
+    if not DATABASE.exists():
+        await asyncio.to_thread(build_database)
     task = asyncio.create_task(refresh_forever())
     yield
     task.cancel()
@@ -199,3 +213,7 @@ def home():
 
 
 app.mount("/", StaticFiles(directory=SITE), name="site")
+
+
+if __name__ == "__main__":
+    build_database()
