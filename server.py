@@ -147,6 +147,14 @@ app = FastAPI(title="Đọc báo sáng", version="1.0", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
+@app.middleware("http")
+async def revalidate(request, call_next):
+    """Buộc trình duyệt hỏi lại máy chủ, để sau khi deploy không còn chạy giao diện cũ trong bộ nhớ đệm."""
+    response = await call_next(request)
+    response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 @app.get("/api/health")
 def health():
     with connect() as db:
