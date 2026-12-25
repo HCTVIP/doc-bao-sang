@@ -2,7 +2,11 @@ const Kind = Object.freeze({ News: 'rss', Document: 'documents' });
 const Block = Object.freeze({ Text: 'text', Heading: 'heading', Quote: 'quote', Item: 'item', Image: 'image', Table: 'table', File: 'file' });
 const Period = Object.freeze({ Latest: 'moi-nhat', All: '5-nam', Custom: 'chon-ngay' });
 const Theme = Object.freeze({ Light: 'light', Dark: 'dark' });
+const View = Object.freeze({ List: '', Gold: 'gia-vang' });
 const OLDER_DAYS = 30;
+const HEADLINES = ['Thời sự', 'Thế giới', 'Kinh doanh', 'Chính trị', 'Kinh tế', 'Chỉ đạo điều hành']; // chuyên mục được lên đầu trang nhất
+const GOLD_NEWS = 8;
+const HISTORY_DAYS = 10;
 const PER_SECTION = 5;
 const DOCUMENTS_ON_FRONT = 8;
 const LATEST_ON_FRONT = 9;
@@ -17,7 +21,7 @@ const READ_LIMIT = 1000;
 const API = document.querySelector('meta[name="api"]')?.content;
 
 const $ = id => document.getElementById(id);
-const DEFAULTS = Object.freeze({ period: Period.Latest, from: '', to: '', source: '', topic: '', query: '', article: '' });
+const DEFAULTS = Object.freeze({ period: Period.Latest, from: '', to: '', source: '', topic: '', query: '', article: '', view: View.List });
 const state = { ...DEFAULTS };
 const index = { dates: [], months: [], sources: [], topics: [] };
 let edition = null;
@@ -124,7 +128,9 @@ function documentList(items) {
 }
 
 function latestList(items) {
-  return el('aside', { className: 'latest' }, el('h2', { textContent: 'Vừa cập nhật' }),
+  const gold = el('div', { className: 'gold-box' });
+  loadGold().then(prices => gold.replaceChildren(...goldBox(prices))).catch(console.error); // không có giá thì để trống
+  return el('aside', { className: 'latest' }, gold, el('h2', { textContent: 'Vừa cập nhật' }),
     el('ul', {}, ...items.map(item => el('li', {}, storyLink(item, el('time', { textContent: when(item) }), el('p', { className: 'title', textContent: item.title }))))));
 }
 
@@ -148,7 +154,7 @@ function topicGrid(items) {
 function renderFront(items) {
   const news = items.filter(item => item.type === Kind.News);
   // Ba tin đầu lấy tin mới nhất của ba nguồn khác nhau, để một nguồn đăng dồn dập không chiếm hết.
-  const top = index.sources.map(source => news.find(item => item.source === source && item.image)).filter(Boolean)
+  const top = index.sources.map(source => news.find(item => item.source === source && item.image && HEADLINES.includes(item.topic))).filter(Boolean)
     .sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const [lead, ...second] = top;
   const latest = news.filter(item => !top.includes(item)).slice(0, LATEST_ON_FRONT);
@@ -239,6 +245,69 @@ function appendResults(container, items, byDay) {
   }
 }
 
+// ---- Giá vàng ----
+let goldRequest = null;
+function loadGold() {
+  goldRequest ??= getJson(API ? `${API}/gold` : 'data/gold.json').catch(error => { goldRequest = null; throw error; });
+  return goldRequest;
+}
+const millions = value => (value / 1e6).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const shortTime = value => { const date = new Date(value); return `${clock.format(date)} ${dayMonth.format(date)}`; };
+
+// So với ngày có giá gần nhất trước đó.
+function goldChange(history, field, at = history.length - 1) {
+  const change = at > 0 ? history[at][field] - history[at - 1][field] : 0;
+  return change ? el('span', { className: change > 0 ? 'up' : 'down', textContent: `${change > 0 ? '▲' : '▼'} ${millions(Math.abs(change))}` }) : null;
+}
+
+function goldBox({ shops, history }) {
+  const shop = shops.find(({ name }) => name === 'SJC');
+  if (!shop) return [];
+  const [bar] = shop.rows;
+  const figure = (label, field) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: millions(bar[field]) }, goldChange(history, field)));
+  return [el('div', { className: 'gold-head' }, el('h2', { textContent: 'Vàng miếng SJC' }),
+    el('button', { type: 'button', className: 'more', textContent: 'Bảng giá', onclick: () => change({ ...DEFAULTS, view: View.Gold }) })),
+  el('dl', {}, figure('Mua vào', 'buy'), figure('Bán ra', 'sell')),
+  el('p', { className: 'meta', textContent: `Triệu đồng/lượng, ${shortTime(shop.updated)}` })];
+}
+
+const cells = (tag, values) => el('tr', {}, ...values.map(value => value instanceof Node ? el(tag, {}, value) : el(tag, { textContent: value })));
+
+function goldShop({ name, url, updated, rows }) {
+  return el('section', { className: 'gold-shop' },
+    el('div', { className: 'section-head' }, el('h2', { textContent: name }), el('p', { className: 'meta', textContent: updated ? `Cập nhật ${shortTime(updated)}` : '' })),
+    el('table', {}, el('thead', {}, cells('th', ['Loại vàng', 'Mua vào', 'Bán ra'])),
+      el('tbody', {}, ...rows.map(row => cells('td', [row.name, millions(row.buy), millions(row.sell)])))),
+    el('p', { className: 'meta' }, sourceLink({ url }, `Xem tại ${name}`)));
+}
+
+function goldHistory(history) {
+  const rows = history.map((day, at) => cells('td', [fullDate.format(noon(day.date)),
+    el('span', {}, `${millions(day.buy)} `, goldChange(history, 'buy', at) ?? ''), el('span', {}, `${millions(day.sell)} `, goldChange(history, 'sell', at) ?? '')]));
+  return el('section', { className: 'gold-shop' }, el('div', { className: 'section-head' }, el('h2', { textContent: 'Vàng miếng SJC theo ngày' })),
+    el('table', {}, el('thead', {}, cells('th', ['Ngày', 'Mua vào', 'Bán ra'])), el('tbody', {}, ...rows.slice(-HISTORY_DAYS).reverse())));
+}
+
+async function showGold(isCurrent) {
+  document.title = 'Giá vàng hôm nay | Đọc báo sáng';
+  $('content').replaceChildren(el('p', { className: 'loading', textContent: 'Đang tải giá vàng…' }));
+  goldRequest = null; // mở trang này thì luôn hỏi giá mới
+  const prices = await loadGold();
+  if (!isCurrent()) return;
+  if (!prices.shops.length) throw new Error('Chưa có giá vàng');
+  const page = el('div', { className: 'gold' }, el('h1', { textContent: 'Giá vàng hôm nay' }),
+    el('p', { className: 'text', textContent: 'Đơn vị: triệu đồng/lượng. Giá do từng thương hiệu công bố, chỉ để tham khảo.' }),
+    el('div', { className: 'gold-shops' }, ...prices.shops.map(goldShop), prices.history.length > 1 && goldHistory(prices.history)));
+  $('content').replaceChildren(page);
+  if (!API) return;
+  getJson(`${API}/articles?${new URLSearchParams({ q: 'giá vàng', limit: GOLD_NEWS })}`).then(({ items }) => {
+    if (isCurrent() && items.length) page.append(el('section', { className: 'results' },
+      el('div', { className: 'section-head' }, el('h2', { textContent: 'Tin giá vàng' }),
+        el('button', { type: 'button', className: 'more', textContent: 'Xem tất cả', onclick: () => change({ ...DEFAULTS, query: 'giá vàng' }) })),
+      el('div', { className: 'grid' }, ...items.map(item => resultCard(item, false)))));
+  }).catch(console.error);
+}
+
 // ---- Trang đọc bài ----
 const sourceLink = (item, text, className = '') => el('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer', className, textContent: text });
 
@@ -294,7 +363,7 @@ function articleContent(item) {
   if (item.image) body.push(imageBlock({ url: item.image }, true));
   const reason = item.failed ? 'Trang nguồn đang không trả lời nên chưa lấy được nội dung bài.'
     : item.credit ? 'Bài này có định dạng riêng, không lấy được nội dung về đây.'
-      : `${item.source} giữ bản quyền và không ghi điều kiện cho đăng lại, nên ở đây chỉ có phần giới thiệu.`;
+      : `Bài thuộc bản quyền của ${item.source}, nên ở đây chỉ có phần giới thiệu.`;
   body.push(el('div', { className: 'notice' }, el('p', { textContent: reason }),
     item.failed && el('button', { type: 'button', className: 'action', textContent: 'Thử lại', onclick: () => render() }),
     sourceLink(item, `Đọc toàn bài tại ${item.source}`, 'action')));
@@ -489,9 +558,16 @@ function renderFacets() {
   const counted = index.sources.map(name => [name, sum(groups.filter(group => group.source === name && (!state.topic || group.topic === state.topic)))]);
   $('sources').replaceChildren(new Option('Tất cả', '', false, !state.source), ...counted.filter(([name, count]) => count || name === state.source)
     .map(([name, count]) => new Option(`${name} (${number(count)})`, name, false, name === state.source)));
-  const atHome = !state.article && !state.topic;
-  fill('topics', [option('', 'Trang chủ', atHome, () => change(DEFAULTS)),
-    ...index.topics.map(name => option(name, name, !state.article && name === state.topic, () => change({ topic: name })))]);
+  const inList = !state.article && !state.view;
+  const buttons = () => [option('', 'Trang chủ', inList && !state.topic, () => change(DEFAULTS)),
+    option(View.Gold, 'Giá vàng', !state.article && state.view === View.Gold, () => change({ ...DEFAULTS, view: View.Gold })),
+    ...index.topics.map(name => option(name, name, inList && name === state.topic, () => change({ topic: name })))];
+  fill('topics', buttons());
+  fill('all-topics', buttons());
+  // Trên thanh cuộn ngang, kéo mục đang xem vào tầm nhìn.
+  const strip = $('topics');
+  const active = strip.querySelector('[aria-pressed="true"]');
+  if (active) strip.scrollLeft = Math.max(0, active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2);
 }
 
 function periodLabel() {
@@ -514,7 +590,7 @@ function chooseSource(source) {
 }
 
 function change(patch, { push = true } = {}) {
-  Object.assign(state, { article: '' }, patch);
+  Object.assign(state, { article: '', view: View.List }, patch);
   // Tìm từ khoá là tìm trong toàn bộ dữ liệu, không chỉ trong số báo mới nhất.
   if (patch.query && state.period === Period.Latest) state.period = Period.All;
   if (!('query' in patch) || push) $('search').value = state.query;
@@ -531,11 +607,12 @@ async function render(shown = 0) {
   renderPeriod();
   renderActive();
   renderFacets();
-  $('content').ariaBusy = String(!state.article);
-  $('filters').hidden = Boolean(state.article);
+  $('content').ariaBusy = String(!state.article && !state.view);
+  $('filters').hidden = Boolean(state.article || state.view);
   document.title = 'Đọc báo sáng';
   try {
     if (state.article) await showArticle(isCurrent);
+    else if (state.view === View.Gold) await showGold(isCurrent);
     else if (state.period === Period.Latest) {
       if (!edition) await loadEdition();
       if (isCurrent()) showEdition();
@@ -604,7 +681,7 @@ async function showResults(isCurrent, shown) {
 }
 
 // ---- Địa chỉ trang: tải lại, gửi link hay bấm Quay lại đều giữ nguyên bộ lọc ----
-const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q', article: 'bai' };
+const URL_NAMES = { period: 'ky', from: 'from', to: 'to', source: 'source', topic: 'topic', query: 'q', article: 'bai', view: 'xem' };
 function rememberPlace() {
   history.replaceState({ ...history.state, y: window.scrollY, shown: document.querySelectorAll('.result').length }, '');
 }
@@ -630,6 +707,7 @@ function loadFromUrl() {
     if (state.period === Period.Custom) state.period = Period.Latest;
   }
   if (!API) state.article = '';
+  if (!Object.values(View).includes(state.view)) state.view = View.List;
   if (!index.sources.includes(state.source)) state.source = '';
   if (!index.topics.includes(state.topic)) state.topic = '';
   $('search').value = state.query;
@@ -682,6 +760,19 @@ $('theme').onclick = () => {
 };
 dark.addEventListener('change', renderTheme);
 renderTheme();
+// ---- Bảng tất cả chuyên mục ----
+function toggleMenu(open) {
+  $('all-topics').hidden = !open;
+  $('menu').ariaExpanded = String(open);
+}
+$('menu').onclick = () => toggleMenu($('all-topics').hidden);
+$('all-topics').addEventListener('click', () => toggleMenu(false));
+document.addEventListener('pointerdown', event => event.target.closest('nav') || toggleMenu(false));
+document.querySelector('nav').addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || $('all-topics').hidden) return;
+  toggleMenu(false);
+  $('menu').focus();
+});
 $('home').onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();

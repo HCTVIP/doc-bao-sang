@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tin mới mỗi sáng, tổng hợp từ các trang thông tin của cơ quan nhà nước.">
+<meta name="description" content="Tin mới mỗi sáng, tổng hợp từ các báo và trang thông tin của cơ quan nhà nước.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
 <title>Đọc báo sáng</title>
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <script src="theme.js?v=1"></script>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="masthead">
@@ -25,7 +25,13 @@
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
     </button>
   </div>
-  <nav class="wrap" aria-label="Chuyên mục"><div id="topics"></div></nav>
+  <nav class="wrap" aria-label="Chuyên mục">
+    <div id="topics"></div>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="all-topics">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Tất cả</span>
+    </button>
+    <div id="all-topics" hidden></div>
+  </nav>
 </header>
 <div class="wrap">
   <form id="filters" class="filters">
@@ -49,6 +55,6 @@
     <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn, được ghi tên và dẫn link ở từng bài.</p>
   </footer>
 </div>
-<script src="app.js?v=9" type="module"></script>
+<script src="app.js?v=10" type="module"></script>
 </body>
 </html>
