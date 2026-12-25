@@ -118,7 +118,9 @@ def build_database():
 
 
 class GoldPrices:
-    """Giá vàng, đọc lại từ các thương hiệu nhiều nhất 15 phút một lần và chỉ khi có người xem."""
+    """Giá vàng, đọc lại từ các thương hiệu nhiều nhất 15 phút một lần và chỉ khi có người xem.
+
+    Đang có giá thì trả ngay và đọc giá mới ở luồng riêng, để người xem không phải chờ trang của các thương hiệu."""
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -127,12 +129,21 @@ class GoldPrices:
 
     def get(self):
         with self.lock:
-            if self.prices is None:
-                self.prices = gold.load()
-            if time.monotonic() - self.checked > GOLD_SECONDS:
-                self.prices = gold.add_history(gold.read_prices(self.prices))
+            self.prices = self.prices or gold.load()
+            stale = time.monotonic() - self.checked > GOLD_SECONDS
+            if stale:
                 self.checked = time.monotonic()
-            return self.prices
+            ready = bool(self.prices["shops"])
+        if stale and ready:
+            threading.Thread(target=self.update, daemon=True).start()
+        elif stale:
+            self.update()
+        return self.prices
+
+    def update(self):
+        shops = gold.read_prices(self.prices)["shops"]
+        with self.lock:  # lịch sử có thể vừa được gộp thêm trong lúc đọc giá
+            self.prices = gold.add_history({"shops": shops, "history": self.prices["history"]})
 
     def merge_history(self, saved):
         """Máy chủ khởi động lại là quên, nên lịch sử lấy từ file do lượt thu thập hằng ngày ghi."""
