@@ -30,6 +30,7 @@ UPSTREAM = os.environ.get("UPSTREAM_URL", "https://hctvip.github.io/doc-bao-sang
 REFRESH_SECONDS = int(os.environ.get("REFRESH_SECONDS", 1800))
 MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
 DATE = r"^\d{4}-\d{2}-\d{2}$"
+MONTH_OR_DAY = r"^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$"
 
 
 def words(text):
@@ -65,6 +66,7 @@ def create_schema(db):
             published TEXT NOT NULL, month TEXT NOT NULL, source TEXT NOT NULL, topic TEXT NOT NULL);
         CREATE INDEX by_published ON articles (published DESC, id);
         CREATE INDEX by_source ON articles (source, published DESC);
+        CREATE INDEX by_group ON articles (source, topic, published);
         CREATE INDEX by_topic ON articles (topic, published DESC);
         CREATE VIRTUAL TABLE search USING fts5(exact, folded, content='', tokenize="unicode61 remove_diacritics 0");
         CREATE TABLE editions (date TEXT PRIMARY KEY, body TEXT NOT NULL);
@@ -188,29 +190,35 @@ def edition(date: str):
 @app.get("/api/articles")
 def articles(
     q: Annotated[str, Query(max_length=200, description="Từ khoá, có dấu hoặc không dấu")] = "",
-    from_month: Annotated[str | None, Query(alias="from", pattern=MONTH, description="Từ tháng, YYYY-MM")] = None,
-    to_month: Annotated[str | None, Query(alias="to", pattern=MONTH, description="Đến tháng, YYYY-MM")] = None,
+    start: Annotated[str | None, Query(alias="from", pattern=MONTH_OR_DAY, description="Từ ngày YYYY-MM-DD hoặc tháng YYYY-MM")] = None,
+    end: Annotated[str | None, Query(alias="to", pattern=MONTH_OR_DAY, description="Đến hết ngày YYYY-MM-DD hoặc tháng YYYY-MM")] = None,
     source: str | None = None,
     topic: str | None = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 100,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
-    where, values = ["1"], []
+    """`groups` đếm tin theo từng nguồn và chuyên mục, chưa tính bộ lọc source và topic."""
     expression = match_expression(q)
     if q.strip() and expression is None:
-        return {"total": 0, "items": []}
-    for condition, value in (("id IN (SELECT rowid FROM search WHERE search MATCH ?)", expression),
-                             ("month >= ?", from_month), ("month <= ?", to_month),
-                             ("source = ?", source), ("topic = ?", topic)):
-        if value:
-            where.append(condition)
-            values.append(value)
-    clause = " AND ".join(where)
+        return {"total": 0, "groups": [], "items": []}
+
+    def conditions(*pairs):
+        used = [(condition, value) for condition, value in pairs if value]
+        return " AND ".join(["1", *(condition for condition, _ in used)]), [value for _, value in used]
+
+    # published luôn ở giờ Việt Nam, dạng ISO, nên so chuỗi là đủ; "~" đứng sau mọi ký tự của ngày giờ.
+    period = (("id IN (SELECT rowid FROM search WHERE search MATCH ?)", expression),
+              ("published >= ?", start), ("published <= ?", end and end + "~"))
     with connect() as db:
-        total = db.execute(f"SELECT count(*) FROM articles WHERE {clause}", values).fetchone()[0]
+        clause, values = conditions(*period)
+        groups = [dict(row) for row in db.execute(
+            f"SELECT source, topic, count(*) AS total FROM articles WHERE {clause} GROUP BY source, topic", values)]
+        total = sum(group["total"] for group in groups
+                    if source in (None, "", group["source"]) and topic in (None, "", group["topic"]))
+        clause, values = conditions(*period, ("source = ?", source), ("topic = ?", topic))
         rows = db.execute(f"SELECT title, url, code, published, source, topic FROM articles WHERE {clause} "
                           "ORDER BY published DESC, id LIMIT ? OFFSET ?", [*values, limit, offset]).fetchall()
-    return {"total": total, "items": [dict(row) for row in rows]}
+    return {"total": total, "groups": groups, "items": [dict(row) for row in rows]}
 
 
 @app.get("/", include_in_schema=False)
