@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tin mới mỗi sáng, tổng hợp từ các trang thông tin của cơ quan nhà nước.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<title>Đọc báo sáng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b665a'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1><a href="./">Đọc báo sáng</a></h1>
+    <p id="edition">Đang tải…</p>
+  </div>
+  <div class="tools">
+    <div class="days">
+      <button id="older" type="button" aria-label="Số báo trước">‹</button>
+      <select id="date" aria-label="Chọn ngày"></select>
+      <button id="newer" type="button" aria-label="Số báo sau">›</button>
+    </div>
+    <input id="search" type="search" placeholder="Tìm trong số báo này" aria-label="Tìm trong số báo này">
+  </div>
+</header>
+<nav id="topics" class="topics" aria-label="Chuyên mục"></nav>
+<main id="content" aria-live="polite"></main>
+<footer>
+  <p id="warning" hidden></p>
+  <p>Trang cá nhân tổng hợp tự động, không phải trang chính thức của cơ quan nhà nước. Nội dung và hình ảnh thuộc về các trang nguồn; bấm vào tin để đọc bản gốc.</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>
