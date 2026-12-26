@@ -3,7 +3,7 @@
   {
    "name": "PNJ",
    "url": "https://www.pnj.com.vn/site/gia-vang",
-   "updated": "2026-12-25T08:43:08+07:00",
+   "updated": "2026-12-26T09:07:15+07:00",
    "rows": [
     {
      "name": "Vàng miếng SJC 999.9",
@@ -41,6 +41,11 @@
  "history": [
   {
    "date": "2026-12-25",
+   "buy": 131500000,
+   "sell": 135500000
+  },
+  {
+   "date": "2026-12-26",
    "buy": 131500000,
    "sell": 135500000
   }
