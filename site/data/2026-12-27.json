@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27T08:38:58+07:00",
+ "updated": "2026-12-27T09:52:40+07:00",
  "sources": [
   {
    "name": "VnExpress",
@@ -125,7 +125,7 @@
   {
    "name": "VnExpress",
    "topic": "Bất động sản",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Dân trí",
@@ -195,7 +195,7 @@
   {
    "name": "VnExpress",
    "topic": "Đời sống",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Xây dựng chính sách",
@@ -220,6 +220,146 @@
  ],
  "items": [
   {
+   "title": "TPHCM giải ngân hơn 148.000 tỷ đồng vốn đầu tư công, vượt kế hoạch năm 2026",
+   "url": "https://dantri.com.vn/kinh-doanh/tphcm-giai-ngan-hon-148000-ty-dong-von-dau-tu-cong-vuot-ke-hoach-nam-2026-20261227091322914.htm",
+   "summary": "(Dân trí) - TPHCM đã hoàn thành mục tiêu giải ngân 100% kế hoạch vốn đầu tư công năm 2026, với số tiền thực hiện vượt mức vốn được Thủ tướng Chính phủ giao.",
+   "image": "https://cdnphoto.dantri.com.vn/9XThmYMJdR_DYwXexDprcdRFI5Y=/2026/12/27/dau-tu-cong-cropped-1798337537142.jpg",
+   "published": "2026-12-27T09:22:49+07:00",
+   "source": "Dân trí",
+   "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Thí điểm mô hình trường học xã hội chủ nghĩa từ năm 2027: Những trường nào được ưu tiên?",
+   "url": "https://tuoitre.vn/thi-diem-mo-hinh-truong-hoc-xa-hoi-chu-nghia-tu-nam-2027-nhung-truong-nao-duoc-uu-tien-100261225224245868.htm",
+   "summary": "Đại biểu Quốc hội Nguyễn Thị Việt Nga nêu rõ chủ trương thí điểm mô hình trường học xã hội chủ nghĩa rất có ý nghĩa, đặc biệt trong bối cảnh đang thực hiện các đột phá về phát triển giáo dục và đào tạo theo Nghị quyết…",
+   "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/27/khai-giang-1798212226097664004038-0-0-1186-1897-crop-1798338564991773237821.jpg",
+   "published": "2026-12-27T09:20:00+07:00",
+   "source": "Tuổi Trẻ",
+   "topic": "Giáo dục",
+   "type": "rss"
+  },
+  {
+   "title": "Vì sao tỷ phú Elon Musk nói từng lập OpenAI như một \"dự án phụ\"?",
+   "url": "https://dantri.com.vn/kinh-doanh/vi-sao-ty-phu-elon-musk-noi-tung-lap-openai-nhu-mot-du-an-phu-20261227083245193.htm",
+   "summary": "(Dân trí) - Elon Musk, cựu đồng sáng lập OpenAI rời đi năm 2018, cho biết ban đầu chỉ coi đây là \"dự án phụ\". Tỷ phú nhắc lại chuyện cũ để bảo vệ năng lực cạnh tranh của xAI và Grok.",
+   "image": "https://cdnphoto.dantri.com.vn/shFLU-NvEOQ6bBTdApUEWuu9Uls=/2026/10/26/elon-musk-1792979914152.jpg",
+   "published": "2026-12-27T09:17:10+07:00",
+   "source": "Dân trí",
+   "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Ngoại giao giáo dục và khát vọng đưa Việt Nam thành trung tâm tri thức khu vực",
+   "url": "https://baochinhphu.vn/ngoai-giao-giao-duc-va-khat-vong-dua-viet-nam-thanh-trung-tam-tri-thuc-khu-vuc-102261222131536606.htm",
+   "summary": "Những cơ hội hợp tác quốc tế về giáo dục được mở ra trong năm 2026 đặt ra yêu cầu nâng cao hiệu quả sử dụng nguồn lực quốc tế, gắn đào tạo nhân lực với nghiên cứu, chuyển giao công nghệ và nhu cầu phát triển của đất…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/22/pgsts-nguyen-thu-thuy-cuc-truong-cuc-hop-tac-quoc-te-17979190005401930726793-18-0-918-1440-crop-1797919405874950282820.jpg",
+   "published": "2026-12-27T09:09:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Cần đề nghị tính lại tiền sử dụng đất trước 1/1/2027",
+   "url": "https://baochinhphu.vn/can-de-nghi-tinh-lai-tien-su-dung-dat-truoc-1-1-2027-102261222163015594.htm",
+   "summary": "Năm 2012, ông Nguyễn Mạnh Tiến (Đồng Nai) nhận chuyển nhượng một thửa đất có nguồn gốc được tách ra từ thửa đất ở của chủ cũ (đã được cấp Giấy chứng nhận quyền sử dụng đất từ năm 2005).",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/22/images-1-1797931735968207245920-0-0-299-479-crop-17979317386441778813548.jpg",
+   "published": "2026-12-27T09:02:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Khoảnh khắc nữ diễn viên Trung Quốc rơi xuống đất khi đang múa trên không",
+   "url": "https://dantri.com.vn/giai-tri/khoanh-khac-nu-dien-vien-trung-quoc-roi-xuong-dat-khi-dang-mua-tren-khong-20261226124449294.htm",
+   "summary": "(Dân trí) - Một nữ diễn viên múa đã gặp tai nạn khi đang thực hiện tiết mục biểu diễn trên không khi dây treo bất ngờ bị đứt.",
+   "image": "https://cdnphoto.dantri.com.vn/BQx9uBxOm9bSyod2ZwXklhTKTRY=/2026/12/26/tai-nan-mua-tren-khongthe-paper-1798263107879.gif",
+   "published": "2026-12-27T09:01:00+07:00",
+   "source": "Dân trí",
+   "topic": "Giải trí",
+   "type": "rss"
+  },
+  {
+   "title": "Ăn kiêng giảm cân có ảnh hưởng thận?",
+   "url": "https://vnexpress.net/an-kieng-giam-can-co-anh-huong-than-5160600.html",
+   "summary": "Tôi đang cần giảm cân nhanh nên ăn rất ít tinh bột và tăng thịt, trứng trong khẩu phần. Cách ăn kiêng này có ảnh hưởng đến chức năng thận? (Hoài An, Hà Nội)",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/27/screenshot-at-1798322089-5157-1798322523.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=CJsq1pwxBnfEiDehms1qmg",
+   "published": "2026-12-27T09:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hai thập kỷ tìm cách giúp vaccine phát huy hiệu quả ở trẻ nhỏ",
+   "url": "https://vnexpress.net/hai-thap-ky-tim-cach-giup-vaccine-phat-huy-hieu-qua-o-tre-nho-5159182.html",
+   "summary": "Từ thế kỷ trước, các chuyên gia nghiên cứu cách gắn các phân tử đường từ vỏ vi khuẩn với protein giúp vaccine huy động thêm tế bào miễn dịch, tăng hiệu quả phòng bệnh.",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/23/vaccine1-1797996132-9548-1797996414.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=HhDaLAa2Lx0u7riQKEGQIw",
+   "published": "2026-12-27T09:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Mỹ Tâm cùng hàng nghìn khán giả hát 'Ước gì'",
+   "url": "https://vnexpress.net/my-tam-cung-hang-nghin-khan-gia-hat-uoc-gi-5160626.html",
+   "summary": "Ca sĩ Mỹ Tâm cùng hàng nghìn fan hòa giọng \"Ước gì\", \"Chuyện như chưa bắt đầu\", khép lại lễ hội âm nhạc Hozo (Hò Dô).",
+   "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/27/hozo-dem-1798334814.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=U-yc3VC-iJ68_ZSQqfSLeA",
+   "published": "2026-12-27T08:44:34+07:00",
+   "source": "VnExpress",
+   "topic": "Giải trí",
+   "type": "rss"
+  },
+  {
+   "title": "Dừng xe được hiểu như thế nào là đúng?",
+   "url": "https://vnexpress.net/dung-xe-duoc-hieu-nhu-the-nao-la-dung-5160199.html",
+   "summary": "Chỉ là việc dừng xe, nhưng nhiều người lại mất điểm ở câu hỏi tưởng chừng đơn giản này khi thi lý thuyết bằng lái xe.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/297098352377446178944697762327-8431-3747-1798185763.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=tP1pUgrGmCJ34gN_h4wRmA",
+   "published": "2026-12-27T08:43:47+07:00",
+   "source": "VnExpress",
+   "topic": "Xe",
+   "type": "rss"
+  },
+  {
+   "title": "Mr Pips, Mr Hunter và Shark Bình kháng cáo",
+   "url": "https://dantri.com.vn/phap-luat/mr-pips-mr-hunter-va-shark-binh-khang-cao-20261227082817343.htm",
+   "summary": "(Dân trí) - Trong số 188 bị cáo trong vụ án lừa đảo do Phó Đức Nam (tức Mr Pips) cầm đầu, 174 người đã có đơn kháng cáo. Cả Mr Pips, Mr Hunter và Shark Bình đều xin kháng cáo giảm nhẹ hình phạt.",
+   "image": "https://cdnphoto.dantri.com.vn/gunV7qVzVSVaJLNr_PqheIRZbwQ=/2026/12/27/phoducnam-1794820982949-1798334820240.jpg",
+   "published": "2026-12-27T08:41:16+07:00",
+   "source": "Dân trí",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "Những vị trí trong nhà cần làm sạch trước thềm năm mới 2027",
+   "url": "https://dantri.com.vn/bat-dong-san/nhung-vi-tri-trong-nha-can-lam-sach-truoc-them-nam-moi-2027-20261225135646417.htm",
+   "summary": "(Dân trí) - Không cần tổng vệ sinh cả nhà cùng lúc, bạn chỉ cần làm sạch dần những góc dễ bám bụi dưới đây để đón năm mới 2027 trong không gian thoáng đãng.",
+   "image": "https://cdnphoto.dantri.com.vn/wfPbOCxRbt-9mDEEsCwRrHlNxzk=/2026/12/25/living-room-carpet-cropped-1798181401540.jpg",
+   "published": "2026-12-27T08:40:00+07:00",
+   "source": "Dân trí",
+   "topic": "Bất động sản",
+   "type": "rss"
+  },
+  {
+   "title": "Bộ tăng tốc suy luận AI đoạt giải nhất thiết kế vi mạch TP HCM",
+   "url": "https://vnexpress.net/bo-tang-toc-suy-luan-ai-doat-giai-nhat-thiet-ke-vi-mach-tp-hcm-5160571.html",
+   "summary": "Phalanx, bộ tăng tốc suy luận cho các mô hình Transformer dựa trên kiến trúc Google TPU v2, đoạt giải nhất cuộc thi thiết kế vi mạch tại TP HCM.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/27/img-1798335008-4264-1798335308.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=-yWsW239qRsS9dbQFWSEbw",
+   "published": "2026-12-27T08:35:40+07:00",
+   "source": "VnExpress",
+   "topic": "Công nghệ",
+   "type": "rss"
+  },
+  {
+   "title": "Khoảnh khắc ông Trump lộ vẻ mất kiên nhẫn khi chụp ảnh cùng khách",
+   "url": "https://vnexpress.net/khoanh-khac-ong-trump-lo-ve-mat-kien-nhan-khi-chup-anh-cung-khach-5160435.html",
+   "summary": "Ông Trump tỏ ra sốt ruột khi một số khách mời nữ xin chụp ảnh chung trong buổi lễ Giáng sinh tại khu nghỉ dưỡng Mar-a-Lago.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/26/ap26358810075290-1798260982-9691-1798261059.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=NgoD6bNJ-ir9RNDhh6hXHA",
+   "published": "2026-12-27T08:30:11+07:00",
+   "source": "VnExpress",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
    "title": "TẾT NGUYÊN ĐÁN ĐINH MÙI 2027: Chi trả đầy đủ tiền lương, tiền thưởng, chế độ, chính sách; trả gộp 2 tháng lương hưu, trợ cấp...",
    "url": "https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-bao-dam-chi-tra-day-du-tien-luong-tien-thuong-chi-tra-gop-2-thang-luong-huu-tro-cap-thuc-hien-day-du-chinh-sach-bhxh-119261226172813049.htm",
    "summary": "Thủ tướng Chính phủ Lê Minh Hưng chỉ đạo thực hiện chi trả gộp hai tháng lương hưu và trợ cấp bảo hiểm xã hội hằng tháng (tháng 1 và tháng 2/2027) vào kỳ chi trả tháng 1/2027; triển khai kịp thời, đầy đủ các chế độ…",
@@ -237,6 +377,36 @@
    "published": "2026-12-27T08:16:22+07:00",
    "source": "Dân trí",
    "topic": "Bất động sản",
+   "type": "rss"
+  },
+  {
+   "title": "Giá chung cư, đất nền, nhà đất đồng loạt giảm trong năm 2026",
+   "url": "https://dantri.com.vn/bat-dong-san/gia-chung-cu-dat-nen-nha-dat-dong-loat-giam-trong-nam-2026-20261227075923688.htm",
+   "summary": "(Dân trí) - Theo Bộ Xây dựng, giá chung cư năm 2026 giảm khoảng 5-15%, trong khi nhà ở riêng lẻ và đất nền giảm 10-20%. Thị trường vẫn đối mặt khó khăn về thanh khoản, hàng tồn kho và lãi suất.",
+   "image": "https://cdnphoto.dantri.com.vn/O4FnGi2WB4H-dlgamdUUSOnYAK0=/2026/04/24/m2-cropped-1777029768934.jpg",
+   "published": "2026-12-27T08:16:22+07:00",
+   "source": "Dân trí",
+   "topic": "Bất động sản",
+   "type": "rss"
+  },
+  {
+   "title": "Nữ 'đại gia' Phạm Thị Hường nhờ nhân viên tạp vụ ký 2.342 phiếu thu khống, nhờ cả 2 giáo viên ký hợp đồng",
+   "url": "https://tuoitre.vn/nu-dai-gia-pham-thi-huong-nho-nhan-vien-tap-vu-ky-2342-phieu-thu-khong-nho-ca-2-giao-vien-ky-hop-dong-100261227011427277.htm",
+   "summary": "Một nhân viên tạp vụ đã ký 2.342 phiếu thu tiền mặt khống theo chỉ đạo của bà nữ \"đại gia địa ốc\" Phạm Thị Hường, cựu Chủ tịch HĐQT Công ty Phú Hồng Thịnh dù không trực tiếp thu tiền của khách hàng, kết luận điều tra…",
+   "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/26/pham-thi-huong-17983085124051384405261-74-0-678-966-crop-1798308821574826998680.jpg",
+   "published": "2026-12-27T08:14:00+07:00",
+   "source": "Tuổi Trẻ",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "Phong cách Tăng Thanh Hà khi dự sự kiện",
+   "url": "https://vnexpress.net/phong-cach-tang-thanh-ha-khi-du-su-kien-5160240.html",
+   "summary": "Diễn viên Tăng Thanh Hà theo đuổi hình ảnh thanh lịch với váy ren cổ điển, đầm ánh kim mỗi khi dự công chiếu phim, xem triển lãm.",
+   "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/26/phong-cach-tang-thanh-ha-1798282524.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=u9gPvSgKtrPr0xTZCg6lNA",
+   "published": "2026-12-27T08:02:23+07:00",
+   "source": "VnExpress",
+   "topic": "Giải trí",
    "type": "rss"
   },
   {
@@ -290,6 +460,46 @@
    "type": "rss"
   },
   {
+   "title": "Bị tăng huyết áp có cần kiêng cà phê?",
+   "url": "https://vnexpress.net/bi-tang-huyet-ap-co-can-kieng-ca-phe-5160527.html",
+   "summary": "Người bệnh tăng huyết áp không nhất thiết phải bỏ cà phê, nhưng cần kiểm soát lượng caffeine, theo dõi phản ứng cơ thể khi uống.",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/26/image001-1798271078-9211-1798273596.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=w4bmSyImxx-atVIbYYVZqg",
+   "published": "2026-12-27T08:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Bàn chân bẹt ở trẻ có nguy hiểm?",
+   "url": "https://vnexpress.net/ban-chan-bet-o-tre-co-nguy-hiem-5160522.html",
+   "summary": "Con tôi 6 tuổi, dáng đi không vững và hay mỏi chân, được chẩn đoán bàn chân bẹt. Tình trạng này có nguy hiểm không và cần xử trí thế nào? (Minh Anh, TP HCM)",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/26/image001-1798270222-4229-1798270271.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=fmhxkGGFlXkUWAXv5pqcGw",
+   "published": "2026-12-27T08:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "MERS khác Covid-19 thế nào?",
+   "url": "https://vnexpress.net/mers-khac-covid-19-the-nao-5160509.html",
+   "summary": "Virus gây MERS và Covid-19 đều thuộc họ coronavirus nhưng khác nhau về nguồn lây, khả năng lây truyền, tỷ lệ tử vong và vaccine phòng bệnh.",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/26/image001-1798296394-5527-1798296917.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=iEyUdwi5ES6eeQVCl2jXtg",
+   "published": "2026-12-27T08:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Những thói quen buổi sáng tốt cho sức khỏe phụ nữ",
+   "url": "https://vnexpress.net/nhung-thoi-quen-buoi-sang-tot-cho-suc-khoe-phu-nu-5160476.html",
+   "summary": "Uống nước, ăn sáng đủ chất, vận động nhẹ nhàng, tiếp xúc với ánh sáng tự nhiên có thể giúp phụ nữ kiểm soát cân nặng, cải thiện trao đổi chất.",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/26/uc-ga-1798269049-6485-1798273652.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=I5ozHs4cNEFMeCkqydwgmQ",
+   "published": "2026-12-27T08:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
    "title": "Cà Mau dự kiến bắn pháo hoa chào năm mới 2027 tại 2 quảng trường lớn",
    "url": "https://dantri.com.vn/du-lich/ca-mau-du-kien-ban-phao-hoa-chao-nam-moi-2027-tai-2-quang-truong-lon-20261226180044028.htm",
    "summary": "(Dân trí) - Chào năm mới 2027, Cà Mau sẽ tổ chức nhiều hoạt động, trong đó có bắn pháo hoa dự kiến diễn ra tại 2 quảng trường lớn của tỉnh.",
@@ -307,6 +517,16 @@
    "published": "2026-12-27T07:58:04+07:00",
    "source": "Dân trí",
    "topic": "Bất động sản",
+   "type": "rss"
+  },
+  {
+   "title": "Hạ tầng chiến lược TP.HCM chào 2027 - Kỳ 5: Quốc lộ 22 mở rộng 60m, dành sẵn dải giữa cho metro",
+   "url": "https://tuoitre.vn/ha-tang-chien-luoc-tphcm-chao-2027-quoc-lo-22-mo-rong-60m-danh-san-dai-giua-cho-metro-100261227005932165.htm",
+   "summary": "Đầu năm 2027, TP.HCM dự kiến mở rộng hơn 8km quốc lộ 22 lên 60m với 10 làn xe và 7 cầu vượt. Thiết kế mới tách đôi cầu vượt để dành dải giữa cho metro số 2.",
+   "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/27/dji202607311214160775d-17983074685112137827292-208-270-1639-2560-crop-17983341951701715356295-37-29-1250-1970-crop-17983342228411990359279.jpg",
+   "published": "2026-12-27T07:57:00+07:00",
+   "source": "Tuổi Trẻ",
+   "topic": "Thời sự",
    "type": "rss"
   },
   {
@@ -407,6 +627,16 @@
    "published": "2026-12-27T07:18:05+07:00",
    "source": "Dân trí",
    "topic": "Xe",
+   "type": "rss"
+  },
+  {
+   "title": "Chính phủ mới của Israel phải họp khẩn do biểu tình bạo lực",
+   "url": "https://tuoitre.vn/chinh-phu-moi-cua-israel-phai-hop-khan-do-bieu-tinh-bao-luc-100261227070419978.htm",
+   "summary": "Cuộc biểu tình mới nhất ở Israel biến thành bạo lực. Cảnh sát Israel cho biết 31 sĩ quan bị thương, trong khi 29 người biểu tình quá khích bị bắt.",
+   "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/27/afp20261226e3fj2a3v1midresisraelpolitcsprotest-179832994476191170886-34-0-784-1200-crop-1798330019901287036640.jpg",
+   "published": "2026-12-27T07:17:00+07:00",
+   "source": "Tuổi Trẻ",
+   "topic": "Thế giới",
    "type": "rss"
   },
   {
@@ -547,6 +777,16 @@
    "published": "2026-12-27T07:00:00+07:00",
    "source": "VnExpress",
    "topic": "Du lịch",
+   "type": "rss"
+  },
+  {
+   "title": "Hệ vi sinh đường ruột ảnh hưởng đến cân nặng thế nào",
+   "url": "https://vnexpress.net/he-vi-sinh-duong-ruot-anh-huong-den-can-nang-the-nao-5160542.html",
+   "summary": "Hệ vi sinh đường ruột có liên quan đến cách cơ thể chuyển hóa năng lượng và chất béo, tác động đến cảm giác đói và no.",
+   "image": "https://vcdn1-suckhoe.vnecdn.net/2026/12/26/bac-si-thanh-tham-kham-va-tu-v-5102-8573-1798274329.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=J_I12tY-AMSmw5LG2K4TMg",
+   "published": "2026-12-27T07:00:00+07:00",
+   "source": "VnExpress",
+   "topic": "Y tế",
    "type": "rss"
   },
   {
