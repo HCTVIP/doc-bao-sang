@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30T09:46:14+07:00",
+ "updated": "2026-12-30T10:44:56+07:00",
  "sources": [
   {
    "name": "VnExpress",
@@ -195,7 +195,7 @@
   {
    "name": "VnExpress",
    "topic": "Đời sống",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Xây dựng chính sách",
@@ -220,6 +220,226 @@
  ],
  "items": [
   {
+   "title": "Người đàn ông sưng đau cổ tay, đi khám phát hiện đứt nhiều gân duỗi",
+   "url": "https://suckhoedoisong.vn/nguoi-dan-ong-sung-dau-co-tay-di-kham-phat-hien-dut-nhieu-gan-duoi-169261230094741373.htm",
+   "summary": "Người đàn ông 56 tuổi có tiền sử mắc gout, đi khám vì sưng đau cổ tay, được phát hiện đứt gân duỗi 3 ngón tay.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/30/3-17985982834291584615938-131-0-881-1200-crop-17985986871821682633745.jpg",
+   "published": "2026-12-30T10:40:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Tự uống thuốc hạ sốt sau khi từ Angola về, nam thanh niên 30 tuổi nguy kịch vì sốt rét ác tính",
+   "url": "https://suckhoedoisong.vn/tu-uong-thuoc-ha-sot-sau-khi-tu-angola-ve-nam-thanh-nien-30-tuoi-nguy-kich-vi-sot-ret-ac-tinh-169261230100645545.htm",
+   "summary": "Trở về sau 4 năm làm việc tại Angola, nam thanh niên 30 tuổi sốt cao, rét run và nhanh chóng suy hô hấp, hôn mê do mắc sốt rét ác tính.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/30/sot-ret-ac-tinh-1798599879682882518100-0-43-625-1043-crop-17985999727941719179214.jpg",
+   "published": "2026-12-30T10:35:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Đẩy mạnh cải cách thủ tục hành chính, chuyển đổi số quản lý dược, mỹ phẩm",
+   "url": "https://suckhoedoisong.vn/day-manh-cai-cach-thu-tuc-hanh-chinh-chuyen-doi-so-quan-ly-duoc-my-pham-169261230101533235.htm",
+   "summary": "Cục Quản lý Dược đẩy mạnh công tác cải cách thủ tục hành chính và chuyển đổi số, góp phần đơn giản hóa quy trình giải quyết thủ tục, nâng cao hiệu quả quản lý trong lĩnh vực dược, mỹ phẩm.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/30/chuyen-doi-so-cuc-duoc-17986004020111091533736-0-166-941-1672-crop-17986005016592068899856.png",
+   "published": "2026-12-30T10:32:00+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Hé lộ hồ sơ ứng viên chức tổng giám đốc Vinamilk, thay thế bà Mai Kiều Liên",
+   "url": "https://dantri.com.vn/kinh-doanh/he-lo-ho-so-ung-vien-chuc-tong-giam-doc-vinamilk-thay-the-ba-mai-kieu-lien-20261229224913690.htm",
+   "summary": "(Dân trí) - Sau đơn từ nhiệm của bà Mai Kiều Liên, Vinamilk giới thiệu thế hệ kế nhiệm vào HĐQT. Bà Nguyễn Mai Chi được biết là thế hệ F2 công ty, có kinh nghiệm về đổi mới sáng tạo.",
+   "image": "https://cdnphoto.dantri.com.vn/XM7l_7ETITXXdsLmT9fuV1ruTmQ=/2026/12/30/lien-chi-1798599365658.png",
+   "published": "2026-12-30T10:25:41+07:00",
+   "source": "Dân trí",
+   "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Cảnh báo lừa đảo mua vé máy bay Tết, có khách mất trắng 95 triệu đồng",
+   "url": "https://dantri.com.vn/kinh-doanh/canh-bao-lua-dao-mua-ve-may-bay-tet-co-khach-mat-trang-95-trieu-dong-20261230095920228.htm",
+   "summary": "(Dân trí) - Nhu cầu đi lại dịp Tết tăng cao, các hãng hàng không khuyến cáo hành khách mua vé qua kênh chính thức, cảnh giác với chiêu trò giả mạo, lừa đảo vé máy bay Tết.",
+   "image": "https://cdnphoto.dantri.com.vn/8GDFBb-qPMqyxI-zIlaVZRDB9mM=/2026/12/30/img2218-2-cropped-1798599118675.jpg",
+   "published": "2026-12-30T10:18:07+07:00",
+   "source": "Dân trí",
+   "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Có phải từ 2027, thuế GTGT sẽ không còn là 8%?",
+   "url": "https://vnexpress.net/co-phai-tu-2027-thue-gtgt-se-khong-con-la-8-5161700.html",
+   "summary": "Khi báo giá, bên bán tính thuế GTGT 8%. Do hẹn giao hàng vào giữa tháng 1/2027 nên mới đây họ báo lại là 10%, vì sang năm 2027 thuế GTGT tăng.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/tien60581469241402-1798597264-3310-1798597474.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=jCbDJtNe3NPJA1S7-x_CCA",
+   "published": "2026-12-30T10:15:00+07:00",
+   "source": "VnExpress",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "Soi siêu xe 30 tỷ đồng được dành tặng làm phần quà bốc thăm trúng thưởng",
+   "url": "https://dantri.com.vn/o-to-xe-may/soi-sieu-xe-30-ty-dong-duoc-danh-tang-lam-phan-qua-boc-tham-trung-thuong-20261229114737880.htm",
+   "summary": "(Dân trí) - Khách hàng của một dự án bất động sản tại TPHCM có cơ hội bốc thăm trúng thưởng một chiếc Lamborghini Temerario trị giá 30 tỷ đồng, nhưng có điều kiện đi kèm.",
+   "image": "https://cdnphoto.dantri.com.vn/Z3YuAu9HW63VgdJo5zT6tnv2Gt8=/2026/12/29/len-song-sieu-xe-30-ty-dong-danh-tang-cho-khach-hang-mua-can-ho-25-ty-dong-anh1-1798519403124.jpg",
+   "published": "2026-12-30T10:13:07+07:00",
+   "source": "Dân trí",
+   "topic": "Xe",
+   "type": "rss"
+  },
+  {
+   "title": "Vị trí loạt nhà đất của cựu Bí thư Bình Dương Trần Văn Nam bị kê biên",
+   "url": "https://dantri.com.vn/phap-luat/vi-tri-loat-nha-dat-cua-cuu-bi-thu-binh-duong-tran-van-nam-bi-ke-bien-20261230082136536.htm",
+   "summary": "(Dân trí) - Cơ quan Cảnh sát điều tra Bộ Công an đã kê biên nhiều bất động sản của cựu Bí thư Tỉnh ủy Bình Dương Trần Văn Nam tại các phường An Phú, Lái Thiêu và Tân Uyên (TPHCM).",
+   "image": "https://cdnphoto.dantri.com.vn/saxPLlZSPWoXx_9fTMpL69WhhQI=/2026/12/30/179859358080518668955814270010228059889764723040908f4dd3066a5f94614f1e5240d3c998242-1798593606954.jpg",
+   "published": "2026-12-30T10:11:40+07:00",
+   "source": "Dân trí",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "Không để trẻ vùng cao đứng ngoài cơ hội tiêm vắc xin phế cầu miễn phí",
+   "url": "https://suckhoedoisong.vn/khong-de-tre-vung-cao-dung-ngoai-co-hoi-tiem-vac-xin-phe-cau-mien-phi-169261230093031058.htm",
+   "summary": "Chính sách tiêm vắc xin phế cầu miễn phí giúp trẻ em vùng sâu, vùng xa Tuyên Quang thêm cơ hội được bảo vệ sức khỏe.",
+   "image": "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/30/b-17985972323661372819860-24-0-423-639-crop-179859726388673897965.jpg",
+   "published": "2026-12-30T10:08:22+07:00",
+   "source": "Sức khỏe và Đời sống (Bộ Y tế)",
+   "topic": "Y tế",
+   "type": "rss"
+  },
+  {
+   "title": "Nghề giáo tăng sức hút, số giáo viên nghỉ việc giảm mạnh",
+   "url": "https://dantri.com.vn/giao-duc/nghe-giao-tang-suc-hut-so-giao-vien-nghi-viec-giam-manh-20261230094535151.htm",
+   "summary": "(Dân trí) - Theo báo cáo công tác năm 2026 của Bộ GD&ĐT, số giáo viên trong biên chế nghỉ việc, chuyển việc năm học 2025-2026 giảm 35,7% so với năm học 2023-2024.",
+   "image": "https://cdnphoto.dantri.com.vn/fUHoeaM397BVpBAU3A5B6mZ771M=/2026/09/22/an-ban-tru-phu-luong-1790061753558.jpg",
+   "published": "2026-12-30T10:07:36+07:00",
+   "source": "Dân trí",
+   "topic": "Giáo dục",
+   "type": "rss"
+  },
+  {
+   "title": "Đơn vị sự nghiệp công được miễn thuế TNDN trong trường hợp nào?",
+   "url": "https://baochinhphu.vn/don-vi-su-nghiep-cong-duoc-mien-thue-tndn-trong-truong-hop-nao-102261223164926805.htm",
+   "summary": "Ông K.Việt công tác tại đơn vị sự nghiệp công lập, thực hiện nhiệm vụ bồi thường, hỗ trợ, tái định cư và giải phóng mặt bằng theo chức năng được giao.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/23/images-2-17980193137841052752540.jpg",
+   "published": "2026-12-30T10:04:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Gần như toàn bộ xe Tesla bị điều tra vì tay nắm cửa có thể bị kẹt",
+   "url": "https://vnexpress.net/gan-nhu-toan-bo-xe-tesla-bi-dieu-tra-vi-tay-nam-cua-co-the-bi-ket-5161635.html",
+   "summary": "Khoảng 3,7 triệu xe Tesla nằm trong diện điều tra do nguy cơ tay nắm cửa điện tử bị kẹt, nhốt người bên trong.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/TeslaCybertruck1-1798598538-4308-1798598741.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=a7tYQTSBeskPQ5JglkkyuA",
+   "published": "2026-12-30T09:59:57+07:00",
+   "source": "VnExpress",
+   "topic": "Xe",
+   "type": "rss"
+  },
+  {
+   "title": "Giao tiền cho người quen đầu tư: Lãi đều chưa chắc an toàn",
+   "url": "https://dantri.com.vn/kinh-doanh/giao-tien-cho-nguoi-quen-dau-tu-lai-deu-chua-chac-an-toan-20261229134807464.htm",
+   "summary": "(Dân trí) - Mức lãi không quá cao, tiền về đều mỗi tháng, người nhận lại là chỗ thân quen. Những yếu tố tạo cảm giác an tâm ấy có thể khiến người giao tiền bỏ qua giấy tờ và rủi ro mất vốn.",
+   "image": "https://cdnphoto.dantri.com.vn/h3yZemHMnWM63sBp9UbyaHjPE34=/2026/08/31/tien-1788183461803.png?watermark=v1",
+   "published": "2026-12-30T09:59:08+07:00",
+   "source": "Dân trí",
+   "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Tân Á Đại Thành đề xuất dự án lấn biển 4,1 tỷ USD tại Phú Quốc",
+   "url": "https://vnexpress.net/tan-a-dai-thanh-de-xuat-du-an-lan-bien-4-1-ty-usd-tai-phu-quoc-5161662.html",
+   "summary": "Tân Á Đại Thành - Meyland đề xuất nghiên cứu khu đô thị du lịch, nghỉ dưỡng và vui chơi giải trí rộng khoảng 700 ha tại Phú Quốc, tổng vốn dự kiến hơn 105.000 tỷ đồng.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/1798533492968ffdfb2bfc1c7fbb51-5166-9435-1798594050.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=cKXYTkwqpDYoucZh7rw11g",
+   "published": "2026-12-30T09:58:58+07:00",
+   "source": "VnExpress",
+   "topic": "Bất động sản",
+   "type": "rss"
+  },
+  {
+   "title": "Hội đồng Bảo an LHQ họp khẩn về Cuba, nhiều nước kêu gọi chấm dứt hành động quân sự",
+   "url": "https://baochinhphu.vn/hoi-dong-bao-an-lhq-hop-khan-ve-cuba-nhieu-nuoc-keu-goi-cham-dut-hanh-dong-quan-su-102261230091733737.htm",
+   "summary": "Ngày 29/12, tại trụ sở Liên Hợp Quốc (LHQ) ở New York, Hội đồng Bảo an (HĐBA) LHQ đã tổ chức phiên họp khẩn cấp về tình hình Cuba sau cuộc tấn công quân sự của Mỹ nhằm vào Cuba một ngày trước đó.",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/30/potalvietnamkeugoichamdutngaycaccuoctancongquansunhamvaocubakhangdinhtinhdoanketvoinhandancubastand-1-1798596059115279932029-40-0-374-534-crop-17985961737611624908976.jpg",
+   "published": "2026-12-30T09:57:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
+   "type": "rss"
+  },
+  {
+   "title": "Giảng viên Trung Quốc hứng chỉ trích vì 'ép sinh viên ký đơn hiến tạng'",
+   "url": "https://vnexpress.net/giang-vien-trung-quoc-hung-chi-trich-vi-ep-sinh-vien-ky-don-hien-tang-5161647.html",
+   "summary": "Một giảng viên ở Chiết Giang bị chỉ trích sau khi yêu cầu những sinh viên không học đủ số tiết ký vào đơn tình nguyện hiến tạng để được thi cuối kỳ.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/cebc02e5a1b6-ba76f5a0dcb4c9-17-5454-9428-1798597660.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=TS2T6mXq7CV68ae4mTXnnw",
+   "published": "2026-12-30T09:56:06+07:00",
+   "source": "VnExpress",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
+   "title": "Viettel đạt doanh thu 261 nghìn tỷ đồng, tăng trưởng cao nhất 10 năm",
+   "url": "https://baochinhphu.vn/viettel-dat-doanh-thu-261-nghin-ty-dong-tang-truong-cao-nhat-10-nam-102261230092234407.htm",
+   "summary": "Năm 2026, Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel) đạt doanh thu hợp nhất 261 nghìn tỷ đồng, tăng 18,2% - mức cao nhất trong 10 năm qua, nộp ngân sách 44,8 nghìn tỷ đồng. Kết quả này khẳng định vai trò dẫn…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/30/anh-1-dai-dien-1798596878059197721948-184-0-1434-2000-crop-1798596893572742023374.jpg",
+   "published": "2026-12-30T09:54:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Kinh tế",
+   "type": "rss"
+  },
+  {
+   "title": "Công an tìm bị hại trong vụ lừa đảo bằng “Bùa yêu cô Vi Hoa”",
+   "url": "https://dantri.com.vn/phap-luat/cong-an-tim-bi-hai-trong-vu-lua-dao-bang-bua-yeu-co-vi-hoa-20261230092453379.htm",
+   "summary": "(Dân trí) - Cặp vợ chồng lập nhiều tài khoản quảng cáo làm “bùa yêu” để lừa đảo gần 1 tỷ đồng, Công an Thanh Hóa thông báo tìm bị hại.",
+   "image": "https://cdnphoto.dantri.com.vn/pSX6xYtGLhG5ESwW2NudaOIO7Fg=/2026/12/14/bua-yeuthanh-hoa3-edited-1797218652448.jpg",
+   "published": "2026-12-30T09:40:12+07:00",
+   "source": "Dân trí",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "17 điểm du lịch Hà Nội miễn phí vé tham quan dịp Tết Dương lịch 2027",
+   "url": "https://dantri.com.vn/du-lich/17-diem-du-lich-ha-noi-mien-phi-ve-tham-quan-dip-tet-duong-lich-2027-20261230092503699.htm",
+   "summary": "(Dân trí) - Trong ngày đầu năm mới 2027, người dân và du khách được miễn phí vé tham quan Văn Miếu - Quốc Tử Giám, Nhà tù Hỏa Lò, Hoàng thành Thăng Long cùng nhiều di tích nổi tiếng của Hà Nội.",
+   "image": "https://cdnphoto.dantri.com.vn/iha684tmh2Z76AkOBWQ4-NYlfvs=/2026/12/30/hon-mot-thang-truoc-tet-gen-z-chi-tien-trieu-chup-bo-anh-ao-dai-tai-ha-noi-3-edited-1735189385832-1798597271969.jpg",
+   "published": "2026-12-30T09:40:06+07:00",
+   "source": "Dân trí",
+   "topic": "Du lịch",
+   "type": "rss"
+  },
+  {
+   "title": "Tuần hành tại hơn 70 thành phố của Mỹ phản đối tấn công Cuba",
+   "url": "https://dantri.com.vn/the-gioi/tuan-hanh-tai-hon-70-thanh-pho-cua-my-phan-doi-tan-cong-cuba-20261230092617742.htm",
+   "summary": "(Dân trí) - Các cuộc tuần hành đã diễn ra tại hơn 70 thành phố của Mỹ nhằm phản đối cuộc tấn công nhằm vào Cuba.",
+   "image": "https://cdnphoto.dantri.com.vn/JO0A9i4IQ8Jo5XM7hmRs62Az9QM=/2026/12/30/new-york-cropped-1798597478233.jpg",
+   "published": "2026-12-30T09:33:48+07:00",
+   "source": "Dân trí",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
+   "title": "Đội robot Ukraine phá kỷ lục trên tiền tuyến, sẽ có \"vệ sĩ\" riêng",
+   "url": "https://dantri.com.vn/the-gioi/doi-robot-ukraine-pha-ky-luc-tren-tien-tuyen-se-co-ve-si-rieng-20261230092533876.htm",
+   "summary": "(Dân trí) - Chỉ trong 11 tháng, đội robot mặt đất của Ukraine đã thực hiện hàng trăm nghìn nhiệm vụ, dẫn tới nhu cầu về việc bảo vệ các thiết bị này trước các đòn tập kích của Nga.",
+   "image": "https://cdnphoto.dantri.com.vn/0MCfOpCVrRGLw7vySmuCacmzETQ=/2026/12/30/robot-pha-ky-luc-tren-chien-truong-ukraine-tinh-tao-doi-ve-si-bao-ve-cropped-1798597326547.jpg",
+   "published": "2026-12-30T09:31:40+07:00",
+   "source": "Dân trí",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
+   "title": "Phê duyệt Đề án “Ứng dụng Internet vạn vật (IoT) ngành nông nghiệp và môi trường”",
+   "url": "https://baochinhphu.vn/phe-duyet-de-an-ung-dung-internet-van-vat-iot-nganh-nong-nghiep-va-moi-truong-102261230003711253.htm",
+   "summary": "Phó Thủ tướng Chính phủ Hồ Quốc Dũng ký Quyết định số 2632/QĐ-TTg ngày 29/12/2026 phê duyệt Đề án “Ứng dụng Internet vạn vật (IoT) ngành nông nghiệp và môi trường” (Đề án).",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/30/nn-1777885959952461369983-17985656002121769158325.png",
+   "published": "2026-12-30T09:28:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Chỉ đạo điều hành",
+   "type": "rss"
+  },
+  {
    "title": "Tra cứu: Nhà bạn gần tuyến metro nào trong quy hoạch TP HCM?",
    "url": "https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html",
    "summary": "TP HCM quy hoạch 18 tuyến metro dài khoảng 960 km vào năm 2050, kết nối trung tâm TP HCM với Bình Dương, Cần Giờ và Vũng Tàu cũ. Độc giả có thể tra cứu tuyến metro gần nơi mình sống trong bản đồ quy hoạch này.",
@@ -227,6 +447,26 @@
    "published": "2026-12-30T09:27:47+07:00",
    "source": "VnExpress",
    "topic": "Thời sự",
+   "type": "rss"
+  },
+  {
+   "title": "Việt Nam kêu gọi chấm dứt ngay mọi cuộc tấn công quân sự vào Cuba",
+   "url": "https://vnexpress.net/viet-nam-keu-goi-cham-dut-ngay-moi-cuoc-tan-cong-quan-su-vao-cuba-5161675.html",
+   "summary": "Việt Nam quan ngại sâu sắc trước cuộc tấn công quân sự nhằm vào Cuba, kêu gọi nỗ lực ngăn xung đột leo thang tại cuộc họp của Hội đồng Bảo an LHQ.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/cats-1798597725-7498-1798597737.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=9N5_3A4lJOwLO11g0ttzrg",
+   "published": "2026-12-30T09:27:45+07:00",
+   "source": "VnExpress",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
+   "title": "Nga 'lần đầu tập kích Ukraine bằng tên lửa Kinzhal' sau hơn nửa năm",
+   "url": "https://vnexpress.net/nga-lan-dau-tap-kich-ukraine-bang-ten-lua-kinzhal-sau-hon-nua-nam-5161626.html",
+   "summary": "Nga phóng loạt tên lửa vào Ukraine trước lệnh ngừng bắn, dường như đã lần đầu khai hỏa tên lửa Kinzhal sau hơn 6 tháng.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/mig-1798596870-9354-1798596886.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=0pTT9Ve1Hm_8AsRiauz1Iw",
+   "published": "2026-12-30T09:11:42+07:00",
+   "source": "VnExpress",
+   "topic": "Thế giới",
    "type": "rss"
   },
   {
@@ -257,6 +497,16 @@
    "published": "2026-12-30T09:09:42+07:00",
    "source": "Dân trí",
    "topic": "Kinh doanh",
+   "type": "rss"
+  },
+  {
+   "title": "Quy định mới về phụ cấp ưu đãi nghề y khi đi học áp dụng từ 9/9/2026",
+   "url": "https://baochinhphu.vn/quy-dinh-moi-ve-phu-cap-uu-dai-nghe-y-khi-di-hoc-ap-dung-tu-9-9-2026-102261225215444244.htm",
+   "summary": "Quy định tại khoản 1 Điều 5 Nghị định số 350/2026/NĐ-CP về thời gian đi học tập trong nước từ 1 tháng trở lên mà không làm các công việc chuyên môn y tế theo vị trí việc làm được áp dụng kể từ ngày Nghị định có hiệu lực…",
+   "image": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/30/bs-17985992833431624165985-0-0-375-600-crop-17985992867981798041493.png",
+   "published": "2026-12-30T09:03:00+07:00",
+   "source": "Báo Chính phủ",
+   "topic": "Tin khác",
    "type": "rss"
   },
   {
@@ -592,6 +842,16 @@
   {
    "title": "Những đợt truy quét, 'dọn rác' giang hồ mạng năm 2026",
    "url": "https://vnexpress.net/nhung-dot-truy-quet-don-rac-giang-ho-mang-nam-2026-5161511.html",
+   "summary": "Khoảng 30 giang hồ mạng, TikToker, Facebooker như Huấn Hoa Hồng, Phú Lê, Hiệp Đen, Hải Sapa TV đã bị bắt trong năm 2026; cuộc 'dọn rác' sang cả những diễn viên đóng phim giang hồ.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/settopgianghomang2026-17985362-5887-1610-1798536566.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=_3Wyzui0bxj4SlH-3Z9O2A",
+   "published": "2026-12-30T08:08:40+07:00",
+   "source": "VnExpress",
+   "topic": "Pháp luật",
+   "type": "rss"
+  },
+  {
+   "title": "Cuộc truy quét, 'dọn rác' giang hồ mạng năm 2026",
+   "url": "https://vnexpress.net/cuoc-truy-quet-don-rac-giang-ho-mang-nam-2026-5161511.html",
    "summary": "Khoảng 30 giang hồ mạng, TikToker, Facebooker như Huấn Hoa Hồng, Phú Lê, Hiệp Đen, Hải Sapa TV đã bị bắt trong năm 2026; cuộc 'dọn rác' sang cả những diễn viên đóng phim giang hồ.",
    "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/settopgianghomang2026-17985362-5887-1610-1798536566.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=_3Wyzui0bxj4SlH-3Z9O2A",
    "published": "2026-12-30T08:08:40+07:00",
@@ -1120,6 +1380,16 @@
    "type": "rss"
   },
   {
+   "title": "Nga - Trung chỉ trích Mỹ không kích Cuba trong cuộc họp của Hội đồng Bảo an",
+   "url": "https://dantri.com.vn/the-gioi/nga-trung-chi-trich-my-khong-kich-cuba-trong-cuoc-hop-cua-hoi-dong-bao-an-20261230061331854.htm",
+   "summary": "(Dân trí) - Hội đồng Bảo an Liên hợp quốc ngày 29/12 đã tổ chức một phiên họp khẩn cấp về Cuba sau các cuộc không kích của Mỹ nhằm vào quốc đảo này.",
+   "image": "https://cdnphoto.dantri.com.vn/pZL7KpMAU7C16C5mGS7XuH76rmo=/2026/12/30/unreuters11zon-cropped-1798585918754.jpg",
+   "published": "2026-12-30T06:26:36+07:00",
+   "source": "Dân trí",
+   "topic": "Thế giới",
+   "type": "rss"
+  },
+  {
    "title": "Man City bỏ lỡ cơ hội thu hẹp khoảng cách với Arsenal",
    "url": "https://dantri.com.vn/the-thao/man-city-bo-lo-co-hoi-thu-hep-khoang-cach-voi-arsenal-20261230062130883.htm",
    "summary": "(Dân trí) - Everton có màn trình diễn phòng ngự kiên cường để cầm hòa Man City 0-0 tại Ngoại hạng Anh. Kết quả này khiến đội bóng thành Manchester đứt mạch ba chiến thắng liên tiếp trên mọi đấu trường.",
@@ -1197,6 +1467,16 @@
    "published": "2026-12-30T06:05:00+07:00",
    "source": "Tuổi Trẻ",
    "topic": "Thể thao",
+   "type": "rss"
+  },
+  {
+   "title": "Gần 20 đại học công bố mức quy đổi IELTS năm 2027",
+   "url": "https://vnexpress.net/bang-quy-doi-ielts-nam-2027-cua-gan-20-dai-hoc-cap-nhat-5161503.html",
+   "summary": "5 đại học quy đổi IELTS từ 4.0 thành 6,5-8 điểm môn Tiếng Anh để tuyển sinh, trong khi IELTS 7.0 giúp thí sinh được 10 điểm ở nhiều trường.",
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/wm1-wm1-thi-1798538304-3479-1798538392.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=Y_2Ihritm59qcifMGWZ38Q",
+   "published": "2026-12-30T06:05:00+07:00",
+   "source": "VnExpress",
+   "topic": "Giáo dục",
    "type": "rss"
   },
   {
@@ -4779,6 +5059,51 @@
    "type": "documents"
   },
   {
+   "title": "Về việc công bố công khai dự toán ngân sách nhà nước năm 2027 của Thủ tướng Chính phủ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220950",
+   "code": "3837/QĐ-BTC",
+   "published": "2026-12-29T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Kế hoạch triển khai thi hành Luật Trưng mua, trưng dụng tài sản",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220936",
+   "code": "2626/QĐ-TTg",
+   "published": "2026-12-29T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của Nghị định số 87/2009/NĐ-CP ngày 19 tháng 10 năm 2009 của Chính phủ về vận tải đa phương thức (được sửa đổi, bổ sung bởi Nghị định số 144/2018/NĐ-CP ngày 16 tháng 10 năm 2018 của Chính phủ và Nghị định số 14/2026/NĐ-CP ngày 13 tháng 01 năm 2026 của Chính phủ)",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220939",
+   "code": "461/2026/NĐ-CР",
+   "published": "2026-12-29T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Sửa đổi, bổ sung một số điều của Thông tư số 10/2020/TT-BLĐTBXH ngày 12 tháng 11 năm 2020 của Bộ trưởng Bộ Lao động - Thương binh và Xã hội quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động về nội dung của hợp đồng lao động, Hội đồng thương lượng tập thể và nghề, công việc có ảnh hưởng xấu tới chức năng sinh sản, nuôi con",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220948",
+   "code": "37/2026/TT-BNV",
+   "published": "2026-12-29T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành các quy trình kiểm định kỹ thuật an toàn lao động đối với Nồi hơi và thiết bị chịu áp lực thuộc trách nhiệm quản lý nhà nước của Bộ Nội vụ",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220947",
+   "code": "36/2026/TT-BNV",
+   "published": "2026-12-29T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
    "title": "Phê duyệt Quy hoạch chung thành phố Cần Thơ đến năm 2050, tầm nhìn đến năm 2075",
    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220911",
    "code": "2619/QĐ-TTg",
@@ -4908,6 +5233,24 @@
    "title": "Ban hành quy chuẩn kỹ thuật quốc gia và quy định kiểm tra, giám sát chất lượng nước sạch sử dụng cho mục đích sinh hoạt",
    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220922",
    "code": "31/2026/VBHN-TT-BYT",
+   "published": "2026-12-28T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Ban hành Kế hoạch triển khai thi hành Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm xã hội",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220946",
+   "code": "2612/QĐ-TTg",
+   "published": "2026-12-28T00:00:00+07:00",
+   "source": "Hệ thống văn bản Chính phủ",
+   "topic": "Văn bản mới",
+   "type": "documents"
+  },
+  {
+   "title": "Về việc bổ nhiệm đồng chí Đào Xuân Cơ, Thứ trưởng Bộ Y tế kiêm giữ chức Ủy viên Hội đồng quản lý bảo hiểm xã hội",
+   "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220913",
+   "code": "2609/QĐ-TTg",
    "published": "2026-12-28T00:00:00+07:00",
    "source": "Hệ thống văn bản Chính phủ",
    "topic": "Văn bản mới",
